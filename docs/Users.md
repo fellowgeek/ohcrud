@@ -75,6 +75,8 @@ In the admin sidebar, open **Server → Authentication** (`/?action=authenticati
 
 The login button appears in supported browsers whenever the site allows passkeys. Browser autofill can suggest saved passkeys in the username field. The login page never checks whether a typed username has enrolled.
 
+While the browser waits for a passkey, you can choose **Cancel passkey sign-in**, press Escape or submit the password form. An unanswered manual request times out after one minute.
+
 In **Users → Edit User → Passkeys**, administrators can disable, re-enable or permanently delete individual credentials. A confirmed action takes effect immediately, independently of other user edits. Disabling or deleting a key ends sessions established with it on their next request. Re-enabling permits a new sign-in. Deletion removes the registration from this site only. Only the account owner can enroll a new key.
 
 Turning off the site-wide switch ends passkey sessions and preserves enrolled credentials and their individual settings. HTTP Basic and API token clients continue to use their existing authentication methods.

@@ -30,13 +30,13 @@ if ($passkeyLogin == true) {
     </form>
     <?php if ($passkeyLogin == true) { ?>
         <div id="passkeyLogin" hidden>
-            <div class="account-divider">or</div>
+            <div class="account-divider" role="status">or</div>
             <button id="btnPasskeyLogin" type="button" class="account-button">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 14a6 6 0 1 0-4-4l-8 8v4h4l1-3h3v-2z"></path>
                     <circle cx="16.5" cy="7.5" r="1"></circle>
                 </svg>
-                Sign in with a passkey
+                <span>Sign in with a passkey</span>
             </button>
             <p id="passkeyLoginMessage" class="account-message" role="status"></p>
         </div>

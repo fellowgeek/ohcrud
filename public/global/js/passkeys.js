@@ -5,11 +5,12 @@ const passkeyClient = {
             typeof navigator.credentials?.get === 'function';
     },
 
-    async request(controller, method, values = {}) {
+    async request(controller, method, values = {}, signal) {
         const response = await fetch(__OHCRUD_BASE_API_ROUTE__ + '/' + controller + '/' + method + '/', {
             method: 'POST',
             credentials: 'same-origin',
             cache: 'no-store',
+            signal,
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({...values, CSRF: __CSRF__})
         });
@@ -72,53 +73,109 @@ const passkeyClient = {
         const button = document.getElementById('btnPasskeyLogin');
         const passwordButton = document.getElementById('btnLogin');
         const message = document.getElementById('passkeyLoginMessage');
-        const autofill = new AbortController();
-        let pendingOptions = null;
+        const divider = document.querySelector('#passkeyLogin .account-divider');
+        const label = button.querySelector('span');
+        const originalLabel = label.textContent;
+        const originalDivider = divider.textContent;
+        let offerAutofill = true;
+        let active = null;
+        let timer;
         document.getElementById('passkeyLogin').hidden = false;
 
+        // Restore the form immediately, even if the browser takes time to dismiss its prompt.
+        const reset = (notice = '') => {
+            clearTimeout(timer);
+            if (active !== null) {
+                active.controller.abort();
+                active = null;
+            }
+            button.disabled = false;
+            passwordButton.disabled = false;
+            label.textContent = originalLabel;
+            divider.textContent = originalDivider;
+            message.textContent = notice;
+        };
+
         const signIn = async (conditional) => {
+            const attempt = {controller: new AbortController(), conditional, loading: true};
+            const {signal} = attempt.controller;
+            active = attempt;
             let verifying = false;
             try {
-                // Reuse an in-flight options request if the user clicks before autofill is ready.
-                pendingOptions ??= this.request('users', 'passkeyLoginOptions');
-                const options = await pendingOptions;
-                pendingOptions = null;
-                if (conditional === true && autofill.signal.aborted === true) {
+                const options = await this.request('users', 'passkeyLoginOptions', {}, signal);
+                if (signal.aborted === true) {
                     return;
                 }
-                const request = conditional === true ? {mediation: 'conditional', signal: autofill.signal} : {};
+                attempt.loading = false;
+                const request = attempt.conditional === true ? {mediation: 'conditional', signal} : {signal};
                 const credential = await this.getCredential(options, false, request);
+                if (signal.aborted === true) {
+                    return;
+                }
+
+                // Only block competing submissions once we have a credential to verify.
                 verifying = true;
                 passwordButton.disabled = true;
                 button.disabled = true;
+                label.textContent = 'Signing in…';
+                divider.textContent = originalDivider;
+                clearTimeout(timer);
+                timer = setTimeout(() => reset('Sign-in timed out. Please try again.'), 15000);
                 const data = await this.request('users', 'loginPasskey', {
                     CREDENTIAL: credential, REDIRECT: document.getElementById('REDIRECT_FULL').value
-                });
-                window.location.href = data.REDIRECT;
+                }, signal);
+                if (signal.aborted === false) {
+                    clearTimeout(timer);
+                    window.location.href = data.REDIRECT;
+                }
             } catch (error) {
-                // Unavailable or canceled autofill should leave the ordinary login form alone.
-                if (conditional === false || verifying === true) {
-                    message.textContent = this.message(error);
-                    passwordButton.disabled = false;
-                    button.disabled = false;
+                // A canceled attempt must never change the state of a later sign-in.
+                if (signal.aborted === true) {
+                    return;
                 }
-                if (autofill.signal.aborted === false || conditional === false) {
-                    pendingOptions = null;
+                if (attempt.conditional === true && verifying === false) {
+                    active = null;
+                    return;
                 }
+                reset(error.name === 'NotAllowedError' || error.name === 'AbortError'
+                    ? 'No passkey was selected. Try again or sign in with your password.'
+                    : this.message(error));
             }
         };
 
-        passwordButton.form.addEventListener('submit', () => autofill.abort());
-        button.addEventListener('click', function () {
-            autofill.abort();
-            button.disabled = true;
-            passwordButton.disabled = true;
-            message.textContent = '';
-            signIn(false);
+        passwordButton.form.addEventListener('submit', () => {
+            if (passwordButton.disabled === false) {
+                offerAutofill = false;
+                reset();
+            }
+        });
+        button.addEventListener('click', () => {
+            offerAutofill = false;
+            if (active?.conditional === false) {
+                reset();
+                return;
+            }
+
+            // Share a pending challenge with autofill, or dismiss its picker before starting a new one.
+            if (active?.loading === true) {
+                active.conditional = false;
+            } else {
+                reset();
+                signIn(false);
+            }
+            // Keep both buttons in place while the browser waits for a selection.
+            label.textContent = 'Cancel passkey sign-in';
+            divider.textContent = 'Waiting for a passkey…';
+            timer = setTimeout(() => reset('Passkey sign-in timed out. Try again or use your password.'), 60000);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && active?.conditional === false && button.disabled === false) {
+                reset();
+            }
         });
         if (typeof PublicKeyCredential.isConditionalMediationAvailable === 'function') {
             PublicKeyCredential.isConditionalMediationAvailable().then(available => {
-                if (available === true && autofill.signal.aborted === false) {
+                if (available === true && offerAutofill === true) {
                     signIn(true);
                 }
             }).catch(() => {
