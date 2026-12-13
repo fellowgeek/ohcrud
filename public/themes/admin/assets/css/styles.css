@@ -117,12 +117,48 @@ User Interface
     width: min(calc(100% - 32px), 500px);
 }
 
-.card-login,
-.card-totp {
-    position: absolute;
-    top: 25%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+/* Keep the entire login form reachable on short screens and with the keyboard open. */
+.page[data-name="login"] .container {
+    box-sizing: border-box;
+    padding: max(16px, calc(25vh - 150px)) 0 24px;
+}
+
+.page[data-name="login"] .card {
+    display: flow-root;
+    margin-inline: auto !important;
+}
+
+#btnPasskeyLogin .icon {
+    font-size: 18px;
+}
+
+#passkeyLoginMessage:empty {
+    display: none;
+}
+
+#userPasskeys .item-inner {
+    display: block;
+    padding-block: 14px;
+}
+
+#userPasskeys .item-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.passkey-label {
+    overflow-wrap: anywhere;
+}
+
+.passkey-status {
+    flex-shrink: 0;
+}
+
+.passkey-dates {
+    margin-top: 4px;
+    font-size: 14px;
 }
 
 .account-security {

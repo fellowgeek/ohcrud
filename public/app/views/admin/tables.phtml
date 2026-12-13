@@ -10,6 +10,9 @@
 
     // Sanitize the table name
     $table = preg_replace('/[^a-zA-Z0-9_]/', '', $this->purifier->purify($this->request->table ?? 'Users'));
+    if ($table === 'Users') {
+        $this->includeJSFile('/global/js/passkeys.js');
+    }
 ?>
 
 <input type="hidden" id="TABLE" name="TABLE" value="<?= $table ?>" />

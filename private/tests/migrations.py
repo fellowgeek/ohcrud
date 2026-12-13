@@ -41,6 +41,7 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
     settings = (repo / 'public/settings.sample.php').read_text()
     settings = re.sub(r"define\('__OHCRUD_DB_CONFIG__', \[[\s\S]*?\]\s*\);", "define('__OHCRUD_DB_CONFIG__', json_decode(getenv('OHCRUD_MIGRATION_TEST_CONFIG'), true));", settings)
     settings = settings.replace("'/logs/'", repr(str(root) + '/'))
+    settings = settings.replace("define('__OHCRUD_PASSKEY_ORIGIN__', '')", "define('__OHCRUD_PASSKEY_ORIGIN__', 'https://ohcrud.test')")
     settings = settings.replace('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', 'isolated-test-secret-at-least-32-characters')
     (public / 'settings.php').write_text(settings)
     env = dict(os.environ, OHCRUD_TEST_ROOT=str(public), OHCRUD_PUBLIC_PATH=str(public), OHCRUD_MIGRATION_TEST_CONFIG=json.dumps(config))
@@ -55,7 +56,7 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
     try:
         assert 'not been initialized' in run('--status')
         assert not (root / 'test.sqlite').exists()
-        assert '3 migration(s) applied' in run('--require-empty-users')
+        assert '4 migration(s) applied' in run('--require-empty-users')
         for table in ('Users', 'Pages', 'Files', 'AuthState', 'Migrations', 'Passkeys'):
             query('SELECT COUNT(*) FROM ' + table)
         assert query('SELECT ENABLED, VERSION FROM PasskeySettings') == [{'ENABLED': 0, 'VERSION': 0}]
@@ -67,19 +68,20 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
         assert '0 migration(s) applied' in run()
         assert query('SELECT TITLE FROM Pages')[0]['TITLE'] == 'Preserved page'
         assert 'Applied: 002-audit-columns.php' in run('--status')
-        fixture = private / 'migrations/004-fixture.sql'
+        fixture = private / 'migrations/900-fixture.sql'
         fixture.write_text('CREATE TABLE MigrationFixture (ID INTEGER PRIMARY KEY); INSERT INTO MigrationFixture VALUES (1);')
         query("INSERT INTO Users (USERNAME, EMAIL, HASH, TOKEN, STATUS, PERMISSIONS) VALUES ('inactive', 'inactive@example.test', 'test-hash', 'test-token', 0, 2)")
+        subprocess.run(['php', str(repo / 'private/tests/passkeys.php')], env=env, check=True)
         assert 'already has users' in run('--require-empty-users', success=False)
-        assert 'Pending: 004-fixture.sql' in run('--status')
+        assert 'Pending: 900-fixture.sql' in run('--status')
         query("DELETE FROM Users WHERE USERNAME = 'inactive'")
         assert '1 migration(s) applied' in run()
         assert '0 migration(s) applied' in run()
         assert query('SELECT COUNT(*) AS n FROM MigrationFixture')[0]['n'] == 1
-        failed = private / 'migrations/005-failure.sql'
+        failed = private / 'migrations/901-failure.sql'
         failed.write_text('CREATE TABLE PartialMigration (ID INTEGER); INVALID SQL;')
-        assert '005-failure.sql' in run(success=False)
-        assert query("SELECT COUNT(*) AS n FROM Migrations WHERE NAME = '005-failure.sql'")[0]['n'] == 0
+        assert '901-failure.sql' in run(success=False)
+        assert query("SELECT COUNT(*) AS n FROM Migrations WHERE NAME = '901-failure.sql'")[0]['n'] == 0
         if not mysql:
             assert query("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'PartialMigration'")[0]['n'] == 0
         failed.write_text('CREATE TABLE IF NOT EXISTS PartialMigration (ID INTEGER);')
@@ -96,7 +98,7 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
         older.write_text('SELECT 1;')
         assert 'precedes applied history' in run(success=False)
         older.unlink()
-        duplicate = private / 'migrations/004-duplicate.sql'
+        duplicate = private / 'migrations/900-duplicate.sql'
         duplicate.write_text('SELECT 1;')
         assert 'Duplicate migration version' in run(success=False)
         duplicate.unlink()

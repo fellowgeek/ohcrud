@@ -151,6 +151,11 @@ if ($showPasskeys == true) {
                                                 <button type="submit" name="operation" value="<?= $this->escapeHTML($credential->ID) ?>" class="button button-outline">Remove</button>
                                             </div>
                                         </div>
+                                        <?php if ((int) $credential->ENABLED !== 1) { ?>
+                                            <div class="item-subtitle">Disabled by an administrator</div>
+                                        <?php } elseif ($passkeysEnabled == false) { ?>
+                                            <div class="item-subtitle">Passkey sign-in is off for this site</div>
+                                        <?php } ?>
                                         <div class="item-subtitle">Added <?= gmdate('Y-m-d', (int) $credential->CREATED_AT) ?> UTC</div>
                                         <?php if ($credential->LAST_USED_AT !== null) { ?>
                                             <div class="item-subtitle">Last used <?= gmdate('Y-m-d', (int) $credential->LAST_USED_AT) ?> UTC</div>

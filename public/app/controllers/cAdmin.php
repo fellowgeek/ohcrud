@@ -26,6 +26,46 @@ class cAdmin extends \ohCRUD\DB {
         return $this->output();
     }
 
+    // Load only the information needed by the user editor.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function getUserPasskeys($request) {
+        return $this->userPasskeyResponse($request, false);
+    }
+
+    // Enable, disable or delete one of the selected user's credentials.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function manageUserPasskey($request) {
+        return $this->userPasskeyResponse($request, true);
+    }
+
+    // Refresh the list after a change without saving other edits to the user.
+    private function userPasskeyResponse($request, $change) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        $payload = $request->payload ?? null;
+        if ($this->checkCSRF($payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $userId = $payload->USER_ID ?? null;
+        if (is_int($userId) == false || $userId < 1) {
+            return $this->error('Invalid user ID.')->output();
+        }
+
+        $passkeys = new \ohCRUD\Passkeys;
+        $policy = $passkeys->settings();
+        if (\ohCRUD\Passkeys::relyingPartyId() === null || $policy === null) {
+            return $this->error('Configure passkeys under Server → Authentication first.', 403)->output();
+        }
+        if ($change == true && $passkeys->manageUserPasskey($userId, $payload->ID ?? null, $payload->ACTION ?? null) === false) {
+            return $this->error('Unable to change this passkey. Reopen the user to refresh the list.', 409)->output();
+        }
+        $this->data = (object) [
+            'enabled' => (int) $policy->ENABLED === 1,
+            'credentials' => $passkeys->listForUser($userId),
+            'signedOut' => $change == true && ($_SESSION['authentication']->passkey->id ?? null) === $payload->ID,
+        ];
+        return $this->output();
+    }
+
     // Reserve authentication state and passkey data for dedicated security operations.
     private function isInternalSecurityTable($table) {
         return in_array(strtolower($table), ['authstate', 'passkeysettings', 'passkeys'], true);

@@ -6,7 +6,7 @@ This guide builds a small Notes feature. Its API has an administrator-only write
 
 ## Create the schema
 
-Add `private/migrations/003-notes.php` (choose the next unused numeric version in your application):
+Add `private/migrations/005-notes.php` (choose the next unused numeric version in your application):
 
 ```php
 <?php

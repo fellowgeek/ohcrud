@@ -115,7 +115,7 @@ Uploads are publicly served assets. A database `STATUS` or a restricted page con
 | --- | --- |
 | `/?action=edit` | Edit the current database page |
 | `/?action=tables` | Schema-driven table browser and CRUD forms |
-| `/?action=users` | User-table specialization |
+| `/?action=users` | Edit users and manage their individual passkeys |
 | `/?action=files` | Upload and browse media |
 | `/?action=logs` | Browse and clear application logs |
 | `/?action=server` | Server information view |

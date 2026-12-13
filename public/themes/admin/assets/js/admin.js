@@ -108,25 +108,7 @@ $$(document).on('page:init', async function (e, pageObject) {
 
         const passkeyLogin = document.getElementById('passkeyLogin');
         if (passkeyLogin !== null && passkeyClient.supported() === true) {
-            const button = document.getElementById('btnPasskeyLogin');
-            const message = document.getElementById('passkeyLoginMessage');
-            passkeyLogin.hidden = false;
-            button.addEventListener('click', async function () {
-                button.disabled = true;
-                message.textContent = '';
-                try {
-                    const options = await passkeyClient.request('users', 'passkeyLoginOptions');
-                    const credential = await passkeyClient.getCredential(options, false);
-                    const data = await passkeyClient.request('users', 'loginPasskey', {
-                        CREDENTIAL: credential, REDIRECT: document.getElementById('REDIRECT_FULL').value
-                    });
-                    window.location.href = data.REDIRECT;
-                } catch (error) {
-                    message.textContent = passkeyClient.message(error);
-                } finally {
-                    button.disabled = false;
-                }
-            });
+            passkeyClient.bindLogin();
         }
 
         // Bring inputs to focus
@@ -618,6 +600,8 @@ $$(document).on('page:init', async function (e, pageObject) {
         // Handle create user popup events
         btnNewUserRecord.on('click', function() {
             // Prepare the user record form
+            document.getElementById('userPasskeys').hidden = true;
+            btnUserFormCreateEditSave.prop('disabled', false);
             $$('.create-edit-user-popup .title').text('Create User');
             $$('#btnUserFormCreateEditSave').data('mode', 'create');
             $$('.formUserRecordInput').val('');
@@ -684,6 +668,8 @@ $$(document).on('page:init', async function (e, pageObject) {
         });
 
         $$('.create-edit-user-popup').on('popup:closed', function () {
+            adminReadRequests.user?.abort();
+            document.getElementById('userPasskeys').hidden = true;
             let rowKeyValue = $$(this).data('row-key-value');
             // Undo the highlight
             $$(`.btnRecordEdit[data-row-key-value="${rowKeyValue}"]`).parent('td').parent('tr').removeClass('data-table-row-selected');
@@ -1439,9 +1425,15 @@ function loadTableData(table, page) {
 
 // This function gets the user row data from database
 function loadUserRowData(keyValue) {
+    // Keep the previous account's fields and passkey actions out of the editor while loading.
+    const request = startAdminRead('user');
+    document.getElementById('userPasskeys').hidden = true;
+    $$('.formUserRecordInput').val('');
+    $$('#btnUserFormCreateEditSave').prop('disabled', true);
     httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/admin/readTableRow/',
         {
             method: 'POST',
+            signal: request.signal,
             cache: 'no-cache',
             credentials: 'same-origin',
             headers: new Headers(
@@ -1457,6 +1449,9 @@ function loadUserRowData(keyValue) {
         },
         async function (response) {
             const json = await response.json();
+            if (request.signal.aborted === true) {
+                return;
+            }
             $$('#btnUserFormEditCancel').data('row-key-column', 'ID');
             $$('#btnUserFormEditCancel').data('row-key-value', keyValue);
             $$('#btnUserFormCreateEditSave').data('row-key-column', 'ID');
@@ -1474,6 +1469,8 @@ function loadUserRowData(keyValue) {
                 }
                 $$('#Users-' + key).val(value);
             });
+            $$('#btnUserFormCreateEditSave').prop('disabled', false);
+            loadUserPasskeys(Number(json.data.ID), request.signal);
         },
         async function (error) {
             const json = await error.json();
@@ -1488,6 +1485,78 @@ function loadUserRowData(keyValue) {
             });
         }
     );
+}
+
+// Passkey actions take effect immediately without saving unrelated user form fields.
+async function loadUserPasskeys(userId, signal, action = null, id = null) {
+    const section = document.getElementById('userPasskeys');
+    const list = document.getElementById('userPasskeyList');
+    const message = document.getElementById('userPasskeyMessage');
+    if (signal.aborted === true) {
+        return;
+    }
+    section.hidden = false;
+    if (action === null) {
+        list.replaceChildren();
+        message.textContent = 'Loading passkeys…';
+    } else {
+        list.querySelectorAll('button').forEach(button => button.disabled = true);
+        message.textContent = 'Updating passkey…';
+    }
+
+    try {
+        const data = action === null
+            ? await passkeyClient.request('admin', 'getUserPasskeys', {USER_ID: userId})
+            : await passkeyClient.request('admin', 'manageUserPasskey', {USER_ID: userId, ACTION: action, ID: id});
+        if (data.signedOut === true) {
+            window.location.href = '/login/';
+            return;
+        }
+        if (signal.aborted === true) {
+            return;
+        }
+
+        // Use text nodes for account-supplied labels and show dates in the administrator's locale.
+        list.replaceChildren();
+        const date = timestamp => new Date(timestamp * 1000).toLocaleDateString();
+        for (const key of data.credentials) {
+            const row = document.getElementById('userPasskeyRow').content.cloneNode(true);
+            const enabled = Number(key.ENABLED) === 1;
+            const toggle = row.querySelector('.passkey-toggle');
+            const status = row.querySelector('.passkey-status');
+            const lastUsed = key.LAST_USED_AT === null ? 'Never used' : 'Last used ' + date(key.LAST_USED_AT);
+            row.querySelector('.passkey-label').textContent = key.LABEL;
+            row.querySelector('.passkey-dates').textContent = 'Added ' + date(key.CREATED_AT) + ' · ' + lastUsed;
+            status.textContent = enabled === true ? 'Enabled' : 'Disabled';
+            status.classList.toggle('color-blue', enabled);
+            toggle.textContent = enabled === true ? 'Disable' : 'Enable';
+
+            // Name the credential and explain the effect before changing access.
+            const confirmChange = function (operation, description) {
+                app.dialog.confirm(description, operation + ' “' + escapeHtml(key.LABEL) + '”?', function () {
+                    loadUserPasskeys(userId, signal, operation.toLowerCase(), key.ID);
+                });
+            };
+            toggle.addEventListener('click', function () {
+                if (enabled === true) {
+                    confirmChange('Disable', 'This ends sessions started with this passkey. You can enable it again later.');
+                } else {
+                    confirmChange('Enable', 'This key can be used again when passkey sign-in is enabled for the site.');
+                }
+            });
+            row.querySelector('.passkey-delete').addEventListener('click', function () {
+                confirmChange('Delete', 'This permanently removes the passkey from this account and ends its sessions. The user must register a new key to replace it.');
+            });
+            list.append(row);
+        }
+        const notice = data.credentials.length === 0 ? 'No passkeys registered.' : 'Changes take effect immediately.';
+        message.textContent = notice + (data.enabled === false ? ' Passkey sign-in is off under Server → Authentication.' : '');
+    } catch (error) {
+        if (signal.aborted === false) {
+            message.textContent = error.message;
+            list.querySelectorAll('button').forEach(button => button.disabled = false);
+        }
+    }
 }
 
 // This function gets the row data from database
@@ -2999,6 +3068,10 @@ function getFromURL(verb) {
     const urlParams = new URLSearchParams(queryString);
     const verbValue = urlParams.get(verb);
 
+    // The CMS routes the Users shortcut through the same table editor and pagination.
+    if (verb === 'action' && verbValue === 'users') {
+        return 'tables';
+    }
     return verbValue !== null ? verbValue : false;
 }
 

@@ -50,6 +50,8 @@ class Passkeys extends Users {
     // A deployment without the passkey migration has no active passkey policy.
     public function settings() {
         try {
+            // Fail closed if the credential status migration is still pending.
+            $this->db->query('SELECT ENABLED, SESSION_VERSION FROM Passkeys LIMIT 0');
             return $this->db->query('SELECT ENABLED, VERSION FROM PasskeySettings WHERE ID = 1')
                 ->fetch(\PDO::FETCH_OBJ) ?: null;
         } catch (\PDOException $exception) {
@@ -80,16 +82,53 @@ class Passkeys extends Users {
         return true;
     }
 
-    // List only the current user's credentials for this relying party.
-    public function listForUser() {
+    // Only administrators can request another account's passkey metadata.
+    public function listForUser($userId = null) {
         $rpId = self::relyingPartyId();
         if ($rpId === null || $this->settings() === null || isset($_SESSION['User']->ID) == false) {
             return [];
         }
-        $statement = $this->db->prepare('SELECT ID, LABEL, CREATED_AT, LAST_USED_AT FROM Passkeys
+        if ($userId === null) {
+            $userId = $_SESSION['User']->ID;
+        } elseif ((int) $_SESSION['User']->PERMISSIONS !== 1 || is_int($userId) == false || $userId < 1) {
+            return [];
+        }
+        $statement = $this->db->prepare('SELECT ID, LABEL, ENABLED, CREATED_AT, LAST_USED_AT FROM Passkeys
             WHERE USER_ID = :user AND RP_ID = :rp ORDER BY CREATED_AT, ID');
-        $statement->execute([':user' => $_SESSION['User']->ID, ':rp' => $rpId]);
+        $statement->execute([':user' => $userId, ':rp' => $rpId]);
         return $statement->fetchAll(\PDO::FETCH_OBJ);
+    }
+
+    // Limit an administrator's action to one credential on the selected account and site.
+    public function manageUserPasskey($userId, $id, $action) {
+        $admin = $_SESSION['User'] ?? null;
+        $rpId = self::relyingPartyId();
+        if ((int) ($admin->PERMISSIONS ?? 0) !== 1 || $rpId === null || $this->settings() === null ||
+            is_int($userId) == false || $userId < 1 || is_string($id) == false ||
+            preg_match('/^[0-9a-f]{64}$/D', $id) !== 1 ||
+            in_array($action, ['enable', 'disable', 'delete'], true) == false) {
+            return false;
+        }
+
+        $where = ' WHERE ID = :id AND USER_ID = :user AND RP_ID = :rp';
+        $bindings = [':id' => $id, ':user' => $userId, ':rp' => $rpId];
+        if ($action === 'delete') {
+            $statement = $this->db->prepare('DELETE FROM Passkeys' . $where);
+        } else {
+            // Re-enabling a key must never revive sessions issued before it was disabled.
+            $bindings[':enabled'] = (int) ($action === 'enable');
+            $bindings[':previous'] = (int) ($action === 'disable');
+            $statement = $this->db->prepare('UPDATE Passkeys SET ENABLED = :enabled,
+                SESSION_VERSION = SESSION_VERSION + 1' . $where . ' AND ENABLED = :previous');
+        }
+        $statement->execute($bindings);
+        if ($statement->rowCount() !== 1) {
+            return false;
+        }
+        $this->log('info', 'Administrator changed a passkey.', [
+            'admin' => $admin->ID, 'user' => $userId, 'action' => $action, 'passkey' => $id,
+        ]);
+        return true;
     }
 
     // Require ownership and fresh proof of the existing factors before revocation.
@@ -234,7 +273,8 @@ class Passkeys extends Users {
                 return false;
             }
             $id = hash('sha256', $credential->rawId);
-            $statement = $this->db->prepare('SELECT USER_ID, CREDENTIAL, REVISION FROM Passkeys WHERE ID = :id AND RP_ID = :rp');
+            $statement = $this->db->prepare('SELECT USER_ID, CREDENTIAL, REVISION, SESSION_VERSION
+                FROM Passkeys WHERE ID = :id AND RP_ID = :rp AND ENABLED = 1');
             $statement->execute([':id' => $id, ':rp' => $rpId]);
             $stored = $statement->fetch(\PDO::FETCH_OBJ);
             if ($stored === false) {
@@ -253,17 +293,22 @@ class Passkeys extends Users {
 
         // A concurrent use, revocation or policy change must not resurrect the old credential.
         $statement = $this->db->prepare('UPDATE Passkeys SET CREDENTIAL = :credential, LAST_USED_AT = :used, REVISION = REVISION + 1
-            WHERE ID = :id AND REVISION = :revision AND EXISTS
+            WHERE ID = :id AND REVISION = :revision AND ENABLED = 1 AND SESSION_VERSION = :sessionVersion AND EXISTS
                 (SELECT 1 FROM PasskeySettings WHERE ID = 1 AND ENABLED = 1 AND VERSION = :version)');
         $statement->execute([
             ':credential' => $this->serializer()->serialize($record, 'json'),
             ':used' => $this->authenticationTime(),
             ':id' => $id,
             ':revision' => $stored->REVISION,
+            ':sessionVersion' => $stored->SESSION_VERSION,
             ':version' => $challenge['version'],
         ]);
         $user = $statement->rowCount() === 1 ? $this->activeUser($stored->USER_ID) : false;
-        $sessionKey = (object) ['id' => $id, 'version' => $challenge['version']];
+        $sessionKey = (object) [
+            'id' => $id,
+            'version' => $challenge['version'],
+            'sessionVersion' => (int) $stored->SESSION_VERSION,
+        ];
         if ($user === false || self::sessionCredentialIsActive($this->db, $user->ID, $sessionKey) == false) {
             return false;
         }
@@ -278,8 +323,12 @@ class Passkeys extends Users {
         }
         try {
             $statement = $db->prepare('SELECT 1 FROM Passkeys WHERE ID = :id AND USER_ID = :user AND RP_ID = :rp
+                AND ENABLED = 1 AND SESSION_VERSION = :sessionVersion
                 AND EXISTS (SELECT 1 FROM PasskeySettings WHERE ID = 1 AND ENABLED = 1 AND VERSION = :version)');
-            $statement->execute([':id' => $passkey->id, ':user' => $userId, ':rp' => $rpId, ':version' => $passkey->version]);
+            $statement->execute([
+                ':id' => $passkey->id, ':user' => $userId, ':rp' => $rpId,
+                ':sessionVersion' => $passkey->sessionVersion ?? 0, ':version' => $passkey->version,
+            ]);
             return $statement->fetchColumn() !== false;
         } catch (\PDOException $exception) {
             return false;

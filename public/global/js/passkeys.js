@@ -1,7 +1,8 @@
 // Exchange WebAuthn options and credentials with the same-origin ohCRUD API.
 const passkeyClient = {
     supported() {
-        return window.isSecureContext === true && typeof window.PublicKeyCredential === 'function';
+        return window.isSecureContext === true && typeof window.PublicKeyCredential === 'function' &&
+            typeof navigator.credentials?.get === 'function';
     },
 
     async request(controller, method, values = {}) {
@@ -29,7 +30,7 @@ const passkeyClient = {
             .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     },
 
-    async getCredential(options, create) {
+    async getCredential(options, create, request = {}) {
         const parse = create === true ? PublicKeyCredential.parseCreationOptionsFromJSON : PublicKeyCredential.parseRequestOptionsFromJSON;
         if (typeof parse === 'function') {
             options = parse.call(PublicKeyCredential, options);
@@ -45,7 +46,7 @@ const passkeyClient = {
         }
         const credential = create === true
             ? await navigator.credentials.create({publicKey: options})
-            : await navigator.credentials.get({publicKey: options});
+            : await navigator.credentials.get({publicKey: options, ...request});
         if (credential === null) {
             throw new Error('The passkey request was canceled.');
         }
@@ -64,6 +65,66 @@ const passkeyClient = {
             response.userHandle = source.userHandle === null ? null : this.toBase64Url(source.userHandle);
         }
         return {id: credential.id, rawId: this.toBase64Url(credential.rawId), type: credential.type, response};
+    },
+
+    // Offer saved keys through the browser without looking up the username on the server.
+    bindLogin() {
+        const button = document.getElementById('btnPasskeyLogin');
+        const passwordButton = document.getElementById('btnLogin');
+        const message = document.getElementById('passkeyLoginMessage');
+        const autofill = new AbortController();
+        let pendingOptions = null;
+        document.getElementById('passkeyLogin').hidden = false;
+
+        const signIn = async (conditional) => {
+            let verifying = false;
+            try {
+                // Reuse an in-flight options request if the user clicks before autofill is ready.
+                pendingOptions ??= this.request('users', 'passkeyLoginOptions');
+                const options = await pendingOptions;
+                pendingOptions = null;
+                if (conditional === true && autofill.signal.aborted === true) {
+                    return;
+                }
+                const request = conditional === true ? {mediation: 'conditional', signal: autofill.signal} : {};
+                const credential = await this.getCredential(options, false, request);
+                verifying = true;
+                passwordButton.disabled = true;
+                button.disabled = true;
+                const data = await this.request('users', 'loginPasskey', {
+                    CREDENTIAL: credential, REDIRECT: document.getElementById('REDIRECT_FULL').value
+                });
+                window.location.href = data.REDIRECT;
+            } catch (error) {
+                // Unavailable or canceled autofill should leave the ordinary login form alone.
+                if (conditional === false || verifying === true) {
+                    message.textContent = this.message(error);
+                    passwordButton.disabled = false;
+                    button.disabled = false;
+                }
+                if (autofill.signal.aborted === false || conditional === false) {
+                    pendingOptions = null;
+                }
+            }
+        };
+
+        passwordButton.addEventListener('click', () => autofill.abort());
+        button.addEventListener('click', function () {
+            autofill.abort();
+            button.disabled = true;
+            passwordButton.disabled = true;
+            message.textContent = '';
+            signIn(false);
+        });
+        if (typeof PublicKeyCredential.isConditionalMediationAvailable === 'function') {
+            PublicKeyCredential.isConditionalMediationAvailable().then(available => {
+                if (available === true && autofill.signal.aborted === false) {
+                    signIn(true);
+                }
+            }).catch(() => {
+                // The explicit button works even if the browser cannot check for autofill.
+            });
+        }
     },
 
     // Browser cancellation and lack of a matching credential use the same exception.

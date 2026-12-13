@@ -42,7 +42,7 @@ command. The command never loads the HTTP bootstrap or routes a web request.
 ## Writing migrations
 
 Use an increasing numeric prefix and a descriptive name, for example
-`003-page-index.sql` or `004-content-update.php`. Versions must be unique, including
+`005-page-index.sql` or `006-content-update.php`. Versions must be unique, including
 across SQL and PHP files. SQL files execute on the configured database and should
 support both engines. For engine-specific operations, a PHP file returns a callable:
 
@@ -77,6 +77,10 @@ an active lock file would defeat coordination between processes.
 
 Migration `002-audit-columns.php` provisions framework audit columns before normal
 writes. The generic CRUD helper retains its existing handling for custom tables.
+
+Migration `003-passkeys.php` creates passkey storage with site-wide sign-in off.
+Migration `004-passkey-status.php` adds per-key controls. Existing registrations
+stay enabled subject to the site-wide setting. Apply both before enabling sign-in.
 
 ## Regression checks
 
