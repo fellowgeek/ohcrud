@@ -102,7 +102,7 @@ cd private/hurl
 hurl --test --variable host=ohcrud.test *.hurl
 ```
 
-The legacy `test.sh` hardcodes `ohcrud.loc`, while Compose uses `ohcrud.test`. Security suites live separately under `private/hurl/security/`. CSRF validation remains active even in debug mode; run security checks with production-style debug settings.
+The legacy `test.sh` hardcodes `ohcrud.test`, while Compose uses `ohcrud.test`. Security suites live separately under `private/hurl/security/`. CSRF validation remains active even in debug mode; run security checks with production-style debug settings.
 
 ## Troubleshooting
 

@@ -112,12 +112,40 @@ User Interface
 }
 
 .card-login,
+.card-totp,
+.account-security {
+    width: min(calc(100% - 32px), 500px);
+}
+
+.card-login,
 .card-totp {
     position: absolute;
     top: 25%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(calc(100% - 32px), 500px);
+}
+
+.account-security {
+    margin: 24px auto;
+}
+
+.account-security > .card {
+    display: flow-root;
+}
+
+.account-security [hidden] {
+    display: none;
+}
+
+.account-security [role="status"]:empty {
+    margin: 0;
+}
+
+#securityQR svg {
+    display: block;
+    width: min(100%, 192px);
+    height: auto;
+    margin: 0 auto;
 }
 
 input.formRecordInput,

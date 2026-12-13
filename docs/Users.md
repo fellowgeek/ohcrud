@@ -62,6 +62,14 @@ Signed-in users manage their own factor at `/security/`:
 
 Enrollment returns a provisioning URI in `data.QR_CODE`. The existing authenticator stays active until the replacement is confirmed. Existing secrets are never redisplayed through admin endpoints, and generic user-table writes cannot change factor state. There is no built-in recovery-code flow or unrestricted admin factor reset; lost-factor recovery needs a separately controlled operational process.
 
+## Passkey sign-in
+
+Apply the database migrations and set `__OHCRUD_PASSKEY_ORIGIN__` in `public/settings.php` to the site's canonical HTTPS origin, such as `https://ohcrud.test`. Use the exact host and include the port if it differs from 443. The hostname is the WebAuthn relying-party ID. Moving to a different hostname requires new enrollment.
+
+In the admin sidebar, open **Server → Authentication** (`/?action=authentication`). Enable **Allow passkey sign-in** and save using your current administrator session. Users can add named passkeys from `/security/` after confirming their existing credentials. **Sign in with a passkey** on `/login/` uses the device's verification prompt to sign in without entering a password or TOTP. The existing sign-in provides a fallback if a passkey is lost or the browser cannot use it.
+
+Each account can enroll multiple passkeys. Removing a passkey ends sessions established with that credential. Turning off the site-wide switch ends passkey sessions and preserves enrolled credentials for future use. HTTP Basic and API token clients continue to use their existing authentication methods.
+
 ## PHP API
 
 | Method | Contract |

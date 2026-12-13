@@ -11,6 +11,26 @@ class cAdmin extends \ohCRUD\DB {
 
     public ?array $pagination = null;
 
+    // Update the installation-wide passkey policy from the current administrator session.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function setPasskeyPolicy($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $passkeys = new \ohCRUD\Passkeys;
+        if ($passkeys->setEnabled($request->payload->ENABLED ?? null) === false) {
+            return $this->error('Unable to change passkey policy. Check the setting and HTTPS configuration.', 403)->output();
+        }
+        $this->data = true;
+        return $this->output();
+    }
+
+    // Reserve authentication state and passkey data for dedicated security operations.
+    private function isInternalSecurityTable($table) {
+        return in_array(strtolower($table), ['authstate', 'passkeysettings', 'passkeys'], true);
+    }
+
     // This function returns a list of all the tables in the database.
     #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
     public function getTableList($request) {
@@ -29,7 +49,7 @@ class cAdmin extends \ohCRUD\DB {
         }
 
         $this->data = $this->details();
-        unset($this->data->AuthState);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys);
         unset($this->pagination);
 
         $this->output();
@@ -55,7 +75,7 @@ class cAdmin extends \ohCRUD\DB {
         if (isset($request->payload) == true && isset($request->payload->TABLE) == true) {
             // Cleanup the input data
             $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-            if (strtolower($table) === 'authstate') {
+            if ($this->isInternalSecurityTable($table) == true) {
                 return $this->error('This table requires its dedicated security operations.', 403)->output();
             }
             // Get column details for the given table
@@ -66,7 +86,7 @@ class cAdmin extends \ohCRUD\DB {
         }
         unset($this->pagination);
 
-        unset($this->data->AuthState);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys);
 
         // Update the COLUMNS details and add ICON based on detected data types.
         foreach($this->data as $outerIndex => $outerValue) {
@@ -114,7 +134,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
+        if ($this->isInternalSecurityTable($table) == true) {
             return $this->error('This table requires its dedicated security operations.', 403)->output();
         }
 
@@ -234,7 +254,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate' || strtolower($table) === 'users') {
+        if ($this->isInternalSecurityTable($table) == true || strtolower($table) === 'users') {
             return $this->error('This table requires its dedicated security operations.', 403)->output();
         }
 
@@ -285,7 +305,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
+        if ($this->isInternalSecurityTable($table) == true) {
             return $this->error('This table requires its dedicated security operations.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
@@ -335,7 +355,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate' || strtolower($table) === 'users') {
+        if ($this->isInternalSecurityTable($table) == true || strtolower($table) === 'users') {
             return $this->error('This table requires its dedicated security operations.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
@@ -699,7 +719,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
+        if ($this->isInternalSecurityTable($table) == true) {
             return $this->error('This table requires its dedicated security operations.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);

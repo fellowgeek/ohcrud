@@ -73,7 +73,7 @@ repository's coding-style reference and applies to new and modified code.
   and upload fixture. They create, update, upload, and delete data: use a disposable
   test environment. From `private/hurl/`, run
   `hurl --test --variable host=<test-host> *.hurl` after checking prerequisites.
-  `test.sh` hardcodes `ohcrud.loc`; the Compose configuration uses `ohcrud.test`.
+  `test.sh` hardcodes `ohcrud.test`; the Compose configuration uses `ohcrud.test`.
   CSRF failure coverage requires debug mode disabled.
 - README documentation advertises PHP >= 8.0; the Dockerfile currently uses PHP
   8.5. Do not silently raise language requirements; check dependency constraints

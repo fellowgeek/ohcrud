@@ -7,23 +7,162 @@ if (isset($_SESSION['User']) == false) {
 }
 $this->includeJSFile('/themes/admin/assets/js/qrcode.min.js', 2);
 $this->includeJSFile('/global/js/security.js', 3);
+
+// Offer enrollment when enabled and allow removal of existing credentials while disabled.
+$passkeysEnabled = false;
+$credentials = [];
+if (defined('__OHCRUD_PASSKEY_ORIGIN__') && \ohCRUD\Passkeys::relyingPartyId() !== null) {
+    $passkeys = new \ohCRUD\Passkeys;
+    $passkeysEnabled = $passkeys->enabled();
+    $credentials = $passkeys->listForUser();
+}
+$showPasskeys = $passkeysEnabled == true || $credentials !== [];
+if ($showPasskeys == true) {
+    $this->includeJSFile('/global/js/passkeys.js');
+}
 ?>
-<h1>Account security</h1>
-<p>To enable or replace your authenticator, enter your current password and, if already enabled, a fresh authenticator code. Your existing authenticator remains active until you confirm the replacement.</p>
-<form id="securityForm">
-    <p><label>Current password <input id="securityPassword" type="password" autocomplete="current-password" required></label></p>
-    <p><label>Current authenticator code <input id="securityCurrentCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"></label></p>
-    <button type="submit">Set up authenticator</button>
-    <button id="securityDisable" type="button">Disable authenticator</button>
-</form>
-<section id="securityEnrollment" hidden>
-    <h2>Confirm your authenticator</h2>
-    <p>Scan this code or enter the setup key in your authenticator, then enter its six-digit code below. Setup expires after five minutes.</p>
-    <div id="securityQR"></div>
-    <p><label>Setup key <input id="securityKey" readonly></label></p>
-    <form id="securityConfirmForm">
-        <label>New authenticator code <input id="securityNewCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
-        <button type="submit">Confirm authenticator</button>
-    </form>
-</section>
-<p id="securityMessage" role="status" aria-live="polite"></p>
+<div class="account-security">
+    <section class="card no-margin-horizontal">
+        <h1 class="card-header no-margin">Account security</h1>
+        <div class="card-content card-content-padding">
+            To enable or replace your authenticator, enter your current password and, if already enabled, a fresh authenticator code. Your existing authenticator remains active until you confirm the replacement.
+        </div>
+
+        <form id="securityForm">
+            <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
+                <ul>
+                    <li class="item-content item-input">
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="securityPassword">Current password</label>
+                            <div class="item-input-wrap">
+                                <input id="securityPassword" type="password" autocomplete="current-password" required>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="item-content item-input">
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="securityCurrentCode">Current authenticator code</label>
+                            <div class="item-input-wrap">
+                                <input id="securityCurrentCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="grid grid-gap grid-cols-1 medium-grid-cols-2 margin">
+                <button type="submit" class="button button-fill">Set up authenticator</button>
+                <button id="securityDisable" type="button" class="button button-outline">Disable authenticator</button>
+            </div>
+        </form>
+        <p id="securityMessage" class="margin-horizontal" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="securityEnrollment" class="card no-margin-horizontal" hidden>
+        <h2 class="card-header no-margin">Confirm your authenticator</h2>
+        <div class="card-content card-content-padding">
+            <p class="no-margin-top">Scan this code or enter the setup key in your authenticator, then enter its six-digit code below. Setup expires after five minutes.</p>
+            <div id="securityQR"></div>
+        </div>
+
+        <form id="securityConfirmForm">
+            <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
+                <ul>
+                    <li class="item-content item-input">
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="securityKey">Setup key</label>
+                            <div class="item-input-wrap">
+                                <input id="securityKey" type="text" readonly>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="item-content item-input">
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="securityNewCode">New authenticator code</label>
+                            <div class="item-input-wrap">
+                                <input id="securityNewCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="margin">
+                <button type="submit" class="button button-fill">Confirm authenticator</button>
+            </div>
+        </form>
+    </section>
+
+    <?php if ($showPasskeys == true) { ?>
+        <section class="card no-margin-horizontal">
+            <h2 class="card-header no-margin">Passkeys</h2>
+            <div class="card-content card-content-padding">
+                Use a passkey to sign in with your device. You can also sign in with your password and authenticator code if configured.
+            </div>
+
+            <form id="passkeyManage" method="post">
+                <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
+                    <ul>
+                        <li class="item-content item-input">
+                            <div class="item-inner">
+                                <label class="item-title item-label" for="passkeyPassword">Current password</label>
+                                <div class="item-input-wrap">
+                                    <input id="passkeyPassword" name="PASSWORD" type="password" autocomplete="current-password" required>
+                                </div>
+                            </div>
+                        </li>
+                        <?php if ((int) $_SESSION['User']->TOTP === 1) { ?>
+                            <li class="item-content item-input">
+                                <div class="item-inner">
+                                    <label class="item-title item-label" for="passkeyCode">Fresh authenticator code</label>
+                                    <div class="item-input-wrap">
+                                        <input id="passkeyCode" name="TOTP" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required>
+                                    </div>
+                                </div>
+                            </li>
+                        <?php } ?>
+                        <?php if ($passkeysEnabled == true) { ?>
+                            <li class="item-content item-input" data-passkey-enrollment hidden>
+                                <div class="item-inner">
+                                    <label class="item-title item-label" for="passkeyName">Passkey name</label>
+                                    <div class="item-input-wrap">
+                                        <input id="passkeyName" name="LABEL" type="text" maxlength="80" placeholder="My laptop">
+                                    </div>
+                                </div>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+                <?php if ($passkeysEnabled == true) { ?>
+                    <div class="margin" data-passkey-enrollment hidden>
+                        <button type="submit" name="operation" value="register" class="button button-fill">Add a passkey</button>
+                    </div>
+                <?php } ?>
+
+                <?php if ($credentials !== []) { ?>
+                    <div class="list media-list list-strong-ios list-dividers-ios inset-ios">
+                        <ul>
+                            <?php foreach ($credentials as $credential) { ?>
+                                <li class="item-content">
+                                    <div class="item-inner">
+                                        <div class="item-title-row">
+                                            <?php // Escape CMS template delimiters as well as HTML in the user-defined name. ?>
+                                            <div class="item-title"><?= strtr($this->escapeHTML($credential->LABEL), ['{' => '&#123;', '[' => '&#91;']) ?></div>
+                                            <div class="item-after">
+                                                <button type="submit" name="operation" value="<?= $this->escapeHTML($credential->ID) ?>" class="button button-outline">Remove</button>
+                                            </div>
+                                        </div>
+                                        <div class="item-subtitle">Added <?= gmdate('Y-m-d', (int) $credential->CREATED_AT) ?> UTC</div>
+                                        <?php if ($credential->LAST_USED_AT !== null) { ?>
+                                            <div class="item-subtitle">Last used <?= gmdate('Y-m-d', (int) $credential->LAST_USED_AT) ?> UTC</div>
+                                        <?php } ?>
+                                    </div>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                <?php } ?>
+            </form>
+            <p id="passkeyManageMessage" class="margin-horizontal" role="status" aria-live="polite"></p>
+        </section>
+    <?php } ?>
+</div>

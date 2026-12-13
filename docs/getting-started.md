@@ -6,7 +6,7 @@
 
 | Requirement | Purpose |
 | --- | --- |
-| PHP 8.1+ for the checked-in dependency lock | Monolog and OTPHP dependencies require at least 8.1; the Compose image uses 8.5 |
+| PHP 8.2+ for the checked-in dependency lock | The WebAuthn library requires at least 8.2. The Compose image uses 8.5. |
 | Composer | Install `public/composer.lock` dependencies and PSR-4 autoloading |
 | PDO plus `pdo_sqlite` or `pdo_mysql` | SQLite files or MySQL/MariaDB connections |
 | OpenSSL, sessions, JSON, PCRE, hash | Encryption, authentication, requests, and rendering |
@@ -98,6 +98,8 @@ Expect HTTP 200 and `Hello from ohCRUD!`. This command routes asset requests thr
 
 ## HTTPS development with Compose
 
+Start Docker Desktop or Docker Engine before running the Compose commands below. Run the commands from the ohCRUD repository root.
+
 1. Configure settings with the Compose MySQL values above, `/logs/` for logging, `/ramdisk/` for cache, and Secure cookies enabled. Set a unique secret.
 2. Install and trust a local certificate tool such as `mkcert`, then generate the files expected by Nginx:
 
@@ -114,12 +116,13 @@ Expect HTTP 200 and `Hello from ohCRUD!`. This command routes asset requests thr
    touch data.db
    docker compose run --rm composer_installation
    docker compose up -d --build mysql php web
+   docker compose ps
    docker compose logs mysql
    ```
 
    Wait until MariaDB is ready. `depends_on` does not establish database readiness. The `data.db` file prevents Docker from creating a directory for the SQLite bind mount, even when using MySQL. Ensure the container PHP user can write `logs/` and `public/global/files/`; set ownership for your platform instead of granting world-write permissions.
 
-5. Provision from a one-off PHP container:
+5. For a new database, [create the first administrator](#create-the-first-administrator). The setup script applies pending migrations before creating the account. To apply migrations separately, for example when upgrading an existing database, use the one-off PHP container command below.
 
    ```sh
    docker compose run --rm -v "$PWD/private:/private:ro" \
@@ -132,7 +135,33 @@ Stop with `docker compose down`. Do not add `-v` unless you intend to delete the
 
 ## Create the first administrator
 
-Supply these variables through your shell or secret manager:
+The setup script requires Bash and the OpenSSL command. Install Composer dependencies and configure `public/settings.php` before running it.
+
+### Docker Compose
+
+Keep Docker Desktop or Docker Engine running and complete the [HTTPS Compose setup](#https-development-with-compose) through step 4. That step starts the ohCRUD `mysql`, `php`, and `web` services. Wait until MariaDB is ready before creating the account. The script runs PHP in a one-off Compose container on the same network as MariaDB. The running `php` and `web` services serve the site when you sign in.
+
+```sh
+./private/create-admin.sh --docker admin admin@example.com
+```
+
+### Native Linux
+
+Make PHP available on your `PATH`. If your installation uses MySQL or MariaDB, start that database service before running the script.
+
+```sh
+./private/create-admin.sh admin admin@example.com
+```
+
+### Initial sign-in
+
+In both modes, use a username of 3–32 lowercase letters or digits and a valid email address. The script checks that the database has no users, applies pending migrations, and prints a randomly generated 32-character initial password after creating the administrator.
+
+Sign in at `/login/`, then open **Admin → Users** (`/?action=users`), edit your account, and replace the initial password. The admin form requires at least eight characters, including an uppercase letter, a lowercase letter, and a number. Configure an authenticator at `/security/`.
+
+### Manual native provisioning
+
+To use a password you supply, export the following variables and run the PHP command after applying the migrations.
 
 | Variable | Constraint |
 | --- | --- |
@@ -146,19 +175,6 @@ With the variables exported, run:
 php private/create-admin.php
 unset OHCRUD_ADMIN_PASSWORD
 ```
-
-For Compose, the command's fixed `../public` lookup needs a different mount layout from the migration CLI:
-
-```sh
-docker compose run --rm \
-    -v "$PWD/private:/workspace/private:ro" \
-    -v "$PWD/public:/workspace/public:ro" \
-    -e OHCRUD_ADMIN_USERNAME -e OHCRUD_ADMIN_EMAIL -e OHCRUD_ADMIN_PASSWORD \
-    php php /workspace/private/create-admin.php
-unset OHCRUD_ADMIN_PASSWORD
-```
-
-The container must use the MySQL configuration described above; SQLite provisioning also requires its configured file mount to be writable. The command creates a new administrator and does not reset an existing account. Sign in at `/login/`, then open `/?action=edit`. Configure an authenticator at `/security/`.
 
 ## Configuration reference
 
@@ -179,6 +195,7 @@ Definitions come from [settings.sample.php](../public/settings.sample.php) and [
 | `__OHCRUD_SECRET__` | Unique secret; replace the placeholder before first use |
 | `__OHCRUD_SESSION_LIFETIME__` | `3600` seconds, session cookie and authentication lifetime |
 | `__OHCRUD_SESSION_SECURE_COOKIE__` | `true`; requires HTTPS for normal browser session use |
+| `__OHCRUD_PASSKEY_ORIGIN__` | Empty by default. Set the canonical HTTPS origin to make passkey sign-in available in the admin UI. |
 | `__X_FRAME_OPTIONS__`, `__X_CONTENT_TYPE_OPTIONS__` | `SAMEORIGIN`, `nosniff` |
 | `__OHCRUD_DB_STAMP__` | `true`; creation/modification timestamp and user columns |
 | `__OHCRUD_DB_CONFIG__` | Single PDO connection configuration |

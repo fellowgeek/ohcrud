@@ -20,7 +20,7 @@
 
 			<!-- Your main view, should have " view-main" class -->
 			<div class="view view-main view-init safe-areas" data-url="/">
-				<div class="page" data-name="login">
+				<div class="page" data-name="<?= $this->path === '/security/' ? 'security' : 'login' ?>">
 
 					<!-- Scrollable page content-->
 					<div class="container">{{CMS:CONTENT}}</div>

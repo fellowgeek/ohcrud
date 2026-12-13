@@ -133,6 +133,63 @@ class cUsers extends \ohCRUD\DB {
         return $this->output();
     }
 
+    // Issue registration options after reauthenticating the account owner.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function passkeyRegistrationOptions($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->registrationOptions($payload->LABEL ?? null, $payload->PASSWORD ?? null, $payload->TOTP ?? null);
+        });
+    }
+
+    // Complete registration for the account that started the challenge.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function registerPasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->register($payload->CREDENTIAL ?? null);
+        });
+    }
+
+    // Remove a credential from the reauthenticated user's account.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function revokePasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->revoke($payload->ID ?? null, $payload->PASSWORD ?? null, $payload->TOTP ?? null);
+        });
+    }
+
+    // Start a username-free sign-in challenge.
+    #[\ohCRUD\Endpoint(permission: __OHCRUD_PERMISSION_ALL__, methods: ['POST'])]
+    public function passkeyLoginOptions($request) {
+        return $this->passkeyResponse($request, function ($passkeys) {
+            return $passkeys->loginOptions();
+        });
+    }
+
+    // Sign in only after verifying the authenticator's response.
+    #[\ohCRUD\Endpoint(permission: __OHCRUD_PERMISSION_ALL__, methods: ['POST'])]
+    public function loginPasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            if ($passkeys->loginWithPasskey($payload->CREDENTIAL ?? null) === false) {
+                return false;
+            }
+            return (object) ['loggedIn' => true, 'REDIRECT' => $this->localRedirect($payload->REDIRECT ?? '/')];
+        }, 401);
+    }
+
+    // Apply CSRF protection and return only the data the ceremony needs.
+    private function passkeyResponse($request, $action, $failureStatus = 403) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $result = $action(new \ohCRUD\Passkeys, $request->payload);
+        if ($result === false) {
+            return $this->error('Unable to complete the passkey request. Check your credentials or try again.', $failureStatus)->output();
+        }
+        $this->data = $result;
+        return $this->output();
+    }
+
     // Handles user logout
     #[\ohCRUD\Endpoint(permission: __OHCRUD_PERMISSION_ALL__, methods: ['POST'])]
     public function logout($request) {
@@ -149,6 +206,7 @@ class cUsers extends \ohCRUD\DB {
         $this->unsetSession('tempUser');
         $this->unsetSession('authentication');
         $this->unsetSession('pendingTOTP');
+        $this->unsetSession('pendingPasskey');
         $this->regenerateSession();
 
         $this->output();

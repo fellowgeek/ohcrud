@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Event listener for page initialization
-$$(document).on('page:init', function (e, pageObject) {
+$$(document).on('page:init', async function (e, pageObject) {
     // Log the page initialization event
     debugLog('event: "page:init" triggered for "' + pageObject.name + '"');
 
@@ -101,8 +101,33 @@ $$(document).on('page:init', function (e, pageObject) {
     // If the login page is initialized
     if (pageObject.name === 'login') {
 
-        // Logout user
-        logout();
+        // Complete the logout before starting any new browser sign-in challenge.
+        if (__LOGGED_IN__ === true) {
+            await logout();
+        }
+
+        const passkeyLogin = document.getElementById('passkeyLogin');
+        if (passkeyLogin !== null && passkeyClient.supported() === true) {
+            const button = document.getElementById('btnPasskeyLogin');
+            const message = document.getElementById('passkeyLoginMessage');
+            passkeyLogin.hidden = false;
+            button.addEventListener('click', async function () {
+                button.disabled = true;
+                message.textContent = '';
+                try {
+                    const options = await passkeyClient.request('users', 'passkeyLoginOptions');
+                    const credential = await passkeyClient.getCredential(options, false);
+                    const data = await passkeyClient.request('users', 'loginPasskey', {
+                        CREDENTIAL: credential, REDIRECT: document.getElementById('REDIRECT_FULL').value
+                    });
+                    window.location.href = data.REDIRECT;
+                } catch (error) {
+                    message.textContent = passkeyClient.message(error);
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        }
 
         // Bring inputs to focus
         $$('#USERNAME').focus();
@@ -862,11 +887,12 @@ $$(document).on('page:init', function (e, pageObject) {
 
 // Logout the user
 function logout(redirect = false) {
-    httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/users/logout/',
+    return httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/users/logout/',
         {
             method: 'POST',
             cache: 'no-cache',
             credentials: 'same-origin',
+            body: {},
             headers: new Headers(
                 {
                     'Content-Type': 'application/json'

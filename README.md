@@ -18,7 +18,7 @@ Models use SQL and fluent helpers; relationships, business validation, and appli
 
 **[Install and configure ohCRUD](docs/getting-started.md)**, then **[build a feature in five minutes](docs/quickstart.md)**. The quickstart adds a public greeting API and a rendered CMS page.
 
-The locked dependencies require **PHP 8.1 or newer**; the included development container uses PHP 8.5. You also need Composer and a supported PDO driver. See the installation guide for the complete extension and filesystem requirements.
+The locked dependencies require **PHP 8.2 or newer**. The included development container uses PHP 8.5. You also need Composer and a supported PDO driver. See the installation guide for the complete extension and filesystem requirements.
 
 After configuration, from the repository root:
 

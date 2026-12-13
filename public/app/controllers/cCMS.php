@@ -51,7 +51,7 @@ class cCMS extends \app\models\mPages {
     // Max recursive content
     public $maxRecursiveContent = 7;
     // Allowed CMS actions
-    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'logs'];
+    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'authentication', 'logs'];
     // Allowed components for instantiation
     public $allowedComponents = null;
 
@@ -95,8 +95,8 @@ class cCMS extends \app\models\mPages {
             }
         }
 
-        // Disable cache for login pages
-        if ($GLOBALS['PATH'] === '/login/') {
+        // Disable cache for sign-in and account security pages.
+        if ($GLOBALS['PATH'] === '/login/' || $GLOBALS['PATH'] === '/security/') {
             $this->useCache = false;
         }
 
@@ -331,9 +331,8 @@ class cCMS extends \app\models\mPages {
         // Try getting page content from file
         if ($this->isHardCoded($path) == true) {
             $content = $this->getContentFromFile($path);
-            // Handle special paths
-            if ($path === '/login/') {
-                // Set theme and layout
+            // Share the admin login layout between sign-in and account security.
+            if ($path === '/login/' || $path === '/security/') {
                 $content->theme = __OHCRUD_CMS_ADMIN_THEME__;
                 $content->layout = 'login';
             }
@@ -620,7 +619,8 @@ class cCMS extends \app\models\mPages {
         $output = '';
         $path = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', $this->path);
 
-        if ($this->isAdmin == true) {
+        // Keep the CMS edit shortcut off the account security form.
+        if ($this->isAdmin == true && $this->path !== '/security/') {
             $output.= '<div id="btnCMSEdit" data-url="' . $path . '?action=edit"></div>';
         }
 
@@ -722,6 +722,7 @@ class cCMS extends \app\models\mPages {
                 case 'tables':
                 case 'files':
                 case 'server':
+                case 'authentication':
                     $this->theme = __OHCRUD_CMS_ADMIN_THEME__;
                     $this->layout = 'tables';
                     break;
@@ -762,11 +763,11 @@ class cCMS extends \app\models\mPages {
         $themeContent->html = $output;
         $themeContent = $this->processContent($themeContent);
 
-        // Reuse the admin shell without initializing table controls on the server page.
+        // Reuse the tables layout without initializing table controls on the server pages.
         $output = $themeContent->html;
-        if ($this->actionMode === 'server') {
-            $output = str_replace('data-name="tables"', 'data-name="server"', $output);
-            $output = str_replace('ohCRUD Admin - Tables', 'ohCRUD Admin - Server', $output);
+        if (in_array($this->actionMode, ['server', 'authentication'], true) == true) {
+            $output = str_replace('data-name="tables"', 'data-name="' . $this->actionMode . '"', $output);
+            $output = str_replace('ohCRUD Admin - Tables', 'ohCRUD Admin - ' . ucfirst($this->actionMode), $output);
         }
 
         // Process theme (fix the path of all relative href and src attributes, add content, title, stylesheet, javascript, etc...)
@@ -805,11 +806,6 @@ class cCMS extends \app\models\mPages {
             );
         }
 
-        // Gather and process CSS and JS assets
-        $this->getMetaTags();
-        $this->getCSSAssets();
-        $this->getJSAssets();
-
         if ($this->actionMode == true) {
             $output = str_ireplace('{{CMS:CONTENT}}', $this->getAdminView($this->actionMode)->html, $output);
             $output = str_ireplace('{{CMS:THEME}}', $this->escapeHTML($this->content->theme), $output);
@@ -817,6 +813,11 @@ class cCMS extends \app\models\mPages {
             $output = str_ireplace('{{CMS:STATUS}}', $this->content->status, $output);
             $output = str_ireplace('{{CMS-IS-DELETED}}', $this->content->isDeleted, $output);
         }
+
+        // Gather assets after rendering the admin view so its asset requests are included.
+        $this->getMetaTags();
+        $this->getCSSAssets();
+        $this->getJSAssets();
 
         // Replace ohCRUD core content templates with the proccessed content from the cms
         $output = str_ireplace("{{CMS:CONTENT}}", $this->content->html . "{{CMS:UNCACHABLE-HTML}}", $output);

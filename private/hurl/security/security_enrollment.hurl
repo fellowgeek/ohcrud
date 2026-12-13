@@ -18,6 +18,10 @@ HTTP 200
 [Asserts]
 body contains "Account security"
 body contains "/global/js/security.js"
+body contains "/themes/admin/assets/css/framework7-bundle.min.css"
+body contains "data-name=\"security\""
+body not contains "data-name=\"login\""
+body not contains "id=\"btnCMSEdit\""
 
 POST {{base}}/ohcrud/admin/getUserSecrets/
 Content-Type: application/json

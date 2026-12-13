@@ -55,9 +55,10 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
     try:
         assert 'not been initialized' in run('--status')
         assert not (root / 'test.sqlite').exists()
-        assert '2 migration(s) applied' in run()
-        for table in ('Users', 'Pages', 'Files', 'AuthState', 'Migrations'):
+        assert '3 migration(s) applied' in run('--require-empty-users')
+        for table in ('Users', 'Pages', 'Files', 'AuthState', 'Migrations', 'Passkeys'):
             query('SELECT COUNT(*) FROM ' + table)
+        assert query('SELECT ENABLED, VERSION FROM PasskeySettings') == [{'ENABLED': 0, 'VERSION': 0}]
         assert query('SELECT COUNT(*) AS n FROM Users')[0]['n'] == 0
         assert query('SELECT COUNT(*) AS n FROM Pages')[0]['n'] == 1
         for table in ('Users', 'Pages', 'Files'):
@@ -66,24 +67,27 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
         assert '0 migration(s) applied' in run()
         assert query('SELECT TITLE FROM Pages')[0]['TITLE'] == 'Preserved page'
         assert 'Applied: 002-audit-columns.php' in run('--status')
-        third = private / 'migrations/003-fixture.sql'
-        third.write_text('CREATE TABLE MigrationFixture (ID INTEGER PRIMARY KEY); INSERT INTO MigrationFixture VALUES (1);')
-        assert 'Pending: 003-fixture.sql' in run('--status')
+        fixture = private / 'migrations/004-fixture.sql'
+        fixture.write_text('CREATE TABLE MigrationFixture (ID INTEGER PRIMARY KEY); INSERT INTO MigrationFixture VALUES (1);')
+        query("INSERT INTO Users (USERNAME, EMAIL, HASH, TOKEN, STATUS, PERMISSIONS) VALUES ('inactive', 'inactive@example.test', 'test-hash', 'test-token', 0, 2)")
+        assert 'already has users' in run('--require-empty-users', success=False)
+        assert 'Pending: 004-fixture.sql' in run('--status')
+        query("DELETE FROM Users WHERE USERNAME = 'inactive'")
         assert '1 migration(s) applied' in run()
         assert '0 migration(s) applied' in run()
         assert query('SELECT COUNT(*) AS n FROM MigrationFixture')[0]['n'] == 1
-        failed = private / 'migrations/004-failure.sql'
+        failed = private / 'migrations/005-failure.sql'
         failed.write_text('CREATE TABLE PartialMigration (ID INTEGER); INVALID SQL;')
-        assert '004-failure.sql' in run(success=False)
-        assert query("SELECT COUNT(*) AS n FROM Migrations WHERE NAME = '004-failure.sql'")[0]['n'] == 0
+        assert '005-failure.sql' in run(success=False)
+        assert query("SELECT COUNT(*) AS n FROM Migrations WHERE NAME = '005-failure.sql'")[0]['n'] == 0
         if not mysql:
             assert query("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'PartialMigration'")[0]['n'] == 0
         failed.write_text('CREATE TABLE IF NOT EXISTS PartialMigration (ID INTEGER);')
         assert '1 migration(s) applied' in run()
-        original = third.read_text()
-        third.write_text(original + '\n-- altered after application')
+        original = fixture.read_text()
+        fixture.write_text(original + '\n-- altered after application')
         assert 'modified' in run('--status', success=False)
-        third.write_text(original)
+        fixture.write_text(original)
         if not mysql:
             with open(config['SQLITE_DB'] + '.migration.lock', 'w') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -92,11 +96,11 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
         older.write_text('SELECT 1;')
         assert 'precedes applied history' in run(success=False)
         older.unlink()
-        duplicate = private / 'migrations/003-duplicate.sql'
+        duplicate = private / 'migrations/004-duplicate.sql'
         duplicate.write_text('SELECT 1;')
         assert 'Duplicate migration version' in run(success=False)
         duplicate.unlink()
-        third.unlink()
+        fixture.unlink()
         assert 'missing or modified' in run('--status', success=False)
         print(config['DRIVER'] + ' CLI setup, repeat runs, audit fields, migrations, failure recovery and history checks passed.')
     finally:

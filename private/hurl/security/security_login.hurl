@@ -6,6 +6,24 @@ csrf: regex /__CSRF__ = '(.*?)'/
 [Asserts]
 body not contains "<script>window.audit=1</script>"
 body contains "&quot;&gt;&lt;script&gt;"
+body not contains "Sign in with a passkey"
+body contains "data-name=\"login\""
+
+# The passkey endpoints fail closed on an installation without an enabled policy.
+POST {{base}}/ohcrud/users/passkeyLoginOptions/
+Content-Type: application/json
+{"CSRF":"{{csrf}}"}
+HTTP 403
+
+POST {{base}}/ohcrud/users/loginPasskey/
+Content-Type: application/json
+{"CSRF":"{{csrf}}","CREDENTIAL":{}}
+HTTP 401
+
+POST {{base}}/ohcrud/users/passkeyLoginOptions/
+Content-Type: application/json
+{}
+HTTP 400
 
 POST {{base}}/ohcrud/users/login/
 Content-Type: application/json

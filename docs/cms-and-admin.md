@@ -119,6 +119,7 @@ Uploads are publicly served assets. A database `STATUS` or a restricted page con
 | `/?action=files` | Upload and browse media |
 | `/?action=logs` | Browse and clear application logs |
 | `/?action=server` | Server information view |
+| `/?action=authentication` | Site-wide passkey sign-in settings under **Server → Authentication** |
 | `/?action=sql` | SQL interface; execution disabled by default |
 | `/security/` | Signed-in user's own authenticator management |
 

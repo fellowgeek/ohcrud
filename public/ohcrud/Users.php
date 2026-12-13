@@ -140,10 +140,10 @@ class Users extends \ohCRUD\DB {
         return false;
     }
 
-    // Reauthenticate the current user before changing their authenticator.
-    private function reauthenticateForTOTP($password, $code) {
+    // Reauthenticate the current user before changing account security settings.
+    protected function reauthenticate($password, $code) {
         $id = $_SESSION['User']->ID ?? null;
-        if ($id === null || is_string($password) == false ||
+        if ($id === null || is_string($password) == false || strlen($password) > 4096 ||
             $this->allowAuthenticationAttempt('factor-password:' . $id, 5) == false) {
             return false;
         }
@@ -161,7 +161,7 @@ class Users extends \ohCRUD\DB {
     // Keep a replacement secret pending until its owner proves possession.
     public function beginTOTP($password, $code = null) {
         $this->unsetSession('pendingTOTP');
-        $user = $this->reauthenticateForTOTP($password, $code);
+        $user = $this->reauthenticate($password, $code);
         if ($user === false) {
             return false;
         }
@@ -200,7 +200,7 @@ class Users extends \ohCRUD\DB {
 
     // Disabling a factor requires the password and the currently enrolled factor.
     public function disableTOTP($password, $code) {
-        $user = $this->reauthenticateForTOTP($password, $code);
+        $user = $this->reauthenticate($password, $code);
         return $user !== false ? $this->replaceTOTP($user, '', $this::INACTIVE) : false;
     }
 
@@ -252,8 +252,9 @@ class Users extends \ohCRUD\DB {
     // Authenticate and check if the user has TOTP enabled
     public function login($username, $password, $token = null) {
 
-        // A new password attempt supersedes any previous MFA challenge.
+        // A new password attempt supersedes previous sign-in challenges.
         $this->unsetSession('tempUser');
+        $this->unsetSession('pendingPasskey');
         if ($this->allowAuthenticationAttempt('ip:' . ($_SERVER['REMOTE_ADDR'] ?? 'cli'), 100) == false) {
             return false;
         }
@@ -451,7 +452,7 @@ class Users extends \ohCRUD\DB {
     }
 
     // Consume an attempt atomically; cookies and parallel workers share these limits.
-    private function allowAuthenticationAttempt($key, $limit) {
+    protected function allowAuthenticationAttempt($key, $limit) {
         if ($this->initializeAuthenticationState($key) == false) {
             return false;
         }
@@ -469,15 +470,15 @@ class Users extends \ohCRUD\DB {
     }
 
     // Bind sessions and pending challenges to the current account security state.
-    private function authenticationFingerprint($user) {
+    protected function authenticationFingerprint($user) {
         return hash_hmac('sha256', json_encode([
             $user->ID, $user->PASSWORD, $user->TOKEN, $user->TOTP_SECRET,
             $user->STATUS, $user->PERMISSIONS, $user->TOTP, $user->USERNAME,
         ]), __OHCRUD_SECRET__);
     }
 
-    // Complete authentication consistently for passwords, TOTP and API tokens.
-    private function createUserSession($user) {
+    // Complete authentication consistently for passwords, TOTP, passkeys and API tokens.
+    protected function createUserSession($user, $passkey = null) {
         $statement = $this->db->prepare('UPDATE AuthState SET ATTEMPTS = 0 WHERE ID = :password OR ID = :totp');
         $statement->execute([
             ':password' => hash('sha256', 'password:' . strtolower($user->USERNAME)),
@@ -487,12 +488,14 @@ class Users extends \ohCRUD\DB {
             'fingerprint' => $this->authenticationFingerprint($user),
             'created' => time(),
             'lastUsed' => time(),
+            'passkey' => $passkey,
         ];
         $user->loggedIn = true;
         $this->sanitizeUser($user);
         $this->regenerateSession();
         $this->unsetSession('tempUser');
         $this->unsetSession('pendingTOTP');
+        $this->unsetSession('pendingPasskey');
         $this->setSession('authentication', $authentication);
         $this->setSession('User', $user);
         return $user;
@@ -509,11 +512,14 @@ class Users extends \ohCRUD\DB {
             isset($authentication->fingerprint, $authentication->created, $authentication->lastUsed) == false ||
             time() - $authentication->created >= __OHCRUD_SESSION_LIFETIME__ ||
             time() - $authentication->lastUsed >= __OHCRUD_SESSION_LIFETIME__ ||
-            hash_equals($this->authenticationFingerprint($user), $authentication->fingerprint) == false) {
+            hash_equals($this->authenticationFingerprint($user), $authentication->fingerprint) == false ||
+            (isset($authentication->passkey) == true &&
+                Passkeys::sessionCredentialIsActive($this->db, $user->ID, $authentication->passkey) == false)) {
             $this->unsetSession('User');
             $this->unsetSession('authentication');
             $this->unsetSession('tempUser');
             $this->unsetSession('pendingTOTP');
+            $this->unsetSession('pendingPasskey');
             $this->regenerateSession();
             return false;
         }

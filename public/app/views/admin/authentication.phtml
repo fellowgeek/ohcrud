@@ -1,0 +1,29 @@
+<?php
+    // Prevent direct access to this view.
+    if (isset($GLOBALS['OHCRUD']) == false) { die(); }
+    if ($this->isAdmin == false) { return; }
+
+    // Keep the installation-wide switch separate from per-account enrollment.
+    $passkeys = new \ohCRUD\Passkeys;
+    $policy = $passkeys->settings();
+    $passkeyConfigured = \ohCRUD\Passkeys::relyingPartyId() !== null;
+    $passkeyAllowed = (int) ($policy->ENABLED ?? 0) === 1;
+?>
+<div class="card">
+    <div class="card-header">Authentication</div>
+    <div class="card-content card-content-padding">
+        <?php if ($policy === null) { ?>
+            <p>Apply the database migrations to configure passkey sign-in.</p>
+        <?php } elseif ($passkeyConfigured == false && $passkeyAllowed == false) { ?>
+            <p>Configure the canonical HTTPS origin in your deployment settings to enable passkeys.</p>
+        <?php } else { ?>
+            <?php $this->includeJSFile('/global/js/passkeys.js'); ?>
+            <form id="passkeyPolicy" method="post">
+                <p><label><input type="checkbox" name="ENABLED" <?= $passkeyAllowed == true ? 'checked' : '' ?>> Allow passkey sign-in</label></p>
+                <p>Users manage their own passkeys under <a href="/security/" class="external">Account security</a>. Turning this off ends sessions started with a passkey and preserves enrolled credentials.</p>
+                <button type="submit" class="button button-fill">Save authentication settings</button>
+            </form>
+            <p id="passkeyPolicyMessage" role="status" aria-live="polite"></p>
+        <?php } ?>
+    </div>
+</div>
