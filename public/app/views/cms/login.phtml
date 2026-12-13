@@ -13,29 +13,43 @@ if ($passkeyLogin == true) {
 ?>
 <input type="hidden" id="REDIRECT_FULL" name="REDIRECT_FULL" value="<?= strtr($this->escapeHTML($loginRedirect), ['{' => '&#123;', '[' => '&#91;']) ?>">
 
-<div class="account-sheet card-login">
-    <h1>Sign in</h1>
-    <form id="loginForm" method="post">
-        <label for="USERNAME">Username</label>
-        <input type="text" id="USERNAME" name="USERNAME" autocomplete="<?= $passkeyLogin == true ? 'username webauthn' : 'username' ?>" autocapitalize="none" spellcheck="false" maxlength="100" required>
-        <label for="PASSWORD">Password</label>
-        <div class="password-field">
-            <input type="password" id="PASSWORD" name="PASSWORD" autocomplete="current-password" maxlength="100" required>
-            <button class="password-reveal" type="button" aria-label="Show password" aria-controls="PASSWORD">
-                <i class="f7-icons" aria-hidden="true">eye</i>
-            </button>
+<div class="card card-login no-margin">
+    <h1 class="card-header no-margin">Please sign in</h1>
+    <form class="card-content" id="loginForm" method="post">
+        <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
+            <ul>
+                <li class="item-content item-input">
+                    <div class="item-inner">
+                        <label class="item-title item-label" for="USERNAME">Username</label>
+                        <div class="item-input-wrap">
+                            <input type="text" id="USERNAME" name="USERNAME" autocomplete="<?= $passkeyLogin == true ? 'username webauthn' : 'username' ?>" autocapitalize="none" spellcheck="false" maxlength="100" required>
+                        </div>
+                    </div>
+                </li>
+                <li class="item-content item-input">
+                    <div class="item-inner">
+                        <label class="item-title item-label" for="PASSWORD">Password</label>
+                        <div class="item-input-wrap">
+                            <input type="password" id="PASSWORD" name="PASSWORD" autocomplete="current-password" maxlength="100" required>
+                            <button class="password-reveal link icon-only" type="button" aria-label="Show password" aria-controls="PASSWORD">
+                                <i class="f7-icons" aria-hidden="true">eye</i>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
         </div>
-        <p class="account-message" id="loginMessage" role="alert"></p>
-        <button id="btnLogin" type="submit" class="account-button primary">Sign in</button>
+        <p class="account-message margin-horizontal" id="loginMessage" role="alert"></p>
+        <div class="grid grid-gap grid-cols-2 margin">
+            <button id="btnLogin" type="submit" class="button button-fill">Login</button>
+            <a id="btnLoginCancel" class="external button button-outline" href="<?= strtr($this->escapeHTML($backPath), ['{' => '&#123;', '[' => '&#91;']) ?>">Cancel</a>
+        </div>
     </form>
     <?php if ($passkeyLogin == true) { ?>
-        <div id="passkeyLogin" hidden>
+        <div id="passkeyLogin" class="margin" hidden>
             <div class="account-divider" role="status">or</div>
-            <button id="btnPasskeyLogin" type="button" class="account-button">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 14a6 6 0 1 0-4-4l-8 8v4h4l1-3h3v-2z"></path>
-                    <circle cx="16.5" cy="7.5" r="1"></circle>
-                </svg>
+            <button id="btnPasskeyLogin" type="button" class="button button-outline">
+                <i class="icon f7-icons" aria-hidden="true">lock</i>
                 <span>Sign in with a passkey</span>
             </button>
             <p id="passkeyLoginMessage" class="account-message" role="status"></p>
@@ -43,19 +57,26 @@ if ($passkeyLogin == true) {
     <?php } ?>
 </div>
 
-<div class="account-sheet card-totp" hidden>
-    <h1>Verify your sign-in</h1>
-    <p>Enter the six-digit code from your authenticator app.</p>
-    <form id="verifyForm" method="post">
-        <label for="TOTP">Authenticator code</label>
-        <input type="text" id="TOTP" name="TOTP" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
-        <p class="account-message" id="verifyMessage" role="alert"></p>
-        <button id="btnLoginVerify" type="submit" class="account-button primary">Verify code</button>
+<div class="card card-totp no-margin" hidden>
+    <h1 class="card-header no-margin">Verify your sign-in</h1>
+    <form class="card-content" id="verifyForm" method="post">
+        <p class="margin-horizontal">Enter the six-digit code from your authenticator app.</p>
+        <div class="list list-strong-ios inset-ios no-margin-vertical">
+            <ul>
+                <li class="item-content item-input">
+                    <div class="item-inner">
+                        <label class="item-title item-label" for="TOTP">Authenticator code</label>
+                        <div class="item-input-wrap">
+                            <input type="text" class="input-code" id="TOTP" name="TOTP" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <p class="account-message margin-horizontal" id="verifyMessage" role="alert"></p>
+        <div class="grid grid-gap grid-cols-2 margin">
+            <button id="btnLoginVerify" type="submit" class="button button-fill">Verify</button>
+            <a class="external button button-outline" href="/login/?redirect=<?= rawurlencode($loginRedirect) ?>">Cancel</a>
+        </div>
     </form>
-    <a class="external account-back" href="/login/?redirect=<?= rawurlencode($loginRedirect) ?>">Back to sign in</a>
 </div>
-<nav class="account-links">
-    <a id="btnLoginCancel" class="external" href="<?= strtr($this->escapeHTML($backPath), ['{' => '&#123;', '[' => '&#91;']) ?>">
-        <i class="f7-icons" aria-hidden="true">arrow_left</i> Back to site
-    </a>
-</nav>

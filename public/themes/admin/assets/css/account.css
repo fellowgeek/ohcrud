@@ -1,415 +1,162 @@
-/* Shared login and account controls in the admin theme. */
-.account-page {
-    --account-ink: #17263d;
-    --account-muted: #52637a;
-    --account-accent: #075fc8;
-    --account-line: #dce2eb;
-    --account-input: #a7b4c6;
-    --account-sheet: #fff;
-    --account-soft: #f0f5fb;
-    --account-danger: #b42330;
-    --account-success: #126344;
-    --account-padding: 32px;
-    --account-ground: #f1f4f9;
-}
-
-.dark .account-page {
-    --account-ink: #f3f6fc;
-    --account-muted: #bdc8db;
-    --account-accent: #85bcff;
-    --account-line: #3b485d;
-    --account-input: #6f829d;
-    --account-sheet: #1c2739;
-    --account-soft: #26364e;
-    --account-danger: #ff9e9e;
-    --account-success: #83dfb8;
-    --account-ground: #101b2b;
-    color-scheme: dark;
-}
-
+/* Keep the admin page background and Framework7 card, list and button styles. */
 .account-page .container {
-    display: flex;
     box-sizing: border-box;
-    padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
-    background: var(--account-ground);
-    color: var(--account-ink);
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
     overflow: auto;
-    scrollbar-color: var(--account-input) transparent;
-    font-size: 16px;
-    line-height: 1.5;
 }
 
 .account-shell {
-    width: min(100%, 424px);
-    margin: auto;
-    min-width: 0;
-}
-
-[data-name="security"] .account-shell {
-    width: min(100%, 600px);
-}
-
-.account-page .account-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    margin: 0 auto 24px;
-    color: var(--account-ink);
-    font-size: 23px;
-    font-weight: 750;
-    letter-spacing: -0.03em;
-}
-
-.account-brand svg, .account-shell .account-link, .account-shell a:not(.account-brand) {
-    color: var(--account-accent);
-}
-
-.account-sheet {
-    background: var(--account-sheet);
-    box-shadow: 0 10px 32px rgba(17, 38, 69, 0.09);
-    border-radius: 16px;
-    padding: var(--account-padding);
+    max-width: 500px;
+    margin: max(0px, calc(25vh - 166px)) auto 0;
     overflow-wrap: anywhere;
 }
 
-.account-sheet h1 {
-    font-size: 26px;
-    line-height: 1.24;
-    letter-spacing: -0.025em;
-    margin: 0;
+[data-name="security"] .account-shell {
+    max-width: 560px;
+    margin-top: min(8vh, 72px);
 }
 
-.account-sheet p, .account-sheet small {
-    display: block;
-    color: var(--account-muted);
-    font-size: 14px;
-    font-weight: 400;
-    margin: 6px 0 0;
-    line-height: 1.5;
+/* Contain the action grid's bottom margin inside the card, including password-only sites. */
+.account-shell .card {
+    display: flow-root;
 }
 
 .account-shell [hidden], .account-message:empty {
-    display: none;
-}
-
-.account-sheet summary::-webkit-details-marker {
-    display: none;
-}
-
-.account-sheet label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin: 18px 0 6px;
-}
-
-.account-sheet input:not([type="hidden"]) {
-    display: block;
-    width: 100%;
-    padding: 10px 12px;
-    box-sizing: border-box;
-    height: 46px;
-    border: 1px solid var(--account-input);
-    border-radius: 8px;
-    background: var(--account-sheet);
-    color: var(--account-ink);
-    caret-color: var(--account-accent);
-    font-size: 16px;
-}
-
-.account-sheet input::placeholder {
-    color: var(--account-muted);
-}
-
-.account-sheet input[inputmode="numeric"] {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.3em;
+    display: none !important;
 }
 
 .account-shell :is(input, button, a, summary):focus-visible {
-    outline: 2px solid var(--account-accent);
-    outline-offset: 2px;
-}
-
-.account-sheet input:focus-visible {
+    outline: 2px solid var(--f7-theme-color);
     outline-offset: -2px;
 }
 
-.account-shell ::selection {
-    color: #fff;
-    background: #075fc8;
+.account-shell button:disabled {
+    opacity: var(--f7-disabled-opacity);
+    cursor: wait;
 }
 
-.account-shell button, .account-sheet summary {
-    cursor: pointer;
+.account-shell .card-header h1 {
     font: inherit;
-    font-weight: 600;
 }
 
-.account-shell button {
-    width: auto;
-    border: 0;
+.account-shell #PASSWORD {
+    padding-right: 44px;
+}
+
+.account-shell .password-reveal {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 44px;
+    min-height: 44px;
     padding: 0;
     background: transparent;
-    color: inherit;
-    min-height: 44px;
+    border: 0;
+    color: var(--f7-theme-color);
+    cursor: pointer;
 }
 
-.account-shell .account-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--account-input);
-    border-radius: 8px;
-    width: 100%;
-    padding: 10px 14px;
-    gap: 10px;
-    line-height: 1.4;
-}
-
-.account-shell .primary {
-    background: #075fc8;
-    border-color: transparent;
-    color: #fff;
-}
-
-.card-login .primary, .card-totp .primary, .account-sheet .account-message:not(:empty) {
-    margin-top: 22px;
-}
-
-.account-sheet .account-message, .account-shell .danger {
-    color: var(--account-danger);
-}
-
-.account-sheet .account-message.success {
-    color: var(--account-success);
-}
-
-.account-shell .account-button.danger {
-    background: #b42330;
-    color: #fff;
-}
-
-.account-shell .f7-icons {
-    font-size: 20px;
-}
-
-.password-field {
-    position: relative;
-}
-
-.password-field #PASSWORD {
-    padding-right: 48px;
-}
-
-.password-field .password-reveal {
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 44px;
-    color: var(--account-muted);
-    border-radius: 8px;
+.account-shell .password-reveal i {
+    font-size: 22px;
 }
 
 .account-divider {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: var(--account-muted);
-    margin: 16px 0;
-    font-size: 14px;
+    text-align: center;
+    margin-bottom: 12px;
 }
 
-.account-divider::before, .account-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--account-line);
+#btnPasskeyLogin i {
+    font-size: 17px;
 }
 
-.account-links, .account-heading, .saved-passkey, .method-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+.account-shell .account-message {
+    color: var(--f7-color-red);
+    font-size: var(--f7-font-size);
 }
 
-.account-links {
-    justify-content: center;
-    margin: 12px 4px 0;
+.account-shell .account-message.success {
+    color: var(--f7-text-color);
 }
 
-.account-links a, .account-shell .account-link, .account-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: 14px;
-    font-weight: 600;
-    text-underline-offset: 3px;
-}
-
-.account-links .f7-icons {
-    font-size: 16px;
-}
-
-.account-back {
-    margin-top: 12px;
-}
-
-.account-security {
-    padding-bottom: 8px;
-}
-
-.account-security + .account-links {
-    justify-content: space-between;
-}
-
-.account-heading {
-    padding-bottom: 24px;
-}
-
-.account-heading strong {
-    color: var(--account-ink);
-}
-
-.account-heading button, .saved-passkey button {
+.account-security #securityLogout, .saved-passkey .button {
     flex-shrink: 0;
-}
-
-.account-security #securityNotice:not(:empty) {
-    margin: 0 0 18px;
-}
-
-.account-security details {
-    border-top: 1px solid var(--account-line);
-    scroll-margin-block: 16px;
+    width: auto;
+    margin: 0;
 }
 
 .account-security summary {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) auto 16px;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 0;
+    cursor: pointer;
     list-style: none;
+    scroll-margin-block: 16px;
 }
 
-.account-security summary small {
-    margin-top: 2px;
+.account-security summary::-webkit-details-marker {
+    display: none;
 }
 
-.account-security summary i:first-child {
-    font-size: 23px;
+.account-security summary .item-title {
+    white-space: normal;
 }
 
-.account-security summary i:last-child {
-    color: var(--account-muted);
+.account-security summary small, .saved-passkey small {
+    display: block;
+    font-size: var(--f7-font-size);
+    color: var(--f7-text-color);
+    opacity: 0.7;
+}
+
+.account-security summary .item-after {
+    color: var(--f7-theme-color);
+}
+
+.account-security .item-after i {
+    margin-left: 6px;
     font-size: 16px;
-    transition: transform 160ms ease-out;
 }
 
-.account-security details[open] summary i:last-child {
+.account-security details[open] .item-after i {
     transform: rotate(180deg);
 }
 
-.method-action {
-    font-size: 14px;
-    color: var(--account-accent);
-}
-
 .method-body {
-    padding-bottom: 24px;
+    font-size: var(--f7-font-size);
+    padding-bottom: 16px;
 }
 
-.method-body p:first-child {
-    margin-top: 0;
+/* Framework7 indents nested lists. The form already has the card's horizontal inset. */
+.method-body .list ul, .method-body .item-content {
+    padding-left: 0;
 }
 
 .saved-passkey {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--account-line);
-}
-
-.saved-passkey small {
-    margin: 2px 0;
-}
-
-.method-buttons {
-    margin-top: 20px;
-    justify-content: start;
-}
-
-.method-buttons .account-button {
-    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
 #securityQR svg {
     display: block;
-    width: min(100%, 200px);
+    width: 100%;
+}
+
+#securityKey {
     height: auto;
-    margin: 16px auto;
-    padding: 16px;
-    background: #fff;
-    box-sizing: border-box;
+    field-sizing: content;
+    resize: none;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: var(--f7-font-size);
 }
 
-.account-shell button:disabled {
-    opacity: 0.65;
-    cursor: wait;
-}
+@media (max-width: 480px) {
+    .account-security .method-buttons {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
 
-.account-shell button:active {
-    opacity: 0.82;
-}
-
-@media (hover: hover) {
-    .account-shell button.primary:hover:enabled {
-        background: #064c9e;
-    }
-    .account-shell .account-button:not(.primary):hover:enabled {
-        background: var(--account-soft);
-    }
-    .account-shell a:not(.account-brand):hover, .account-shell .account-link:hover, .account-security summary:hover .method-action {
-        text-decoration: underline;
-    }
-}
-
-@media (max-width: 540px) {
-    .account-page {
-        --account-padding: 20px;
-    }
-    .account-sheet h1 {
-        font-size: 22px;
-    }
-    .account-security summary {
-        grid-template-columns: 22px minmax(0, 1fr) auto 14px;
-        gap: 8px;
-    }
-    .account-security summary small {
-        font-size: 13px;
-    }
-    .account-heading, .account-links, .method-buttons {
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-    .account-links a {
-        font-size: 13px;
-    }
-}
-
-@media (max-width: 360px) {
-    .account-security summary {
-        grid-template-columns: 22px minmax(0, 1fr) 14px;
-    }
-    .method-action {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .account-security summary i:last-child {
-        transition: none;
+    .account-security .item-after {
+        font-size: 0;
     }
 }

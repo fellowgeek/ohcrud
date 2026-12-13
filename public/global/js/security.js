@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
         label.hidden = removing;
         passkeys.elements.LABEL.disabled = removing;
         warning.hidden = removing === false;
-        submit.classList.toggle('danger', removing);
+        submit.classList.toggle('color-red', removing);
         submit.textContent = removing === true ? 'Remove passkey' : 'Add passkey';
         passkeys.hidden = removing === false && (document.querySelector('[data-passkey-enrollment]') === null || passkeyClient.supported() === false);
         if (removing === true) {
