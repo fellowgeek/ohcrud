@@ -43,6 +43,7 @@ HTTP 200
 [Asserts]
 body contains "data-name=\"security\""
 body contains "Account security"
+body not contains "Manage users"
 body contains "id=\"securityLogout\""
 body contains "id=\"passwordForm\""
 body not contains "id=\"loginForm\""
@@ -52,4 +53,6 @@ body not contains "example.invalid"
 GET {{base}}/security/
 HTTP 200
 [Asserts]
-body contains "Signed in as <strong>testadmin</strong>"
+body contains "Signed in as"
+xpath "string(//header//strong)" == "testadmin"
+body not contains "Manage users"

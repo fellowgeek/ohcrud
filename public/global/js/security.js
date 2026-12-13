@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         other.open = false;
                     }
                 }
-                section.scrollIntoView({block: 'nearest'});
+                section.querySelector('.method-body').scrollIntoView({block: 'nearest'});
                 return;
             }
             section.querySelectorAll('form').forEach(form => form.reset());

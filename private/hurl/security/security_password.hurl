@@ -45,7 +45,8 @@ body not contains "Changed-password"
 GET {{base}}/login/
 HTTP 200
 [Asserts]
-body contains "Signed in as <strong>testreader</strong>"
+body contains "Signed in as"
+xpath "string(//header//strong)" == "testreader"
 body not contains "Manage users"
 
 POST {{base}}/ohcrud/users/logout/
