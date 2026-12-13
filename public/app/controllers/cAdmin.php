@@ -535,7 +535,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Prepare the data : PASSWORD
         if (isset($request->payload->PASSWORD) == true && $request->payload->PASSWORD !== '**********') {
-            $checkPasswordSecurity = $this->checkPasswordSecurity($request->payload->PASSWORD);
+            $checkPasswordSecurity = \ohCRUD\Users::checkPasswordSecurity($request->payload->PASSWORD);
             if ($checkPasswordSecurity === 'secure') {
                 $request->payload->PASSWORD = password_hash(
                     $request->payload->PASSWORD . __OHCRUD_SECRET__,
@@ -684,7 +684,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Prepare the data : PASSWORD
         if (isset($request->payload->PASSWORD) == true && $request->payload->PASSWORD !== '**********') {
-            $checkPasswordSecurity = $this->checkPasswordSecurity($request->payload->PASSWORD);
+            $checkPasswordSecurity = \ohCRUD\Users::checkPasswordSecurity($request->payload->PASSWORD);
             if ($checkPasswordSecurity === 'secure') {
                 $request->payload->PASSWORD = password_hash(
                     $request->payload->PASSWORD . __OHCRUD_SECRET__,
@@ -1482,40 +1482,6 @@ class cAdmin extends \ohCRUD\DB {
         }
 
         return substr($string, 0, $truncatedLength) . '...';
-    }
-
-    // Checks if a given password is secure based on basic criteria.
-    private function checkPasswordSecurity($password) {
-        // Define minimum length for the password
-        $minLength = 8;
-
-        // Initialize an array to hold the security status and message
-        $output = 'secure';
-
-        // 1. Check for minimum length
-        if (strlen($password) < $minLength) {
-            $output = "Password is too short. It must be at least {$minLength} characters long.";
-            return $output;
-        }
-
-        // 2. Check for presence of different character types (example: uppercase, lowercase, number, special character)
-        if (!preg_match('/[A-Z]/', $password)) {
-            $output = 'Password must contain at least one uppercase letter.';
-            return $output;
-        }
-
-        if (!preg_match('/[a-z]/', $password)) {
-            $output = 'Password must contain at least one lowercase letter.';
-            return $output;
-        }
-
-        if (!preg_match('/[0-9]/', $password)) {
-            $output = 'Password must contain at least one number.';
-            return $output;
-        }
-
-        // If all checks pass
-        return $output;
     }
 
     // Reuse counts for unchanged logs; keep exact page totals and close every handle.

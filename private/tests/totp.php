@@ -84,6 +84,8 @@ $newFactor = \OTPHP\TOTP::createFromSecret($parameters['secret']);
 check((int) $users->read('Users', 'ID = 1')->first()->TOTP === 0, 'Unconfirmed factor was enabled.');
 check($users->confirmTOTP('bad') === false, 'Invalid enrollment code accepted.');
 check($users->confirmTOTP($newFactor->at($users->clock)) === true, 'Enrollment confirmation failed.');
+check($users->changePassword('Test-password-42!', 'New-password-42!') === false, 'Password changed without the authenticator.');
+check($users->changePassword('Test-password-42!', 'New-password-42!', $newFactor->at($users->clock)) === false, 'Replayed enrollment code changed password.');
 check($users->disableTOTP('Test-password-42!', $newFactor->at($users->clock)) === false, 'Enrollment code replayed to disable MFA.');
 $users->clock += 30;
 check($users->disableTOTP('Test-password-42!', $newFactor->at($users->clock)) === true, 'Factor removal with valid credentials failed.');
@@ -91,4 +93,14 @@ $setup = $users->beginTOTP('Test-password-42!');
 $users->clock += 300;
 check($users->confirmTOTP('123456') === false, 'Expired enrollment accepted.');
 $reset();
-echo "TOTP challenges, replay, throttling, enrollment and token compatibility passed.\n";
+
+// A fresh code permits a password change and only the refreshed session remains valid.
+$login();
+check($users->verify(2, $totp->at($users->clock)) !== false, 'Password change fixture login failed.');
+$previousSession = $_SESSION;
+$users->clock += 30;
+check($users->changePassword('Test-password-42!', 'New-password-42!', $totp->at($users->clock)) === true, 'Password change failed.');
+check($users->validateSession() === true, 'Current session lost after password change.');
+$_SESSION = $previousSession;
+check($users->validateSession() === false, 'Another session survived password change.');
+echo "TOTP challenges, replay, throttling, password changes, enrollment and token compatibility passed.\n";

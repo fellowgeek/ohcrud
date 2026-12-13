@@ -50,12 +50,17 @@ Use HTTPS. Token authentication deliberately bypasses TOTP and therefore has the
 
 Basic authentication cannot complete an MFA challenge by itself. Built-in write endpoints still require CSRF even with token/Basic authentication; authentication is not a CSRF exemption. For automation, retain the authenticated session cookie and obtain a token for that same session through the CMS before calling those handlers, or design a dedicated, explicitly secured machine API.
 
-## Authenticator management
+## Account security
 
-Signed-in users manage their own factor at `/security/`:
+Signed-in users see **Account security** at both `/login/` and `/security/`. The **Account** link opens these controls. Choose **Sign out** to end the session.
+
+Open **Password** and enter the current password, a fresh authenticator code if enabled, and the new password twice. New passwords use the admin editor's requirements of at least eight characters with an uppercase letter, a lowercase letter and a number. The maximum is 72 bytes. A successful change rotates the current session and invalidates other sessions.
+
+Open **Authenticator app** to set up, replace or turn off two-step verification. Use a new six-digit code for each operation. All account changes use POST and take the account ID from the session.
 
 | Endpoint | JSON fields in addition to `CSRF` |
 | --- | --- |
+| `/ohcrud/users/changePassword/` | `PASSWORD`, `NEW_PASSWORD` and a fresh `TOTP` code if enabled |
 | `/ohcrud/users/beginTOTP/` | `PASSWORD`; existing `TOTP` code when already enabled |
 | `/ohcrud/users/confirmTOTP/` | `TOTP` code from the pending new authenticator |
 | `/ohcrud/users/disableTOTP/` | `PASSWORD` and current `TOTP` code |
@@ -84,6 +89,7 @@ Turning off the site-wide switch ends passkey sessions and preserves enrolled cr
 | `login($username, $password, $token = null)` | User/challenge object or `false`; may establish pending MFA rather than a full session |
 | `verify($id, $TOTP_CODE)` | Completes a matching pending challenge; user object or `false` |
 | `validateSession()` | Boolean; removes stale/invalid authentication state |
+| `changePassword($password, $newPassword, $code = null)` | Boolean. Checks the current account's credentials and refreshes its session on success. |
 | `beginTOTP($password, $code = null)` | Provisioning-URI object or `false` |
 | `confirmTOTP($code)`, `disableTOTP($password, $code)` | Result or `false`; use the account flow |
 | `enableTOKEN($id)` | Boolean; rotates the token for an existing user, false on failure |

@@ -44,5 +44,5 @@ fi
 
 printf '\nUsername: %s\nInitial password: %s\n' "$OHCRUD_ADMIN_USERNAME" "$OHCRUD_ADMIN_PASSWORD"
 printf '%s\n' 'Sign in at /login/ on your site.' \
-    'After signing in, open Admin → Users (/?action=users), edit your account, and replace the initial password.' \
+    'After signing in, open Account security → Password (/security/) and replace the initial password.' \
     'Choose at least 8 characters with an uppercase letter, a lowercase letter, and a number.'

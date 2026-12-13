@@ -108,7 +108,7 @@ const passkeyClient = {
             }
         };
 
-        passwordButton.addEventListener('click', () => autofill.abort());
+        passwordButton.form.addEventListener('submit', () => autofill.abort());
         button.addEventListener('click', function () {
             autofill.abort();
             button.disabled = true;
@@ -135,54 +135,31 @@ const passkeyClient = {
     }
 };
 
-// Bind the account and administrator forms without exposing credential records to the browser.
+// Save the site policy without submitting settings to the CMS page.
 document.addEventListener('DOMContentLoaded', function () {
-    if (passkeyClient.supported() === true) {
-        document.querySelectorAll('[data-passkey-enrollment]').forEach(control => control.hidden = false);
+    const form = document.getElementById('passkeyPolicy');
+    if (form === null) {
+        return;
     }
-
-    for (const formId of ['passkeyManage', 'passkeyPolicy']) {
-        const form = document.getElementById(formId);
-        if (form === null) {
-            continue;
+    const message = document.getElementById('passkeyPolicyMessage');
+    const button = form.querySelector('button');
+    const checkbox = form.elements.ENABLED;
+    checkbox.addEventListener('change', function () {
+        message.textContent = '';
+    });
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        button.disabled = true;
+        checkbox.disabled = true;
+        message.textContent = 'Saving…';
+        try {
+            await passkeyClient.request('admin', 'setPasskeyPolicy', {ENABLED: checkbox.checked});
+            message.textContent = 'Authentication settings saved.';
+        } catch (error) {
+            message.textContent = passkeyClient.message(error);
+        } finally {
+            button.disabled = false;
+            checkbox.disabled = false;
         }
-        const message = document.getElementById(formId + 'Message');
-        form.addEventListener('submit', async function (event) {
-            event.preventDefault();
-            const operation = event.submitter?.value;
-            if (formId === 'passkeyManage' && (operation === undefined ||
-                (operation === 'register' && passkeyClient.supported() === false))) {
-                return;
-            }
-
-            const password = form.elements.namedItem('PASSWORD');
-            const totp = form.elements.namedItem('TOTP');
-            const proof = {PASSWORD: password?.value, TOTP: totp?.value};
-            const buttons = form.querySelectorAll('button');
-            buttons.forEach(button => button.disabled = true);
-            message.textContent = '';
-            try {
-                if (formId === 'passkeyPolicy') {
-                    await passkeyClient.request('admin', 'setPasskeyPolicy', {ENABLED: form.elements.ENABLED.checked});
-                } else if (operation === 'register') {
-                    const options = await passkeyClient.request('users', 'passkeyRegistrationOptions', {...proof, LABEL: form.elements.LABEL.value});
-                    const credential = await passkeyClient.getCredential(options, true);
-                    await passkeyClient.request('users', 'registerPasskey', {CREDENTIAL: credential});
-                } else {
-                    await passkeyClient.request('users', 'revokePasskey', {...proof, ID: operation});
-                }
-                window.location.reload();
-            } catch (error) {
-                message.textContent = passkeyClient.message(error);
-            } finally {
-                if (password !== null) {
-                    password.value = '';
-                }
-                if (totp !== null) {
-                    totp.value = '';
-                }
-                buttons.forEach(button => button.disabled = false);
-            }
-        });
-    }
+    });
 });

@@ -157,7 +157,7 @@ Make PHP available on your `PATH`. If your installation uses MySQL or MariaDB, s
 
 In both modes, use a username of 3–32 lowercase letters or digits and a valid email address. The script checks that the database has no users, applies pending migrations, and prints a randomly generated 32-character initial password after creating the administrator.
 
-Sign in at `/login/`, then open **Admin → Users** (`/?action=users`), edit your account, and replace the initial password. The admin form requires at least eight characters, including an uppercase letter, a lowercase letter, and a number. Configure an authenticator at `/security/`.
+Sign in at `/login/`, then open **Account security → Password** at `/security/` to replace the initial password. Choose at least eight characters, including an uppercase letter, a lowercase letter, and a number. You can also set up an authenticator app and, when allowed by the site, add a passkey.
 
 ### Manual native provisioning
 

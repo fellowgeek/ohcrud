@@ -121,7 +121,7 @@ Uploads are publicly served assets. A database `STATUS` or a restricted page con
 | `/?action=server` | Server information view |
 | `/?action=authentication` | Site-wide passkey sign-in settings under **Server → Authentication** |
 | `/?action=sql` | SQL interface; execution disabled by default |
-| `/security/` | Signed-in user's own authenticator management |
+| `/security/` or `/login/` when signed in | Manage your own password, authenticator and passkeys, or sign out |
 
 The table UI introspects columns and sample values to choose controls/icons. This is runtime CRUD scaffolding, not generated controllers or models. Generic operations exclude `AuthState`; user writes use dedicated endpoints, and enrolled TOTP secrets are not exposed. Other application tables remain broadly accessible to administrators. Do not treat this interface as row-level authorization for ordinary users.
 

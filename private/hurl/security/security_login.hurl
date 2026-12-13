@@ -9,6 +9,11 @@ body contains "&quot;&gt;&lt;script&gt;"
 body not contains "Sign in with a passkey"
 body contains "data-name=\"login\""
 
+GET {{base}}/login/?redirect=//example.invalid/
+HTTP 200
+[Asserts]
+body contains "name=\"REDIRECT_FULL\" value=\"/\""
+
 # The passkey endpoints fail closed on an installation without an enabled policy.
 POST {{base}}/ohcrud/users/passkeyLoginOptions/
 Content-Type: application/json
@@ -36,4 +41,15 @@ jsonpath "$.data.REDIRECT" == "/"
 GET {{base}}/login/?redirect=//example.invalid/
 HTTP 200
 [Asserts]
-body contains "name=\"REDIRECT_FULL\" value=\"/\""
+body contains "data-name=\"security\""
+body contains "Account security"
+body contains "id=\"securityLogout\""
+body contains "id=\"passwordForm\""
+body not contains "id=\"loginForm\""
+body not contains "id=\"btnCMSEdit\""
+body not contains "example.invalid"
+
+GET {{base}}/security/
+HTTP 200
+[Asserts]
+body contains "Signed in as <strong>testadmin</strong>"

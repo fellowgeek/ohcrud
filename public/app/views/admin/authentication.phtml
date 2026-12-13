@@ -19,7 +19,17 @@
         <?php } else { ?>
             <?php $this->includeJSFile('/global/js/passkeys.js'); ?>
             <form id="passkeyPolicy" method="post">
-                <p><label><input type="checkbox" name="ENABLED" <?= $passkeyAllowed == true ? 'checked' : '' ?>> Allow passkey sign-in</label></p>
+                <div class="list list-strong-ios list-dividers-ios no-margin">
+                    <ul>
+                        <li>
+                            <label class="item-checkbox item-content">
+                                <input type="checkbox" name="ENABLED" <?= $passkeyAllowed == true ? 'checked' : '' ?>>
+                                <i class="icon icon-checkbox" aria-hidden="true"></i>
+                                <div class="item-inner"><div class="item-title">Allow passkey sign-in</div></div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
                 <p>Users manage their own passkeys under <a href="/security/" class="external">Account security</a>. Turning this off ends sessions started with a passkey and preserves enrolled credentials.</p>
                 <p>To disable, enable or delete an individual passkey, open <a href="/?action=users" class="external">Users</a> and edit the account.</p>
                 <button type="submit" class="button button-fill">Save authentication settings</button>

@@ -140,10 +140,31 @@ class Users extends \ohCRUD\DB {
         return false;
     }
 
+    // Share password requirements between the admin editor and self-service changes.
+    public static function checkPasswordSecurity($password) {
+        if (is_string($password) == false || mb_strlen($password) < 8) {
+            return 'Password is too short. It must be at least 8 characters long.';
+        }
+        // Reject input that bcrypt would truncate or refuse.
+        if (strlen($password) > 72 || str_contains($password, "\0") == true) {
+            return 'Use at most 72 bytes and no null characters.';
+        }
+        if (preg_match('/[A-Z]/', $password) !== 1) {
+            return 'Password must contain at least one uppercase letter.';
+        }
+        if (preg_match('/[a-z]/', $password) !== 1) {
+            return 'Password must contain at least one lowercase letter.';
+        }
+        if (preg_match('/[0-9]/', $password) !== 1) {
+            return 'Password must contain at least one number.';
+        }
+        return 'secure';
+    }
+
     // Reauthenticate the current user before changing account security settings.
     protected function reauthenticate($password, $code) {
         $id = $_SESSION['User']->ID ?? null;
-        if ($id === null || is_string($password) == false || strlen($password) > 4096 ||
+        if ($id === null || is_string($password) == false || strlen($password) > 4096 || str_contains($password, "\0") == true ||
             $this->allowAuthenticationAttempt('factor-password:' . $id, 5) == false) {
             return false;
         }
@@ -155,7 +176,49 @@ class Users extends \ohCRUD\DB {
             ($this->allowAuthenticationAttempt('totp:' . $id, 5) == false || $this->consumeTOTPCode($user, $code) == false)) {
             return false;
         }
+        $this->releaseAuthenticationAttempt('factor-password:' . $id);
         return $user;
+    }
+
+    // Change only the signed-in account after confirming its existing factors.
+    public function changePassword($password, $newPassword, $code = null) {
+        $validation = self::checkPasswordSecurity($newPassword);
+        if ($validation !== 'secure' || $password === $newPassword) {
+            $this->error($validation !== 'secure' ? $validation : 'Choose a different password.');
+            return false;
+        }
+        $user = $this->reauthenticate($password, $code);
+        if ($user === false) {
+            return false;
+        }
+
+        // Use the DB helper for audit fields. Match the old credentials to avoid overwriting a concurrent change.
+        $hash = password_hash($newPassword . __OHCRUD_SECRET__, PASSWORD_BCRYPT, ['cost' => 14]);
+        parent::update(
+            'Users',
+            ['PASSWORD' => $hash],
+            "ID = :id AND STATUS = 1 AND PASSWORD = :old AND COALESCE(TOTP_SECRET, '') = :secret
+                AND (TOTP = :totp OR (TOTP IS NULL AND :oldStatus IS NULL))",
+            [
+                ':id' => $user->ID,
+                ':old' => $user->PASSWORD,
+                ':secret' => $user->TOTP_SECRET ?? '',
+                ':totp' => $user->TOTP,
+                ':oldStatus' => $user->TOTP,
+            ]
+        );
+        if ($this->success !== true) {
+            return false;
+        }
+
+        // Keep this session only if our hash was stored and no other account security state changed.
+        $updated = $this->read('Users', 'ID = :id', [':id' => $user->ID])->first();
+        $user->PASSWORD = $hash;
+        if ($updated === false || hash_equals($this->authenticationFingerprint($user), $this->authenticationFingerprint($updated)) == false) {
+            return false;
+        }
+        $this->createUserSession($updated, $_SESSION['authentication']->passkey ?? null);
+        return true;
     }
 
     // Keep a replacement secret pending until its owner proves possession.
@@ -215,7 +278,7 @@ class Users extends \ohCRUD\DB {
         }
         $this->unsetSession('pendingTOTP');
         $user = $this->read('Users', 'ID = :ID', [':ID' => $user->ID])->first();
-        $this->createUserSession($user);
+        $this->createUserSession($user, $_SESSION['authentication']->passkey ?? null);
         return true;
     }
 

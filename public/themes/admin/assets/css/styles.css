@@ -111,31 +111,6 @@ User Interface
     border-left: 2px solid #000;
 }
 
-.card-login,
-.card-totp,
-.account-security {
-    width: min(calc(100% - 32px), 500px);
-}
-
-/* Keep the entire login form reachable on short screens and with the keyboard open. */
-.page[data-name="login"] .container {
-    box-sizing: border-box;
-    padding: max(16px, calc(25vh - 150px)) 0 24px;
-}
-
-.page[data-name="login"] .card {
-    display: flow-root;
-    margin-inline: auto !important;
-}
-
-#btnPasskeyLogin .icon {
-    font-size: 18px;
-}
-
-#passkeyLoginMessage:empty {
-    display: none;
-}
-
 #userPasskeys .item-inner {
     display: block;
     padding-block: 14px;
@@ -159,29 +134,6 @@ User Interface
 .passkey-dates {
     margin-top: 4px;
     font-size: 14px;
-}
-
-.account-security {
-    margin: 24px auto;
-}
-
-.account-security > .card {
-    display: flow-root;
-}
-
-.account-security [hidden] {
-    display: none;
-}
-
-.account-security [role="status"]:empty {
-    margin: 0;
-}
-
-#securityQR svg {
-    display: block;
-    width: min(100%, 192px);
-    height: auto;
-    margin: 0 auto;
 }
 
 input.formRecordInput,

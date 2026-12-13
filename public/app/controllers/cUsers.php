@@ -98,6 +98,28 @@ class cUsers extends \ohCRUD\DB {
         return $this;
     }
 
+    // Never take the target account ID from a password change request.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function changePassword($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        $payload = $request->payload ?? null;
+        if ($this->checkCSRF($payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $users = new \ohCRUD\Users;
+        if ($users->changePassword($payload->PASSWORD ?? null, $payload->NEW_PASSWORD ?? null, $payload->TOTP ?? null) === false) {
+            if ($users->outputStatusCode === 400 && isset($users->errors[0]) == true) {
+                return $this->error($users->errors[0])->output();
+            }
+            if ($users->outputStatusCode === 500) {
+                return $this->error('Could not save your password. Please try again.', 500)->output();
+            }
+            return $this->error('Check your current password and, if enabled, enter a fresh authenticator code.', 403)->output();
+        }
+        $this->data = true;
+        return $this->output();
+    }
+
     // Begin a self-service enrollment after verifying the existing credentials.
     #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
     public function beginTOTP($request) {

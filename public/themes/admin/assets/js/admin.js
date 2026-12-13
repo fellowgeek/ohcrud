@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Event listener for page initialization
-$$(document).on('page:init', async function (e, pageObject) {
+$$(document).on('page:init', function (e, pageObject) {
     // Log the page initialization event
     debugLog('event: "page:init" triggered for "' + pageObject.name + '"');
 
@@ -98,156 +98,65 @@ $$(document).on('page:init', async function (e, pageObject) {
         }
     });
 
-    // If the login page is initialized
+    // Signed-in visitors see account security. Only an explicit sign-out ends their session.
     if (pageObject.name === 'login') {
-
-        // Complete the logout before starting any new browser sign-in challenge.
-        if (__LOGGED_IN__ === true) {
-            await logout();
-        }
-
-        const passkeyLogin = document.getElementById('passkeyLogin');
-        if (passkeyLogin !== null && passkeyClient.supported() === true) {
+        if (document.getElementById('passkeyLogin') !== null && passkeyClient.supported() === true) {
             passkeyClient.bindLogin();
         }
-
-        // Bring inputs to focus
-        $$('#USERNAME').focus();
-
-        // UI buttons
-        let btnLogin = $$('#btnLogin');
-        let btnLoginCancel = $$('#btnLoginCancel');
-        let btnLoginVerify = $$('#btnLoginVerify');
-
-        // UI inputs
-        let PASSWORD = $$('#PASSWORD');
-        let TOTP = $$('#TOTP');
-
-        // Handle "Enter" key events
-        PASSWORD.on('keypress', function (e) {
-            if (e.key === 'Enter') {
-                btnLogin.trigger('click');
-            }
+        document.getElementById('USERNAME').focus();
+        const password = document.getElementById('PASSWORD');
+        const reveal = document.querySelector('.password-reveal');
+        reveal.addEventListener('click', function () {
+            const show = password.type === 'password';
+            password.type = show === true ? 'text' : 'password';
+            reveal.setAttribute('aria-label', show === true ? 'Hide password' : 'Show password');
+            reveal.querySelector('i').textContent = show === true ? 'eye_slash' : 'eye';
         });
 
-        TOTP.on('keypress', function (e) {
-            if (e.key === 'Enter') {
-                btnLoginVerify.trigger('click');
-            }
-        });
-
-        // Handle login button
-        btnLogin.on('click', function () {
-            btnLogin.addClass('disabled');
-            btnLogin.html(`<img class="ohcrud-loader" src="/global/images/loader.svg" />`);
-            let data = {
-                USERNAME: $$('#USERNAME').val(),
-                PASSWORD: $$('#PASSWORD').val(),
-                REDIRECT: $$('#REDIRECT_FULL').val(),
-            }
-
-            httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/users/login/',
-                {
-                    method: 'POST',
-                    cache: 'no-cache',
-                    credentials: 'same-origin',
-                    body: data,
-                    headers: new Headers(
-                        {
-                            'Content-Type': 'application/json'
-                        }
-                    )
-                },
-                async function (response) {
-                    const json = await response.json();
-                    // Handle the response based on TOTP status
-                    if (json.data.TOTP === 1) {
-                        if (json.data.loggedIn === true && json.data.TOTPVerified === false) {
-                            // Hide the login form and show the TOTP form
-                            $$('.card-login').addClass('hidden');
-                            $$('.card-totp').removeClass('hidden');
-                            $$('#TOTP').focus();
-                        }
-                    } else {
-                        if (json.data.REDIRECT != '') {
-                            window.location.href = json.data.REDIRECT;
-                        } else {
-                            window.location.href = '/';
-                        }
-                    }
-                },
-                async function (error) {
-                    const json = await error.json();
-                    // Display error messages in notification
-                    notify({
-                        icon: '<i class="f7-icons icon color-red">exclamationmark_triangle_fill</i>',
-                        title: 'ohCRUD!',
-                        titleRightText: 'now',
-                        text: json.errors.map(escapeHtml).join('<br/>'),
-                        closeOnClick: true,
-                    });
-                    // Re-enable the button and change its content back to "Login"
-                    btnLogin.removeClass('disabled');
-                    btnLogin.html('LOGIN');
+        // Native form submission supports the keyboard and browser password managers.
+        for (const method of ['login', 'verify']) {
+            const form = document.getElementById(method + 'Form');
+            const button = form.querySelector('button[type="submit"]');
+            const message = document.getElementById(method + 'Message');
+            const label = button.textContent;
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                if (button.disabled === true) {
+                    return;
                 }
-            );
-        });
-
-        // Handle the cancel login button
-        btnLoginCancel.on('click', function () {
-            let REDIRECT_PATH = $$('#REDIRECT_PATH').val();
-            if (REDIRECT_PATH != '') {
-                window.location.href = REDIRECT_PATH;
-            } else {
-                window.location.href = '/';
-            }
-        });
-
-        // Handle TOTP (Time-based One-Time Password) verification button
-        btnLoginVerify.on('click', function () {
-
-            btnLoginVerify.addClass('disabled');
-            btnLoginVerify.html(`<img class="ohcrud-loader" src="/global/images/loader.svg" />`);
-            let data = {
-                TOTP: $$('#TOTP').val(),
-                REDIRECT: $$('#REDIRECT_FULL').val(),
-            }
-
-            httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/users/verify/',
-                {
-                    method: 'POST',
-                    cache: 'no-cache',
-                    credentials: 'same-origin',
-                    body: data,
-                    headers: new Headers(
-                        {
-                            'Content-Type': 'application/json'
-                        }
-                    )
-                },
-                async function (response) {
-                    const json = await response.json();
-                    if (json.data.REDIRECT != '') {
-                        window.location.href = json.data.REDIRECT;
-                    } else {
-                        window.location.href = '/';
-                    }
-                },
-                async function (error) {
-                    const json = await error.json();
-                    // Display error messages in notification
-                    notify({
-                        icon: '<i class="f7-icons icon color-red">exclamationmark_triangle_fill</i>',
-                        title: 'ohCRUD!',
-                        titleRightText: 'now',
-                        text: json.errors.map(escapeHtml).join('<br/>'),
-                        closeOnClick: true,
-                    });
-                    btnLoginVerify.removeClass('disabled');
-                    btnLoginVerify.html('VERIFY');
+                button.disabled = true;
+                button.textContent = method === 'login' ? 'Signing in…' : 'Verifying…';
+                message.textContent = '';
+                const passkey = document.getElementById('btnPasskeyLogin');
+                if (passkey !== null) {
+                    passkey.disabled = true;
                 }
-            );
-        });
+                const body = Object.fromEntries(new FormData(form));
+                body.REDIRECT = document.getElementById('REDIRECT_FULL').value;
+                await httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/users/' + method + '/', {
+                    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+                    headers: {'Content-Type': 'application/json'}, body: body
+                }, async function (response) {
+                    const result = await response.json();
+                    if (method === 'login' && Number(result.data.TOTP) === 1 && result.data.TOTPVerified === false) {
+                        password.value = '';
+                        document.querySelector('.card-login').hidden = true;
+                        document.querySelector('.card-totp').hidden = false;
+                        document.getElementById('TOTP').focus();
+                    } else {
+                        window.location.href = result.data.REDIRECT || '/';
+                    }
+                }, async function (error) {
+                    const result = await error.json();
+                    message.textContent = result.errors.join(' ');
+                    button.disabled = false;
+                    button.textContent = label;
+                    if (passkey !== null) {
+                        passkey.disabled = false;
+                    }
+                });
+            });
+        }
     }
 
     // If the edit page is initialized

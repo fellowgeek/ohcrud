@@ -330,11 +330,14 @@ class cCMS extends \app\models\mPages {
 
         // Try getting page content from file
         if ($this->isHardCoded($path) == true) {
-            $content = $this->getContentFromFile($path);
+            // Visiting the login page with a valid session opens the same account controls as /security/.
+            $view = $path === '/login/' && $this->loggedIn == true ? '/security/' : $path;
+            $content = $this->getContentFromFile($view);
             // Share the admin login layout between sign-in and account security.
             if ($path === '/login/' || $path === '/security/') {
                 $content->theme = __OHCRUD_CMS_ADMIN_THEME__;
                 $content->layout = 'login';
+                $content->title = $view === '/security/' ? 'Account security' : 'Sign in';
             }
             return $content;
         }
@@ -620,7 +623,7 @@ class cCMS extends \app\models\mPages {
         $path = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', $this->path);
 
         // Keep the CMS edit shortcut off the account security form.
-        if ($this->isAdmin == true && $this->path !== '/security/') {
+        if ($this->isAdmin == true && $this->path !== '/security/' && $this->path !== '/login/') {
             $output.= '<div id="btnCMSEdit" data-url="' . $path . '?action=edit"></div>';
         }
 
@@ -643,7 +646,7 @@ class cCMS extends \app\models\mPages {
         $output .= "const __CSRF__ = '" . $this->CSRF() . "';\n";
         $output .= "const __LOGGED_IN__ = " . ($this->loggedIn ? 'true' : 'false') . ";\n";
         $output .= "const __OHCRUD_CMS_LAZY_LOAD_IMAGES__ = " . (__OHCRUD_CMS_LAZY_LOAD_IMAGES__ ? 'true' : 'false') . ";\n";
-        $output .= "document.querySelector('.cmsLogin') ? document.querySelector('.cmsLogin').textContent = '" . ($this->loggedIn == true ? 'LOGOUT' : 'LOGIN') . "' : null;\n";
+        $output .= "document.querySelector('.cmsLogin') ? document.querySelector('.cmsLogin').textContent = '" . ($this->loggedIn == true ? 'ACCOUNT' : 'LOGIN') . "' : null;\n";
         $output .= "</script>\n";
 
         return $output;
