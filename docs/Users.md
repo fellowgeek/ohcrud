@@ -62,10 +62,11 @@ Open **Authenticator app** to set up, replace or turn off two-step verification.
 | --- | --- |
 | `/ohcrud/users/changePassword/` | `PASSWORD`, `NEW_PASSWORD` and a fresh `TOTP` code if enabled |
 | `/ohcrud/users/beginTOTP/` | `PASSWORD`; existing `TOTP` code when already enabled |
+| `/ohcrud/users/cancelTOTP/` | `ENROLLMENT_ID` returned by `beginTOTP` |
 | `/ohcrud/users/confirmTOTP/` | `TOTP` code from the pending new authenticator |
 | `/ohcrud/users/disableTOTP/` | `PASSWORD` and current `TOTP` code |
 
-Enrollment returns a provisioning URI in `data.QR_CODE`. The existing authenticator stays active until the replacement is confirmed. Existing secrets are never redisplayed through admin endpoints, and generic user-table writes cannot change factor state. There is no built-in recovery-code flow or unrestricted admin factor reset; lost-factor recovery needs a separately controlled operational process.
+Enrollment returns a provisioning URI in `data.QR_CODE` and a setup identifier in `data.ENROLLMENT_ID`. Canceling discards the matching pending setup. The existing authenticator stays active until the replacement is confirmed. Existing secrets are never redisplayed through admin endpoints, and generic user-table writes cannot change factor state. There is no built-in recovery-code flow or unrestricted admin factor reset; lost-factor recovery needs a separately controlled operational process.
 
 ## Passkey sign-in
 
@@ -93,6 +94,7 @@ Turning off the site-wide switch ends passkey sessions and preserves enrolled cr
 | `validateSession()` | Boolean; removes stale/invalid authentication state |
 | `changePassword($password, $newPassword, $code = null)` | Boolean. Checks the current account's credentials and refreshes its session on success. |
 | `beginTOTP($password, $code = null)` | Provisioning-URI object or `false` |
+| `cancelTOTP($enrollmentId)` | Discard the matching pending setup for the current session |
 | `confirmTOTP($code)`, `disableTOTP($password, $code)` | Result or `false`; use the account flow |
 | `enableTOKEN($id)` | Boolean; rotates the token for an existing user, false on failure |
 | `enableTOTP($id, $activateTOTP = true)` | Legacy method always returns `false` |

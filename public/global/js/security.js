@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const enrollment = document.getElementById('securityConfirmForm');
     const passkeys = document.getElementById('passkeyManage');
     const signOut = document.getElementById('securityLogout');
+    let enrollmentId = null;
 
     // Send only the fields used by the selected security operation.
     async function request(method, values = {}) {
@@ -28,6 +29,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return result.data;
     }
 
+    // Clear the displayed secret immediately and discard only this pending setup on the server.
+    function cancelEnrollment() {
+        enrollment.hidden = true;
+        authenticator.hidden = false;
+        document.getElementById('securityQR').replaceChildren();
+        document.getElementById('securityKey').value = '';
+        if (enrollmentId !== null) {
+            request('cancelTOTP', {ENROLLMENT_ID: enrollmentId}).catch(() => {
+                notice.classList.remove('success');
+                notice.textContent = 'Could not cancel setup on the server. The unused setup key expires within five minutes.';
+            });
+            enrollmentId = null;
+        }
+    }
+
     // Clear any entered credentials and pending setup details when a section closes.
     for (const section of account.querySelectorAll('details')) {
         section.addEventListener('toggle', function () {
@@ -43,18 +59,19 @@ document.addEventListener('DOMContentLoaded', function () {
             section.querySelectorAll('form').forEach(form => form.reset());
             section.querySelector('.account-message').textContent = '';
             if (section.id === 'authenticator') {
-                enrollment.hidden = true;
-                authenticator.hidden = false;
-                document.getElementById('securityQR').replaceChildren();
+                cancelEnrollment();
             }
             if (section.id === 'passkeys') {
                 preparePasskey();
             }
         });
-        section.querySelector('[data-cancel]').addEventListener('click', function () {
-            section.open = false;
-            section.querySelector('summary').focus();
-        });
+        // The password and QR confirmation steps each have a Cancel button.
+        for (const cancel of section.querySelectorAll('[data-cancel]')) {
+            cancel.addEventListener('click', function () {
+                section.open = false;
+                section.querySelector('summary').focus();
+            });
+        }
     }
 
     // Name the key explicitly and require fresh credentials before removing it.
@@ -139,7 +156,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 complete('Two-step verification is off.');
             } else if (form === authenticator) {
                 const data = await request('beginTOTP', proof);
+                enrollmentId = data.ENROLLMENT_ID;
                 if (section.open === false) {
+                    cancelEnrollment();
                     return;
                 }
                 const uri = new URL(data.QR_CODE);

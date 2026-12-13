@@ -126,6 +126,12 @@ class cUsers extends \ohCRUD\DB {
         return $this->changeTOTP($request, 'beginTOTP');
     }
 
+    // Discard an unconfirmed setup without changing the current authenticator.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function cancelTOTP($request) {
+        return $this->changeTOTP($request, 'cancelTOTP');
+    }
+
     // Prove possession of the pending authenticator before enabling it.
     #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
     public function confirmTOTP($request) {
@@ -145,9 +151,13 @@ class cUsers extends \ohCRUD\DB {
             return $this->error('Missing or invalid CSRF token.')->output();
         }
         $users = new \ohCRUD\Users;
-        $result = $method === 'confirmTOTP'
-            ? $users->confirmTOTP($request->payload->TOTP ?? null)
-            : $users->$method($request->payload->PASSWORD ?? null, $request->payload->TOTP ?? null);
+        if ($method === 'cancelTOTP') {
+            $result = $users->cancelTOTP($request->payload->ENROLLMENT_ID ?? null);
+        } elseif ($method === 'confirmTOTP') {
+            $result = $users->confirmTOTP($request->payload->TOTP ?? null);
+        } else {
+            $result = $users->$method($request->payload->PASSWORD ?? null, $request->payload->TOTP ?? null);
+        }
         if ($result === false) {
             return $this->error('Unable to change authenticator. Check credentials, code and challenge expiry.', 403)->output();
         }

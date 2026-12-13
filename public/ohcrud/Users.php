@@ -231,12 +231,29 @@ class Users extends \ohCRUD\DB {
         $totp = TOTP::generate();
         $totp->setLabel($user->USERNAME);
         $totp->setIssuer(__APP__);
+        $enrollmentId = bin2hex(random_bytes(16));
         $this->setSession('pendingTOTP', (object) [
             'ID' => $user->ID, 'created' => $this->authenticationTime(),
+            'enrollmentId' => $enrollmentId,
             'fingerprint' => $this->authenticationFingerprint($user),
             'secret' => $this->encryptText($totp->getSecret()),
         ]);
-        return (object) ['QR_CODE' => $totp->getProvisioningUri()];
+        return (object) ['QR_CODE' => $totp->getProvisioningUri(), 'ENROLLMENT_ID' => $enrollmentId];
+    }
+
+    // Check and clear under the session lock so an older tab cannot cancel a newer setup.
+    public function cancelTOTP($enrollmentId) {
+        if (is_string($enrollmentId) == false || $enrollmentId === '') {
+            return false;
+        }
+        session_start();
+        $pending = $_SESSION['pendingTOTP'] ?? null;
+        if (($pending->enrollmentId ?? null) === $enrollmentId &&
+            (int) $pending->ID === (int) ($_SESSION['User']->ID ?? 0)) {
+            unset($_SESSION['pendingTOTP']);
+        }
+        session_write_close();
+        return true;
     }
 
     // Activate only the pending secret belonging to this authenticated session.

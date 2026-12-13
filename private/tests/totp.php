@@ -103,4 +103,20 @@ check($users->changePassword('Test-password-42!', 'New-password-42!', $totp->at(
 check($users->validateSession() === true, 'Current session lost after password change.');
 $_SESSION = $previousSession;
 check($users->validateSession() === false, 'Another session survived password change.');
+
+// Exercise the actual session lock when an older tab cancels after a new setup has started.
+$reset();
+session_save_path(getenv('OHCRUD_TEST_ROOT') . '/sessions');
+$account = new \ohCRUD\Users;
+check($account->login('testreader', 'Test-password-42!') !== false, 'Cancel fixture login failed.');
+$first = $account->beginTOTP('Test-password-42!');
+$second = $account->beginTOTP('Test-password-42!');
+check($account->cancelTOTP($first->ENROLLMENT_ID) === true, 'Stale cancellation failed.');
+check($_SESSION['pendingTOTP']->enrollmentId === $second->ENROLLMENT_ID, 'A stale cancel discarded a newer enrollment.');
+check($account->cancelTOTP($second->ENROLLMENT_ID) === true, 'Cancellation failed.');
+check(isset($_SESSION['pendingTOTP']) === false, 'Pending secret survived cancellation.');
+parse_str(parse_url($second->QR_CODE, PHP_URL_QUERY), $parameters);
+$discarded = \OTPHP\TOTP::createFromSecret($parameters['secret']);
+check($account->confirmTOTP($discarded->now()) === false, 'Canceled setup could still be confirmed.');
+check($account->validateSession() === true, 'Cancel ended the current session.');
 echo "TOTP challenges, replay, throttling, password changes, enrollment and token compatibility passed.\n";
