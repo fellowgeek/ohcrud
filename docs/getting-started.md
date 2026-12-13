@@ -100,7 +100,7 @@ Expect HTTP 200 and `Hello from ohCRUD!`. This command routes asset requests thr
 
 Start Docker Desktop or Docker Engine before running the Compose commands below. Run the commands from the ohCRUD repository root.
 
-1. Configure settings with the Compose MySQL values above, `/logs/` for logging, `/ramdisk/` for cache, and Secure cookies enabled. Set a unique secret.
+1. Configure settings with the Compose MySQL values above, `/logs/` for logging, `/ramdisk/` for cache, and Secure cookies enabled. Set a unique secret. If you use SQLite, [enable its mount](#optional-sqlite-mount) before starting Compose.
 2. Install and trust a local certificate tool such as `mkcert`, then generate the files expected by Nginx:
 
    ```sh
@@ -113,14 +113,13 @@ Start Docker Desktop or Docker Engine before running the Compose commands below.
 
    ```sh
    mkdir -p logs public/global/files
-   touch data.db
    docker compose run --rm composer_installation
    docker compose up -d --build mysql php web
    docker compose ps
    docker compose logs mysql
    ```
 
-   Wait until MariaDB is ready. `depends_on` does not establish database readiness. The `data.db` file prevents Docker from creating a directory for the SQLite bind mount, even when using MySQL. Ensure the container PHP user can write `logs/` and `public/global/files/`; set ownership for your platform instead of granting world-write permissions.
+   Wait until MariaDB is ready. `depends_on` does not establish database readiness. Ensure the container PHP user can write `logs/` and `public/global/files/`. Set ownership for your platform instead of granting world-write permissions.
 
 5. For a new database, [create the first administrator](#create-the-first-administrator). The setup script applies pending migrations before creating the account. To apply migrations separately, for example when upgrading an existing database, use the one-off PHP container command below.
 
@@ -132,6 +131,20 @@ Start Docker Desktop or Docker Engine before running the Compose commands below.
 6. Visit `https://ohcrud.test/`. The supplied Nginx configuration listens on HTTPS; publishing port 80 does not add an HTTP redirect. Same-origin browser calls work; add the exact HTTPS origin to the route allowlist if needed for your deployment/proxy configuration.
 
 Stop with `docker compose down`. Do not add `-v` unless you intend to delete the named database volume. Compose is a development topology with published database ports, development credentials, and Xdebug; adapt it before production.
+
+### Optional SQLite mount
+
+The default Compose setup stores MariaDB data in the `mysqldata` volume and leaves `data.db` alone. After updating an older MariaDB setup, run `docker compose up -d mysql php web` to apply the change. If Docker previously created an empty directory at the repository root, `rmdir data.db` removes it only when empty.
+
+For SQLite, set `DRIVER` to `SQLITE` and `SQLITE_DB` to `/data/data.db` in `public/settings.php`. Keep your existing database file at the repository root. For a new database only, run `touch data.db` and ensure the PHP worker can write the file.
+
+For a persistent SQLite setup, add this line to the repository root's local `.env` file on macOS or Linux. This includes [docker-compose.sqlite.yml](../docker-compose.sqlite.yml) for all Compose commands, including migrations and administrator setup.
+
+```dotenv
+COMPOSE_FILE=docker-compose.yml:docker-compose.sqlite.yml
+```
+
+The override requires an existing file. Without the override, files written under `/data` stay inside the PHP container and are lost when it is replaced.
 
 ## Create the first administrator
 

@@ -19,10 +19,10 @@ services:
     build:
       context: .
       dockerfile: ./private/PHP.Dockerfile
+    # SQLite installations opt in with docker-compose.sqlite.yml.
     volumes:
       - ./public:/app
       - ./logs:/logs
-      - ./data.db:/data/data.db
   composer_installation:
     image: composer
     volumes:

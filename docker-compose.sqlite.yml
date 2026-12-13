@@ -1,0 +1,9 @@
+# Include alongside docker-compose.yml only when using the host SQLite file.
+services:
+  php:
+    volumes:
+      - type: bind
+        source: ./data.db
+        target: /data/data.db
+        bind:
+          create_host_path: false

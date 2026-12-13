@@ -66,6 +66,7 @@ define('__OHCRUD_DB_STAMP__', true);
 /*
     * For SQLITE, set the SQLITE_DB path to absolute path of the database file.
     * Make sure the file is writable by the web server user.
+    * For SQLite in Docker, include docker-compose.sqlite.yml to mount data.db at /data/data.db.
     * For MYSQL, set the MYSQL_HOST, MYSQL_DB, USERNAME, and PASSWORD.
 
     If you are using local docker development, you can use the following settings:
