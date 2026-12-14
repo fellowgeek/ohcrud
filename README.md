@@ -1,6 +1,6 @@
 # ohCRUD 3.0.0
 
-![ohCRUD logo](docs/logo.png)
+<img src="docs/logo.png" alt="ohCRUD" width="144" height="144">
 
 ohCRUD is a lightweight PHP framework for building database-backed websites, internal tools, and APIs. It combines explicit controller routing, PDO CRUD helpers, session authentication, a Markdown CMS, and a database administration interface in a small, readable codebase.
 
