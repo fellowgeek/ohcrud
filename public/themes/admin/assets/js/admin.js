@@ -825,7 +825,8 @@ function loadThemes() {
                 {
                     'Content-Type': 'application/json'
                 }
-            )
+            ),
+            body: {}
         },
         async function (response) {
             const json = await response.json();
