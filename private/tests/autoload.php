@@ -9,7 +9,11 @@ foreach (require $repository . '/public/vendor/composer/autoload_psr4.php' as $p
 foreach (require $repository . '/public/vendor/composer/autoload_namespaces.php' as $prefix => $paths) {
     $loader->set($prefix, $paths);
 }
-$loader->addClassMap(require $repository . '/public/vendor/composer/autoload_classmap.php');
+// An optimized Composer map also contains the real application. Load those classes from the fixture.
+$classMap = require $repository . '/public/vendor/composer/autoload_classmap.php';
+$loader->addClassMap(array_filter($classMap, function ($path) use ($repository) {
+    return str_starts_with($path, $repository . '/public/vendor/');
+}));
 $loader->setPsr4('app\\', [getenv('OHCRUD_TEST_ROOT') . '/app']);
 $loader->setPsr4('ohCRUD\\', [getenv('OHCRUD_TEST_ROOT') . '/ohcrud']);
 $loader->register();

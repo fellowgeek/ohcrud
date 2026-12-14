@@ -8,6 +8,11 @@ HTTP 200
 [Captures]
 csrf: regex /__CSRF__ = '(.*?)'/
 
+POST {{base}}/ohcrud/users/cancelTOTP/
+Content-Type: application/json
+{"CSRF":"{{csrf}}","ENROLLMENT_ID":"unused"}
+HTTP 401
+
 POST {{base}}/ohcrud/users/login/
 Content-Type: application/json
 {"CSRF":"{{csrf}}","USERNAME":"testadmin","PASSWORD":"Test-password-42!"}
@@ -18,6 +23,10 @@ HTTP 200
 [Asserts]
 body contains "Account security"
 body contains "/global/js/security.js"
+body contains "/themes/admin/assets/css/framework7-bundle.min.css"
+body contains "data-name=\"security\""
+body not contains "data-name=\"login\""
+body not contains "id=\"btnCMSEdit\""
 
 POST {{base}}/ohcrud/admin/getUserSecrets/
 Content-Type: application/json
@@ -51,6 +60,8 @@ POST {{base}}/ohcrud/users/beginTOTP/
 Content-Type: application/json
 {"CSRF":"{{csrf}}","PASSWORD":"Test-password-42!"}
 HTTP 200
+[Captures]
+enrollment: jsonpath "$.data.ENROLLMENT_ID"
 [Asserts]
 jsonpath "$.data.QR_CODE" startsWith "otpauth://totp/"
 
@@ -58,6 +69,18 @@ POST {{base}}/ohcrud/users/confirmTOTP/
 Content-Type: application/json
 {"CSRF":"{{csrf}}","TOTP":"invalid"}
 HTTP 403
+
+POST {{base}}/ohcrud/users/cancelTOTP/
+Content-Type: application/json
+{"ENROLLMENT_ID":"{{enrollment}}"}
+HTTP 400
+
+POST {{base}}/ohcrud/users/cancelTOTP/
+Content-Type: application/json
+{"CSRF":"{{csrf}}","ENROLLMENT_ID":"{{enrollment}}"}
+HTTP 200
+[Asserts]
+jsonpath "$.data" == true
 
 POST {{base}}/ohcrud/admin/getTableList/
 Content-Type: application/json

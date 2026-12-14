@@ -89,18 +89,10 @@
 										</div>
 									</a>
 								</li>
-								<li>
-									<a class="item-link item-content external" href="/?action=server">
-										<div class="item-media">
-											<i class="f7-icons">info_circle</i>
-										</div>
-										<div class="item-inner">
-											<div class="item-title">Server Details</div>
-										</div>
-									</a>
-								</li>
                             </ul>
                         </div>
+
+						<?php include __DIR__ . '/server-menu.phtml'; ?>
 
 						<!-- LOGS -->
 						<div class="block-header">LOGS</div>
@@ -405,6 +397,29 @@
 
 								</ul>
 							</div>
+
+                            <section id="userPasskeys" aria-labelledby="userPasskeysHeading" hidden>
+                                <div id="userPasskeysHeading" class="block-header">PASSKEYS</div>
+                                <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
+                                    <ul id="userPasskeyList"></ul>
+                                </div>
+                                <p class="margin-horizontal font-medium" id="userPasskeyMessage" role="status"></p>
+                                <template id="userPasskeyRow">
+                                    <li class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title-row">
+                                                <strong class="passkey-label"></strong>
+                                                <span class="passkey-status chip"></span>
+                                            </div>
+                                            <div class="passkey-dates text-color-gray"></div>
+                                            <div class="grid grid-cols-2 grid-gap margin-top">
+                                                <button type="button" class="button button-outline passkey-toggle"></button>
+                                                <button type="button" class="button button-outline color-red passkey-delete">Delete</button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </template>
+                            </section>
 
 							<div class="block-header">OHCRUD DB STAMP</div>
 							<div class="list list-strong-ios list-dividers-ios inset-ios">

@@ -26,7 +26,7 @@ class Core {
     public $outputHeadersSent = false;
     public $outputStatusCode = 200;
     public $runtime;
-    public $version = '2.6';
+    public $version = '3.0.0';
 
     public function includeOutputHeader($header) {
         if (in_array($header, $this->outputHeaders) == true) {

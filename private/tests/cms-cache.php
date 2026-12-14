@@ -61,4 +61,41 @@ $css->invoke($warm);
 if (strpos($warm->content->stylesheet, '/global/fixture.css') === false) {
     throw new RuntimeException('Missing asset did not fall back to individual links.');
 }
-echo "Sanitized fragment cache and versioned asset bundles passed.\n";
+
+// Clear published fragments and bundles without touching logs, uploads, links or temporary writes.
+$_SESSION['CSRF'] = 'cache-fixture';
+$request = (object) ['payload' => (object) ['CSRF' => $_SESSION['CSRF']]];
+$clear = function () use ($request) {
+    ob_start();
+    (new \app\controllers\cAdmin)->clearCache($request);
+    return json_decode(ob_get_clean(), false, 512, JSON_THROW_ON_ERROR);
+};
+$bundles = $assetRoot . '/minified/';
+$generated = array_merge(glob(__OHCRUD_CACHE_PATH__ . '*.cache'), glob($bundles . '*.min.*'));
+$preserved = [
+    __OHCRUD_LOG_PATH__ . 'fixture.log',
+    __OHCRUD_CACHE_PATH__ . 'other.cache',
+    __OHCRUD_CACHE_PATH__ . '.cache-in-progress',
+    $bundles . 'custom.min.js',
+    $assetRoot . '/files/' . str_repeat('a', 32) . '.cache',
+];
+foreach ($preserved as $file) {
+    file_put_contents($file, 'preserve');
+}
+$link = $bundles . str_repeat('b', 40) . '.min.js';
+symlink($preserved[0], $link);
+$result = $clear();
+if ($result->success !== true || $result->data->cleared !== count($generated) || $clear()->data->cleared !== 0 ||
+    is_link($link) == false || array_filter($generated, 'file_exists') !== []) {
+    throw new RuntimeException('Cache clearing did not remove exactly the generated files.');
+}
+foreach ($preserved as $file) {
+    if (file_get_contents($file) !== 'preserve') {
+        throw new RuntimeException('Cache clearing modified an unrelated file.');
+    }
+}
+$js->invoke($warm);
+if ($warm->minifierJS === null || $warm->content->javascript !== $script) {
+    throw new RuntimeException('Cleared bundle did not rebuild on demand.');
+}
+echo "Sanitized fragments, versioned assets, scoped cache clearing and regeneration passed.\n";

@@ -11,6 +11,128 @@ class cAdmin extends \ohCRUD\DB {
 
     public ?array $pagination = null;
 
+    // Clear published cache entries and generated asset bundles, even when caching is currently off.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function clearCache($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+
+        // Match only the filenames produced by Core and cCMS. Leave in-progress writes alone.
+        $locations = [
+            [rtrim(__OHCRUD_CACHE_PATH__, '/'), '/^[a-f0-9]{32}\.cache$/D'],
+            [__SELF__ . 'global/minified', '/^[a-f0-9]{40}\.min\.(css|js)$/D'],
+        ];
+        $cleared = 0;
+        $failed = false;
+        foreach ($locations as [$directory, $pattern]) {
+            if ($directory === '' || is_link($directory) == true) {
+                $failed = true;
+                continue;
+            }
+            if (file_exists($directory) == false) {
+                continue;
+            }
+            try {
+                foreach (new \FilesystemIterator($directory) as $file) {
+                    if (preg_match($pattern, $file->getFilename()) !== 1 || $file->isLink() == true || $file->isFile() == false) {
+                        continue;
+                    }
+                    if (@unlink($file->getPathname()) == true) {
+                        $cleared++;
+                    } elseif (file_exists($file->getPathname()) == true) {
+                        $failed = true;
+                    }
+                }
+            } catch (\RuntimeException | \ErrorException $exception) {
+                $failed = true;
+            }
+        }
+
+        $this->data = ['cleared' => $cleared];
+        if ($failed == true) {
+            return $this->error('Some cache files could not be cleared. Check the cache directories and permissions.', 500)->output();
+        }
+        return $this->output();
+    }
+
+    // Save only the changed site switches from the current administrator session.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function saveSettings($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $changes = $request->payload->SETTINGS ?? null;
+        if (is_object($changes) == false || \ohCRUD\SiteSettings::save($this->db, (array) $changes) == false) {
+            return $this->error('Unable to save settings. Reload the page and check the configuration and file permissions.', 403)->output();
+        }
+        $this->log('info', 'Site settings saved.', ['user' => $_SESSION['User']->ID, 'changes' => $changes]);
+        $this->data = ['signedOut' => ($changes->PASSKEY_ENABLED ?? null) === false && isset($_SESSION['authentication']->passkey)];
+        return $this->output();
+    }
+
+    // Update the installation-wide passkey policy from the current administrator session.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function setPasskeyPolicy($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $passkeys = new \ohCRUD\Passkeys;
+        if ($passkeys->setEnabled($request->payload->ENABLED ?? null) === false) {
+            return $this->error('Unable to change passkey policy. Check the setting and HTTPS configuration.', 403)->output();
+        }
+        $this->data = true;
+        return $this->output();
+    }
+
+    // Load only the information needed by the user editor.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function getUserPasskeys($request) {
+        return $this->userPasskeyResponse($request, false);
+    }
+
+    // Enable, disable or delete one of the selected user's credentials.
+    #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
+    public function manageUserPasskey($request) {
+        return $this->userPasskeyResponse($request, true);
+    }
+
+    // Refresh the list after a change without saving other edits to the user.
+    private function userPasskeyResponse($request, $change) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        $payload = $request->payload ?? null;
+        if ($this->checkCSRF($payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $userId = $payload->USER_ID ?? null;
+        if (is_int($userId) == false || $userId < 1) {
+            return $this->error('Invalid user ID.')->output();
+        }
+
+        $passkeys = new \ohCRUD\Passkeys;
+        $policy = $passkeys->settings();
+        if (\ohCRUD\Passkeys::relyingPartyId() === null || $policy === null) {
+            return $this->error('Configure passkeys under Server → Settings first.', 403)->output();
+        }
+        if ($change == true && $passkeys->manageUserPasskey($userId, $payload->ID ?? null, $payload->ACTION ?? null) === false) {
+            return $this->error('Unable to change this passkey. Reopen the user to refresh the list.', 409)->output();
+        }
+        $this->data = (object) [
+            'enabled' => (int) $policy->ENABLED === 1,
+            'credentials' => $passkeys->listForUser($userId),
+            'signedOut' => $change == true && ($_SESSION['authentication']->passkey->id ?? null) === $payload->ID,
+        ];
+        return $this->output();
+    }
+
+    // Keep authentication state and migration history out of the generic table editor.
+    private function isInternalTable($table) {
+        return in_array(strtolower($table), ['authstate', 'passkeysettings', 'passkeys', 'migrations'], true);
+    }
+
     // This function returns a list of all the tables in the database.
     #[\ohCRUD\Endpoint(permission: 1, methods: ['POST'])]
     public function getTableList($request) {
@@ -29,7 +151,7 @@ class cAdmin extends \ohCRUD\DB {
         }
 
         $this->data = $this->details();
-        unset($this->data->AuthState);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys, $this->data->Migrations);
         unset($this->pagination);
 
         $this->output();
@@ -55,8 +177,8 @@ class cAdmin extends \ohCRUD\DB {
         if (isset($request->payload) == true && isset($request->payload->TABLE) == true) {
             // Cleanup the input data
             $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-            if (strtolower($table) === 'authstate') {
-                return $this->error('This table requires its dedicated security operations.', 403)->output();
+            if ($this->isInternalTable($table) == true) {
+                return $this->error('This table is managed by the framework.', 403)->output();
             }
             // Get column details for the given table
             $this->data = $this->details($table, isset($request->payload->COLUMNS) ? true : false);
@@ -66,7 +188,7 @@ class cAdmin extends \ohCRUD\DB {
         }
         unset($this->pagination);
 
-        unset($this->data->AuthState);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys, $this->data->Migrations);
 
         // Update the COLUMNS details and add ICON based on detected data types.
         foreach($this->data as $outerIndex => $outerValue) {
@@ -114,8 +236,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
 
         // Whitelist validation for ORDER and ORDER_BY clauses
@@ -234,8 +356,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate' || strtolower($table) === 'users') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true || strtolower($table) === 'users') {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
 
         // Remove unwanted data from the payload
@@ -285,8 +407,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
 
@@ -335,8 +457,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate' || strtolower($table) === 'users') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true || strtolower($table) === 'users') {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
         $keyValue = $request->payload->KEY_VALUE;
@@ -475,7 +597,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Prepare the data : PASSWORD
         if (isset($request->payload->PASSWORD) == true && $request->payload->PASSWORD !== '**********') {
-            $checkPasswordSecurity = $this->checkPasswordSecurity($request->payload->PASSWORD);
+            $checkPasswordSecurity = \ohCRUD\Users::checkPasswordSecurity($request->payload->PASSWORD);
             if ($checkPasswordSecurity === 'secure') {
                 $request->payload->PASSWORD = password_hash(
                     $request->payload->PASSWORD . __OHCRUD_SECRET__,
@@ -624,7 +746,7 @@ class cAdmin extends \ohCRUD\DB {
 
         // Prepare the data : PASSWORD
         if (isset($request->payload->PASSWORD) == true && $request->payload->PASSWORD !== '**********') {
-            $checkPasswordSecurity = $this->checkPasswordSecurity($request->payload->PASSWORD);
+            $checkPasswordSecurity = \ohCRUD\Users::checkPasswordSecurity($request->payload->PASSWORD);
             if ($checkPasswordSecurity === 'secure') {
                 $request->payload->PASSWORD = password_hash(
                     $request->payload->PASSWORD . __OHCRUD_SECRET__,
@@ -699,8 +821,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if (strtolower($table) === 'authstate') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
 
@@ -941,8 +1063,11 @@ class cAdmin extends \ohCRUD\DB {
         // Get a list of log files in the '__OHCRUD_LOG_PATH__' directory
         $scan = glob(__OHCRUD_LOG_PATH__ . '*.log');
 
-        // Iterate through the list of HTML files
+        // Only offer regular files that the log viewer can open.
         foreach ($scan as $logFile) {
+            if ($this->isLogFile(basename($logFile)) == false) {
+                continue;
+            }
             $result[] = [
                 'NAME' => basename($logFile),
                 'PATH' => __OHCRUD_LOG_PATH__ . basename($logFile)
@@ -961,7 +1086,6 @@ class cAdmin extends \ohCRUD\DB {
 
         // Initializes variables
         $this->data = new \stdClass();
-        $result = [];
 
         // Performs CSRF token validation and displays an error if the token is missing or invalid.
         if ($this->checkCSRF($request->payload->CSRF ?? '') === false)
@@ -979,22 +1103,14 @@ class cAdmin extends \ohCRUD\DB {
             return $this;
         }
 
-        // Sanitize and validate file name
-        $filename = basename($request->payload->LOG); // removes any path parts
-        if (!preg_match('/^[a-zA-Z0-9_\-\.]+$/', $filename)) {
-            $this->error('Invalid log filename.');
-            $this->output();
-            return $this;
-        }
-
-        $filepath = realpath(__OHCRUD_LOG_PATH__ . $filename);
-
-        // Ensure the resolved path is inside the log directory
-        if (strpos($filepath, realpath(__OHCRUD_LOG_PATH__)) !== 0 || !file_exists($filepath)) {
+        // Use the same log directory and filenames as the admin list.
+        $filename = $request->payload->LOG;
+        if ($this->isLogFile($filename) == false) {
             $this->error('Log file not found or invalid path.', 404);
             $this->output();
             return $this;
         }
+        $filepath = __OHCRUD_LOG_PATH__ . $filename;
 
         // Default values for optional parameters.
         $page = (int) $request->payload->PAGE <= 0 ? 1 : (int) $request->payload->PAGE;
@@ -1024,64 +1140,38 @@ class cAdmin extends \ohCRUD\DB {
             return $this;
         }
 
-        $bufferSize = 4096;
-        $pos = 0;
-        $lines = [];
+        // Read backwards from a fixed end position, retaining only the requested page.
+        fseek($fp, 0, SEEK_END);
+        $position = ftell($fp);
         $currentLine = '';
         $foundLines = 0;
+        $this->data = [];
 
-        fseek($fp, 0, SEEK_END);
-        $fileSize = ftell($fp);
+        while ($position > 0 && $foundLines < $limit + $offset) {
+            $seekSize = min(4096, $position);
+            $position -= $seekSize;
+            fseek($fp, $position);
+            $lines = explode("\n", fread($fp, $seekSize) . $currentLine);
 
-        while ($fileSize + $pos > 0 && $foundLines < ($limit + $offset)) {
-            $seekSize = min($bufferSize, $fileSize + $pos);
-            $pos -= $seekSize;
-            fseek($fp, $pos, SEEK_END);
-            $chunk = fread($fp, $seekSize);
+            // The first fragment is complete only when we reach the start of the file.
+            if ($position > 0) {
+                $currentLine = array_shift($lines);
+            }
 
-            $currentLine = $chunk . $currentLine;
-
-            $linesInChunk = explode("\n", $currentLine);
-            // Last (incomplete) line to keep for next iteration
-            $currentLine = array_shift($linesInChunk);
-
-            foreach (array_reverse($linesInChunk) as $line) {
-                $trimmed = trim($line);
-                $trimmed = str_replace('"file":"' . __SELF__, '"file":".../', $trimmed);
-                if ($trimmed !== '') {
-                    if ($foundLines >= $offset) {
-                        $lines[] = $trimmed;
-                    }
-                    $foundLines++;
-                    if ($foundLines >= ($limit + $offset)) {
-                        break;
-                    }
+            foreach (array_reverse($lines) as $line) {
+                if (trim($line) === '') {
+                    continue;
+                }
+                if ($foundLines >= $offset) {
+                    $this->data[] = $this->parseLogLine(rtrim($line, "\r"));
+                }
+                $foundLines++;
+                if ($foundLines >= $limit + $offset) {
+                    break;
                 }
             }
         }
-
-        if ($foundLines < ($limit + $offset) && !empty($currentLine)) {
-            $remainingLines = explode("\n", $currentLine);
-            foreach (array_reverse($remainingLines) as $line) {
-                $trimmed = trim($line);
-                $trimmed = str_replace('"file":"' . __SELF__, '"file":".../', $trimmed);
-                if ($trimmed !== '') {
-                    if ($foundLines >= $offset) {
-                        $lines[] = $trimmed;
-                    }
-                    $foundLines++;
-                    if ($foundLines >= ($limit + $offset)) {
-                        break;
-                    }
-                }
-            }
-        }
-
         fclose($fp);
-
-        // Parse only the requested page; skipped records were not retained.
-        $result = $lines;
-        $this->data = array_values(array_filter(array_map('json_decode', $result)));
 
         // Get pagination meta data
         $hasNextPage = $page < $totalPages;
@@ -1127,22 +1217,14 @@ class cAdmin extends \ohCRUD\DB {
             return $this;
         }
 
-        // Sanitize and validate file name
-        $filename = basename($request->payload->LOG); // removes any path parts
-        if (!preg_match('/^[a-zA-Z0-9_\-\.]+$/', $filename)) {
-            $this->error('Invalid log filename.');
-            $this->output();
-            return $this;
-        }
-
-        $filepath = realpath(__OHCRUD_LOG_PATH__ . $filename);
-
-        // Ensure the resolved path is inside the log directory
-        if (strpos($filepath, realpath(__OHCRUD_LOG_PATH__)) !== 0 || !file_exists($filepath)) {
+        // Use the same log directory and filenames as the admin list.
+        $filename = $request->payload->LOG;
+        if ($this->isLogFile($filename) == false) {
             $this->error('Log file not found or invalid path.', 404);
             $this->output();
             return $this;
         }
+        $filepath = __OHCRUD_LOG_PATH__ . $filename;
 
         // Clear the log file
         file_put_contents($filepath, '');
@@ -1424,38 +1506,80 @@ class cAdmin extends \ohCRUD\DB {
         return substr($string, 0, $truncatedLength) . '...';
     }
 
-    // Checks if a given password is secure based on basic criteria.
-    private function checkPasswordSecurity($password) {
-        // Define minimum length for the password
-        $minLength = 8;
+    // Plain text logs can contain any data. Keep reads and clears inside the listed .log files.
+    private function isLogFile($filename) {
+        if (is_string($filename) == false || preg_match('/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.log$/D', $filename) !== 1) {
+            return false;
+        }
+        $path = __OHCRUD_LOG_PATH__ . $filename;
+        return is_link($path) == false && is_file($path) == true;
+    }
 
-        // Initialize an array to hold the security status and message
-        $output = 'secure';
+    // Keep one record per nonblank line, including mixed formats and stack trace continuations.
+    private function parseLogLine($line) {
+        $line = str_replace('"file":"' . __SELF__, '"file":".../', $line);
+        $line = mb_scrub($line, 'UTF-8');
 
-        // 1. Check for minimum length
-        if (strlen($password) < $minLength) {
-            $output = "Password is too short. It must be at least {$minLength} characters long.";
-            return $output;
+        // Preserve Monolog and custom JSON fields. Unencodable values must not break the whole page.
+        $record = json_decode($line, false, 128, JSON_BIGINT_AS_STRING);
+        if (is_object($record) == true && json_encode($record) !== false) {
+            return $record;
         }
 
-        // 2. Check for presence of different character types (example: uppercase, lowercase, number, special character)
-        if (!preg_match('/[A-Z]/', $password)) {
-            $output = 'Password must contain at least one uppercase letter.';
-            return $output;
+        $record = (object) [
+            'level_name' => null,
+            'channel' => null,
+            'message' => $line,
+            'datetime' => null,
+            'context' => [],
+            'extra' => [],
+        ];
+
+        // Common and combined access logs share the fields through the response size.
+        $access = '~^(\S+) \S+ \S+ \[(\d{1,2}/[A-Za-z]{3}/\d{4}:\d\d:\d\d:\d\d [+-]\d{4})\] "(.*?)" (\d{3}) (\d+|-)(?: |$)~';
+        if (preg_match($access, $line, $matches) === 1) {
+            $date = \DateTimeImmutable::createFromFormat('d/M/Y:H:i:s O', $matches[2]);
+            $status = (int) $matches[4];
+            $record->channel = 'access';
+            $record->datetime = $date === false ? $matches[2] : $date->format(DATE_ATOM);
+            $record->level_name = $status >= 500 ? 'ERROR' : ($status >= 400 ? 'WARNING' : 'INFO');
+            $record->message = $status . ' ' . $matches[3];
+            $record->context = [
+                'client' => $matches[1],
+                'status' => $status,
+                'bytes' => $matches[5] === '-' ? null : (int) $matches[5],
+            ];
+            $record->raw = $line;
+            return $record;
         }
 
-        if (!preg_match('/[a-z]/', $password)) {
-            $output = 'Password must contain at least one lowercase letter.';
-            return $output;
+        // Keep server-local timestamps as written when the log omits a time zone.
+        $nginx = '~^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) \[(\w+)\] (.+)$~';
+        $apache = '~^\[([A-Za-z]{3} [A-Za-z]{3} +\d+ [\d:.]+ \d{4})\] \[(?:[\w-]+:)?(\w+)\] (.+)$~';
+        $php = '~^\[([^]]+)\] PHP (?:(Fatal error|Parse error|Recoverable fatal error|Warning|Notice|Deprecated|Strict Standards):\s*)?(.+)$~i';
+        if (preg_match($nginx, $line, $matches) === 1) {
+            $record->channel = 'nginx';
+        } elseif (preg_match($apache, $line, $matches) === 1) {
+            $record->channel = 'apache';
+        } elseif (preg_match($php, $line, $matches) === 1) {
+            $record->channel = 'php';
+        } else {
+            return $record;
         }
 
-        if (!preg_match('/[0-9]/', $password)) {
-            $output = 'Password must contain at least one number.';
-            return $output;
-        }
-
-        // If all checks pass
-        return $output;
+        $level = strtoupper($matches[2]);
+        $record->level_name = match ($level) {
+            '' => null,
+            'WARN' => 'WARNING',
+            'ERR', 'FATAL ERROR', 'PARSE ERROR', 'RECOVERABLE FATAL ERROR' => 'ERROR',
+            'CRIT' => 'CRITICAL',
+            'EMERG' => 'EMERGENCY',
+            default => $level,
+        };
+        $record->datetime = $matches[1];
+        $record->message = $matches[3];
+        $record->raw = $line;
+        return $record;
     }
 
     // Reuse counts for unchanged logs; keep exact page totals and close every handle.

@@ -10,6 +10,7 @@
    ```sh
    composer --working-dir=public install --no-dev --prefer-dist --optimize-autoloader
    composer --working-dir=public check-platform-reqs
+   composer --working-dir=public audit --locked
    ```
 
 3. Supply `public/settings.php` securely. Keep debug, SQL debug output, and raw admin SQL execution disabled. Keep the existing application secret stable. Configure HTTPS and Secure cookies, and set the correct allowed origins.
@@ -29,7 +30,7 @@ Migration rollback is not automatic. For MySQL DDL failures, inspect partial cha
 
 The document root is `public/`. Use [private/nginx.conf](../private/nginx.conf) as the implemented server reference and adapt its TLS paths/FPM upstream for your environment. Preserve its protections for templates, dependency files, hidden files, and uploaded executable content. Non-raster downloads use attachment and sandbox headers. The image endpoint has an Nginx rate limit; adapt it if the API base prefix changes.
 
-The repository does not include an Apache `.htaccess` file. An Apache deployment must implement front-controller rewriting and equivalent access/upload protections itself; rewriting alone is insufficient. The PHP smoke server in [getting started](getting-started.md) is only for local API checks.
+The repository does not include an Apache `.htaccess` file. An Apache deployment must implement front-controller rewriting and equivalent access/upload protections itself; rewriting alone is insufficient. The [loopback server](getting-started.md#start-a-local-development-server) serves local pages, assets and API calls. Use the full web server for deployment.
 
 Behind a proxy, ensure the application sees the intended host/scheme and client address. There is no general trusted-proxy configuration layer in the framework. IP filtering and authentication throttling use `REMOTE_ADDR`; a proxy address shared by every request changes their behavior. Restrict accepted hostnames at the web server because site/domain values derive from the request host.
 
@@ -83,7 +84,7 @@ docker compose build php
 python3 private/tests/full_hurl.py
 ```
 
-The runner provisions disposable SQLite fixtures and separate HTTPS containers, including the legacy success/failure suites. The fixture-only `admin/admin` account is not an application default. Temporary certificates are verified through the runner's explicit test configuration; do not carry that certificate policy into production.
+The runner provisions disposable SQLite fixtures and separate HTTPS containers, including the legacy success/failure suites. The fixture-only `admin/admin` account is not an application default. The runner skips certificate verification for its temporary certificate only.
 
 MySQL migration coverage is optional and explicit:
 
@@ -102,7 +103,7 @@ cd private/hurl
 hurl --test --variable host=ohcrud.test *.hurl
 ```
 
-The legacy `test.sh` hardcodes `ohcrud.loc`, while Compose uses `ohcrud.test`. Security suites live separately under `private/hurl/security/`. CSRF validation remains active even in debug mode; run security checks with production-style debug settings.
+The legacy `test.sh` hardcodes `ohcrud.test`, while Compose uses `ohcrud.test`. Security suites live separately under `private/hurl/security/`. CSRF validation remains active even in debug mode; run security checks with production-style debug settings.
 
 ## Troubleshooting
 
@@ -123,7 +124,7 @@ The legacy `test.sh` hardcodes `ohcrud.loc`, while Compose uses `ohcrud.test`. S
 | Draft/deleted page is 404 | Publish it or open authenticated edit mode |
 | Component/template missing | Check namespace case, component marker, `.phtml` path containment, and deployed files |
 | Theme picker empty | Check theme files and public working directory used by `glob('themes/*/*.html')` |
-| CSS/JS missing on local PHP smoke server | Use the full HTTPS server configuration to serve static assets |
+| CSS/JS missing on local PHP server | Run from the repository root with `-t public private/dev-router.php` and use `127.0.0.1` |
 | Stale minified assets | Change release asset version or clear generated bundles |
 | Upload rejected | Check extension/MIME, 16 MiB/pixel limits, PHP/proxy limits, and writable directory |
 | Migration history error | Restore original applied files; add forward migrations instead of editing old ones |

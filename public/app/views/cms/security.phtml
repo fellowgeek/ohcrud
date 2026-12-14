@@ -7,23 +7,230 @@ if (isset($_SESSION['User']) == false) {
 }
 $this->includeJSFile('/themes/admin/assets/js/qrcode.min.js', 2);
 $this->includeJSFile('/global/js/security.js', 3);
+
+// Offer enrollment when enabled and allow removal of existing credentials while disabled.
+$passkeysEnabled = false;
+$credentials = [];
+if (defined('__OHCRUD_PASSKEY_ORIGIN__') && \ohCRUD\Passkeys::relyingPartyId() !== null) {
+    $passkeys = new \ohCRUD\Passkeys;
+    $passkeysEnabled = $passkeys->enabled();
+    $credentials = $passkeys->listForUser();
+}
+$showPasskeys = $passkeysEnabled == true || $credentials !== [];
+if ($showPasskeys == true) {
+    $this->includeJSFile('/global/js/passkeys.js');
+}
+$hasTOTP = (int) $_SESSION['User']->TOTP === 1;
+$username = strtr($this->escapeHTML($_SESSION['User']->USERNAME), ['{' => '&#123;', '[' => '&#91;']);
+$credentialCount = count($credentials);
+
+// Keep the proof of identity local to the action being taken.
+$proofFields = function ($prefix) use ($hasTOTP) {
 ?>
-<h1>Account security</h1>
-<p>To enable or replace your authenticator, enter your current password and, if already enabled, a fresh authenticator code. Your existing authenticator remains active until you confirm the replacement.</p>
-<form id="securityForm">
-    <p><label>Current password <input id="securityPassword" type="password" autocomplete="current-password" required></label></p>
-    <p><label>Current authenticator code <input id="securityCurrentCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"></label></p>
-    <button type="submit">Set up authenticator</button>
-    <button id="securityDisable" type="button">Disable authenticator</button>
-</form>
-<section id="securityEnrollment" hidden>
-    <h2>Confirm your authenticator</h2>
-    <p>Scan this code or enter the setup key in your authenticator, then enter its six-digit code below. Setup expires after five minutes.</p>
-    <div id="securityQR"></div>
-    <p><label>Setup key <input id="securityKey" readonly></label></p>
-    <form id="securityConfirmForm">
-        <label>New authenticator code <input id="securityNewCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
-        <button type="submit">Confirm authenticator</button>
-    </form>
-</section>
-<p id="securityMessage" role="status" aria-live="polite"></p>
+    <li class="item-content item-input">
+        <div class="item-inner">
+            <label class="item-title item-label" for="<?= $prefix ?>Password">Current password</label>
+            <div class="item-input-wrap">
+                <input type="password" name="PASSWORD" id="<?= $prefix ?>Password" autocomplete="current-password" required>
+            </div>
+        </div>
+    </li>
+    <?php if ($hasTOTP == true) { ?>
+        <li class="item-content item-input">
+            <div class="item-inner">
+                <label class="item-title item-label" for="<?= $prefix ?>Code">Current authenticator code</label>
+                <div class="item-input-wrap">
+                    <input type="text" class="input-code" id="<?= $prefix ?>Code" name="TOTP" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+                </div>
+            </div>
+        </li>
+    <?php } ?>
+<?php
+};
+?>
+<div class="card account-security no-margin">
+    <header class="card-header">
+        <h1 class="no-margin">Account security</h1>
+        <button type="button" class="button button-tonal color-red" id="securityLogout">
+            <i class="f7-icons" aria-hidden="true">square_arrow_right</i>
+            <span>Sign out</span>
+        </button>
+    </header>
+    <div class="card-content">
+        <p id="securityNotice" class="account-message" role="status"></p>
+        <div class="security-methods">
+            <?php if ($showPasskeys == true) { ?>
+                <details name="method" id="passkeys">
+                    <summary>
+                        <span class="account-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                <circle cx="8" cy="7" r="4"></circle>
+                                <path d="M1 20v-2c0-3.4 3.3-5.5 7-5.5 1.3 0 2.4.2 3.5.7a6.5 6.5 0 0 0 3.5 5.1V20z"></path>
+                                <path fill-rule="evenodd" d="M22.5 12a4.5 4.5 0 1 0-6 4.24V21l1.5 1.5 2.4-2.4-1.3-1.3 1.3-1.3-1.1-1.2A4.5 4.5 0 0 0 22.5 12M18 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3"></path>
+                            </svg>
+                        </span>
+                        <span class="method-title">Passkeys</span>
+                        <small><?= $credentialCount === 0 ? 'No passkeys yet' : $credentialCount . ($credentialCount === 1 ? ' passkey registered' : ' passkeys registered') ?></small>
+                        <span class="button button-outline"><?= $credentialCount === 0 ? 'Add' : 'Manage' ?></span>
+                    </summary>
+                    <div class="method-body">
+                        <?php if ($passkeysEnabled == true) { ?>
+                            <p data-passkey-unavailable hidden>This browser can’t create a passkey. Try another browser or device.</p>
+                            <p data-passkey-enrollment hidden>Sign in with your fingerprint, face or device PIN.</p>
+                        <?php } else { ?>
+                            <p>Passkey sign-in is off for this site. You can still remove your saved passkeys.</p>
+                        <?php } ?>
+                        <?php foreach ($credentials as $credential) { ?>
+                            <div class="saved-passkey">
+                                <div>
+                                    <strong><?= strtr($this->escapeHTML($credential->LABEL), ['{' => '&#123;', '[' => '&#91;']) ?></strong>
+                                    <?php if ((int) $credential->ENABLED !== 1) { ?>
+                                        <small>Disabled by an administrator</small>
+                                    <?php } ?>
+                                    <small>Added <?= gmdate('M j, Y', (int) $credential->CREATED_AT) ?> · <?= $credential->LAST_USED_AT === null ? 'Never used' : 'Last used ' . gmdate('M j, Y', (int) $credential->LAST_USED_AT) ?></small>
+                                </div>
+                                <button type="button" class="button color-red" data-remove-key="<?= $this->escapeHTML($credential->ID) ?>">Remove</button>
+                            </div>
+                        <?php } ?>
+                        <form id="passkeyManage" method="post" hidden>
+                            <p id="removeWarning" hidden></p>
+                            <input type="hidden" name="USERNAME" autocomplete="username" value="<?= $username ?>">
+                            <div class="list list-strong-ios list-dividers-ios no-margin">
+                                <ul>
+                                    <li class="item-content item-input" id="passkeyLabel">
+                                        <div class="item-inner">
+                                            <label class="item-title item-label" for="passkeyName">Passkey name</label>
+                                            <div class="item-input-wrap">
+                                                <input id="passkeyName" name="LABEL" type="text" maxlength="80" placeholder="My laptop" required>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <?php $proofFields('passkey'); ?>
+                                </ul>
+                            </div>
+                            <div class="grid grid-gap grid-cols-2 margin-top method-buttons">
+                                <button class="button button-fill" type="submit" id="passkeySubmit">Add passkey</button>
+                                <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                            </div>
+                        </form>
+                        <p class="account-message" role="alert"></p>
+                    </div>
+                </details>
+            <?php } ?>
+
+            <details name="method" id="authenticator">
+                <summary>
+                    <span class="account-icon"><i class="f7-icons" aria-hidden="true">device_phone_portrait</i></span>
+                    <span class="badge <?= $hasTOTP == true ? 'color-green' : 'color-gray' ?>"><?= $hasTOTP == true ? 'On' : 'Off' ?></span>
+                    <span class="method-title">Authenticator app</span>
+                    <small><?= $hasTOTP == true ? 'On for password sign-in' : 'Two-step verification is off' ?></small>
+                    <span class="button button-outline"><?= $hasTOTP == true ? 'Manage' : 'Set up' ?></span>
+                </summary>
+                <div class="method-body">
+                    <form id="securityForm" method="post">
+                        <p><?= $hasTOTP == true ? 'Your current app stays active until you confirm a replacement. Use a fresh code for each change.' : 'After you enter your password, you’ll also need a six-digit code from your authenticator app (TOTP).' ?></p>
+                        <input type="hidden" name="USERNAME" autocomplete="username" value="<?= $username ?>">
+                        <div class="list list-strong-ios list-dividers-ios no-margin">
+                            <ul>
+                                <?php $proofFields('security'); ?>
+                            </ul>
+                        </div>
+                        <div class="grid grid-gap grid-cols-2 margin-top method-buttons">
+                            <button class="button button-fill" type="submit" value="beginTOTP"><?= $hasTOTP == true ? 'Replace authenticator' : 'Set up authenticator' ?></button>
+                            <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                        </div>
+                        <?php if ($hasTOTP == true) { ?>
+                            <button class="button button-outline color-red margin-top" id="securityDisable" value="disableTOTP" type="submit">Turn off two-step verification</button>
+                        <?php } ?>
+                    </form>
+                    <form id="securityConfirmForm" method="post" hidden>
+                        <p>Scan this QR code in your authenticator app or enter the setup key manually. Setup expires in five minutes.</p>
+                        <div id="securityQR" class="totp-qr-code"></div>
+                        <div class="list list-strong-ios list-dividers-ios no-margin">
+                            <ul>
+                                <li class="item-content item-input">
+                                    <div class="item-inner">
+                                        <label class="item-title item-label" for="securityKey">Setup key</label>
+                                        <div class="item-input-wrap">
+                                            <textarea id="securityKey" rows="5" spellcheck="false" readonly></textarea>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="item-content item-input">
+                                    <div class="item-inner">
+                                        <label class="item-title item-label" for="securityNewCode">Code from the new app</label>
+                                        <div class="item-input-wrap">
+                                            <input class="input-code" id="securityNewCode" name="TOTP" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-gap grid-cols-2 margin-top method-buttons">
+                            <button type="submit" class="button button-fill">Confirm authenticator</button>
+                            <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                        </div>
+                    </form>
+                    <p class="account-message" role="alert"></p>
+                </div>
+            </details>
+
+            <details name="method" id="password">
+                <summary>
+                    <span class="account-icon"><i class="f7-icons" aria-hidden="true">lock</i></span>
+                    <span class="method-title">Password</span>
+                    <small>Change your sign-in password</small>
+                    <span class="button button-outline">Change</span>
+                </summary>
+                <div class="method-body">
+                    <form id="passwordForm" method="post">
+                        <input type="hidden" name="USERNAME" autocomplete="username" value="<?= $username ?>">
+                        <div class="list list-strong-ios list-dividers-ios no-margin">
+                            <ul>
+                                <?php $proofFields('current'); ?>
+                                <li class="item-content item-input">
+                                    <div class="item-inner">
+                                        <label class="item-title item-label" for="newPassword">New password</label>
+                                        <div class="item-input-wrap">
+                                            <input type="password" id="newPassword" name="NEW_PASSWORD" autocomplete="new-password" minlength="8" required aria-describedby="passwordRules">
+                                        </div>
+                                        <small class="item-input-info" id="passwordRules">Use at least 8 characters with an uppercase letter, a lowercase letter and a number.</small>
+                                    </div>
+                                </li>
+                                <li class="item-content item-input">
+                                    <div class="item-inner">
+                                        <label class="item-title item-label" for="confirmPassword">Confirm new password</label>
+                                        <div class="item-input-wrap">
+                                            <input type="password" id="confirmPassword" autocomplete="new-password" required>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <p>Changing your password signs you out on other devices.</p>
+                        <div class="grid grid-gap grid-cols-2 margin-top method-buttons">
+                            <button class="button button-fill" type="submit">Change password</button>
+                            <button class="button button-outline" type="button" data-cancel>Cancel</button>
+                        </div>
+                    </form>
+                    <p class="account-message" role="alert"></p>
+                </div>
+            </details>
+        </div>
+    </div>
+    <nav class="card-footer">
+        <a href="/" class="external link"><i class="f7-icons" aria-hidden="true">arrow_left</i> Back to site</a>
+        <?php if ($this->isAdmin == true) { ?>
+            <a href="/?action=tables" class="external security-identity" title="Open admin portal" aria-label="Signed in as <?= $username ?>. Open admin portal">
+        <?php } else { ?>
+            <span class="security-identity">
+        <?php } ?>
+            <span>Signed in as</span>
+            <span class="chip"><i class="f7-icons" aria-hidden="true">person</i><strong><?= $username ?></strong></span>
+        <?php if ($this->isAdmin == true) { ?>
+            </a>
+        <?php } else { ?>
+            </span>
+        <?php } ?>
+    </nav>
+</div>

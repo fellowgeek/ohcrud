@@ -51,7 +51,7 @@ class cCMS extends \app\models\mPages {
     // Max recursive content
     public $maxRecursiveContent = 7;
     // Allowed CMS actions
-    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'logs'];
+    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'settings', 'logs'];
     // Allowed components for instantiation
     public $allowedComponents = null;
 
@@ -68,6 +68,10 @@ class cCMS extends \app\models\mPages {
 
         // Capture and validate action
         $action = $this->request->action ?? '';
+        // Keep existing bookmarks for the former Authentication page working.
+        if ($action === 'authentication') {
+            $action = 'settings';
+        }
         if ($action === 'users') {
             $action = 'tables';
             $this->request->table = 'Users';
@@ -95,8 +99,8 @@ class cCMS extends \app\models\mPages {
             }
         }
 
-        // Disable cache for login pages
-        if ($GLOBALS['PATH'] === '/login/') {
+        // Disable cache for sign-in and account security pages.
+        if ($GLOBALS['PATH'] === '/login/' || $GLOBALS['PATH'] === '/security/') {
             $this->useCache = false;
         }
 
@@ -330,12 +334,14 @@ class cCMS extends \app\models\mPages {
 
         // Try getting page content from file
         if ($this->isHardCoded($path) == true) {
-            $content = $this->getContentFromFile($path);
-            // Handle special paths
-            if ($path === '/login/') {
-                // Set theme and layout
+            // Visiting the login page with a valid session opens the same account controls as /security/.
+            $view = $path === '/login/' && $this->loggedIn == true ? '/security/' : $path;
+            $content = $this->getContentFromFile($view);
+            // Share the admin login layout between sign-in and account security.
+            if ($path === '/login/' || $path === '/security/') {
                 $content->theme = __OHCRUD_CMS_ADMIN_THEME__;
                 $content->layout = 'login';
+                $content->title = $view === '/security/' ? 'Account security' : 'Sign in';
             }
             return $content;
         }
@@ -620,7 +626,8 @@ class cCMS extends \app\models\mPages {
         $output = '';
         $path = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', $this->path);
 
-        if ($this->isAdmin == true) {
+        // Keep the CMS edit shortcut off the account security form.
+        if ($this->isAdmin == true && $this->path !== '/security/' && $this->path !== '/login/') {
             $output.= '<div id="btnCMSEdit" data-url="' . $path . '?action=edit"></div>';
         }
 
@@ -643,7 +650,7 @@ class cCMS extends \app\models\mPages {
         $output .= "const __CSRF__ = '" . $this->CSRF() . "';\n";
         $output .= "const __LOGGED_IN__ = " . ($this->loggedIn ? 'true' : 'false') . ";\n";
         $output .= "const __OHCRUD_CMS_LAZY_LOAD_IMAGES__ = " . (__OHCRUD_CMS_LAZY_LOAD_IMAGES__ ? 'true' : 'false') . ";\n";
-        $output .= "document.querySelector('.cmsLogin') ? document.querySelector('.cmsLogin').textContent = '" . ($this->loggedIn == true ? 'LOGOUT' : 'LOGIN') . "' : null;\n";
+        $output .= "document.querySelector('.cmsLogin') ? document.querySelector('.cmsLogin').textContent = '" . ($this->loggedIn == true ? 'ACCOUNT' : 'LOGIN') . "' : null;\n";
         $output .= "</script>\n";
 
         return $output;
@@ -722,6 +729,7 @@ class cCMS extends \app\models\mPages {
                 case 'tables':
                 case 'files':
                 case 'server':
+                case 'settings':
                     $this->theme = __OHCRUD_CMS_ADMIN_THEME__;
                     $this->layout = 'tables';
                     break;
@@ -762,11 +770,11 @@ class cCMS extends \app\models\mPages {
         $themeContent->html = $output;
         $themeContent = $this->processContent($themeContent);
 
-        // Reuse the admin shell without initializing table controls on the server page.
+        // Reuse the tables layout without initializing table controls on the server pages.
         $output = $themeContent->html;
-        if ($this->actionMode === 'server') {
-            $output = str_replace('data-name="tables"', 'data-name="server"', $output);
-            $output = str_replace('ohCRUD Admin - Tables', 'ohCRUD Admin - Server', $output);
+        if (in_array($this->actionMode, ['server', 'settings'], true) == true) {
+            $output = str_replace('data-name="tables"', 'data-name="' . $this->actionMode . '"', $output);
+            $output = str_replace('ohCRUD Admin - Tables', 'ohCRUD Admin - ' . ucfirst($this->actionMode), $output);
         }
 
         // Process theme (fix the path of all relative href and src attributes, add content, title, stylesheet, javascript, etc...)
@@ -805,11 +813,6 @@ class cCMS extends \app\models\mPages {
             );
         }
 
-        // Gather and process CSS and JS assets
-        $this->getMetaTags();
-        $this->getCSSAssets();
-        $this->getJSAssets();
-
         if ($this->actionMode == true) {
             $output = str_ireplace('{{CMS:CONTENT}}', $this->getAdminView($this->actionMode)->html, $output);
             $output = str_ireplace('{{CMS:THEME}}', $this->escapeHTML($this->content->theme), $output);
@@ -817,6 +820,11 @@ class cCMS extends \app\models\mPages {
             $output = str_ireplace('{{CMS:STATUS}}', $this->content->status, $output);
             $output = str_ireplace('{{CMS-IS-DELETED}}', $this->content->isDeleted, $output);
         }
+
+        // Gather assets after rendering the admin view so its asset requests are included.
+        $this->getMetaTags();
+        $this->getCSSAssets();
+        $this->getJSAssets();
 
         // Replace ohCRUD core content templates with the proccessed content from the cms
         $output = str_ireplace("{{CMS:CONTENT}}", $this->content->html . "{{CMS:UNCACHABLE-HTML}}", $output);

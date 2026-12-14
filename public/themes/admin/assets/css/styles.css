@@ -2,6 +2,28 @@
   Global Styles
 */
 
+:root {
+    --admin-accent: color-mix(in srgb, var(--f7-theme-color) 78%, var(--f7-text-color));
+}
+
+/* Highlight the active field's label in forms, popups and generated table rows. */
+.item-content:not(.item-link):focus-within > .item-inner > .item-title,
+.data-table-rows-select:focus-within,
+:is(.data-table:has(.CodeMirror:focus-within)) .data-table-title {
+    color: var(--admin-accent);
+    font-weight: 600;
+}
+
+/* Keep Framework7's custom controls visible and their native inputs in the tab order. */
+.list .toggle input[type="checkbox"],
+.list label.item-checkbox input[type="checkbox"] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
 /* Fix for the iOS list dividers */
 .ios .list-dividers-ios .item-inner::after {
     width: calc(100% - 15px);
@@ -111,13 +133,29 @@ User Interface
     border-left: 2px solid #000;
 }
 
-.card-login,
-.card-totp {
-    position: absolute;
-    top: 25%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(calc(100% - 32px), 500px);
+#userPasskeys .item-inner {
+    display: block;
+    padding-block: 14px;
+}
+
+#userPasskeys .item-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.passkey-label {
+    overflow-wrap: anywhere;
+}
+
+.passkey-status {
+    flex-shrink: 0;
+}
+
+.passkey-dates {
+    margin-top: 4px;
+    font-size: 14px;
 }
 
 input.formRecordInput,
@@ -156,6 +194,19 @@ input[readonly] {
 
 .tableBody td[data-detected-type="message"] {
     max-width: 500px;
+}
+
+/* Preserve indentation and wrap long requests in the log entry popup. */
+#logDetails pre,
+#logDetails .item-title,
+#logDetails .item-header {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#logDetails li > pre {
+    padding: 12px 16px;
+    margin: 0;
 }
 
 .data-table-row-selected {
@@ -281,6 +332,10 @@ input[readonly] {
 /*
 Dark Mode
 */
+.dark {
+    --admin-accent: color-mix(in srgb, var(--f7-theme-color) 55%, var(--f7-text-color));
+}
+
 .dark .page-current {
     background-image: url('../img/patterns/cartographer.png');
 }

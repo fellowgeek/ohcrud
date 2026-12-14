@@ -1,0 +1,5 @@
+# The PHP image only needs the build instructions and PHP configuration.
+**
+!private/
+!private/PHP.Dockerfile
+!private/PHP-Custom.ini

@@ -1,1 +1,5 @@
-<canvas id="com_clock_canvas" width="<?= $width ?? '200'; ?>" height="<?= $height ?? '200'; ?>"></canvas>
+<?php
+// Keep the example dimensions numeric, including when supplied by CMS content.
+if (isset($GLOBALS['OHCRUD']) == false) { die(); }
+?>
+<canvas id="com_clock_canvas" width="<?= (int) ($width ?? 200) ?>" height="<?= (int) ($height ?? 200) ?>"></canvas>

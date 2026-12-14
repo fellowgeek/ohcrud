@@ -4,8 +4,7 @@ services:
     environment:
       - NGINX_HOST=ohcrud.test
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:443:443"
     volumes:
       - ./private/nginx.conf:/etc/nginx/conf.d/default.conf
       - ./private/cert.pem:/ssl/cert.pem
@@ -19,25 +18,28 @@ services:
     build:
       context: .
       dockerfile: ./private/PHP.Dockerfile
+    environment:
+      - MYSQL_PASSWORD
+    # SQLite installations opt in with docker-compose.sqlite.yml.
     volumes:
       - ./public:/app
       - ./logs:/logs
-      - ./data.db:/data/data.db
   composer_installation:
     image: composer
     volumes:
       - ./public:/app
-    command: composer install --no-interaction --no-plugins --no-scripts --prefer-dist
+    # GD is supplied by the PHP runtime, not the standalone Composer image.
+    command: composer install --no-interaction --no-plugins --no-scripts --prefer-dist --ignore-platform-req=ext-gd
   mysql:
     image: mariadb:latest
     environment:
-      MYSQL_ROOT_PASSWORD: 'secret'
+      MYSQL_ROOT_PASSWORD:
       MYSQL_USER: 'ohcrud'
-      MYSQL_PASSWORD: 'secret'
+      MYSQL_PASSWORD:
       MYSQL_DATABASE: 'ohcrud'
     volumes:
       - mysqldata:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
 volumes:
   mysqldata: {}

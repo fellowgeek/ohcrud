@@ -32,10 +32,8 @@ define('__OHCRUD_ENDPOINTS__', [
     __OHCRUD_BASE_API_ROUTE__ . '/files/' => 'app\controllers\cFiles',
     '/example/' => 'app\controllers\cExample',
 
-    /*
-    Uncomment and add more URL paths to map to objects (controllers, models, etc.).
-    '/example1/' => 'app\controllers\cSandbox',
-    */
+    // Register application controllers here after creating their classes (see docs/quickstart.md).
+    // '/greeting/' => 'app\controllers\cGreeting',
 ]);
 
 // Define the default path handler for web/CMS requests.

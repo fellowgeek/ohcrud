@@ -33,6 +33,8 @@ Handlers populate inherited response state and call `output()`. The router does 
 | `Core` | Response state, output, sessions, CSRF, logging, cache, utility methods |
 | `DB extends Core` | A configured PDO connection and fluent SQL/CRUD helpers |
 | `Users extends DB` | Password/token authentication, TOTP, account session validation |
+| `Passkeys extends Users` | WebAuthn registration, sign-in and credential management |
+| `SiteSettings` | Controlled updates of supported settings and passkey policy synchronization |
 | `Router extends Core` | Dispatch, endpoint reflection, access checks |
 | `mPages`, `mFiles` | DB-backed schema initialization and domain constants |
 | `mContent` | Plain rendering data object; no database inheritance |

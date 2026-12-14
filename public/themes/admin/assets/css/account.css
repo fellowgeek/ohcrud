@@ -1,0 +1,438 @@
+/* Keep the admin page background and Framework7 card, list and button styles. */
+.account-page .container {
+    display: flex;
+    box-sizing: border-box;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    overflow: auto;
+}
+
+.account-shell {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    margin: auto;
+    overflow-wrap: anywhere;
+}
+
+[data-name="security"] .account-shell {
+    max-width: 920px;
+}
+
+.account-shell [hidden], .account-message:empty {
+    display: none !important;
+}
+
+.account-shell :is(button, a, summary):focus-visible {
+    outline: 2px solid var(--f7-theme-color);
+    outline-offset: -2px;
+}
+
+.account-shell button:disabled {
+    opacity: var(--f7-disabled-opacity);
+    cursor: wait;
+}
+
+.account-shell .password-reveal {
+    flex: 0 0 44px;
+    margin-right: 10px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--admin-accent);
+    cursor: pointer;
+}
+
+.account-shell .password-reveal i {
+    font-size: 22px;
+}
+
+/* Outline the entire Framework7 input row when its field has focus. */
+.account-fields .item-content {
+    gap: 12px;
+    padding-left: 12px;
+    border: 1px solid var(--account-line);
+    border-radius: 12px;
+}
+
+.account-fields .item-content + .item-content {
+    margin-top: 12px;
+}
+
+.account-fields .item-content:focus-within {
+    border-color: var(--admin-accent);
+    box-shadow: inset 0 0 0 1px var(--admin-accent);
+}
+
+.account-fields .account-icon {
+    flex-shrink: 0;
+}
+
+.account-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.account-divider::before, .account-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--account-line);
+}
+
+#btnPasskeyLogin i {
+    font-size: 17px;
+}
+
+#btnPasskeyLogin:focus-visible {
+    outline-color: white;
+    outline-offset: -4px;
+}
+
+.account-shell .account-message {
+    color: var(--f7-color-red);
+    font-size: var(--f7-font-size);
+}
+
+.account-shell .account-message.success {
+    color: var(--f7-text-color);
+}
+
+/* Share the Framework7 card and its theme colors across both sign-in steps and account security. */
+.account-shell .card {
+    --account-line: color-mix(in srgb, var(--f7-text-color) 18%, var(--f7-card-bg-color));
+    --account-soft: rgba(var(--f7-theme-color-rgb), 0.08);
+    --account-padding: 24px;
+    --f7-button-height: 38px;
+    --f7-button-border-radius: 7px;
+    --f7-button-text-transform: none;
+    --f7-button-outline-border-width: 1px;
+    overflow: hidden;
+    border: 1px solid var(--account-line);
+    border-radius: 14px;
+}
+
+.account-shell .card-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px 16px;
+    font-size: var(--f7-font-size);
+    padding: var(--account-padding);
+    border-bottom: 1px solid var(--account-line);
+}
+
+.account-shell h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 650;
+}
+
+.account-shell .account-security .card-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.account-security #securityLogout, .saved-passkey .button {
+    flex-shrink: 0;
+    width: auto;
+    margin: 0 0 0 auto;
+}
+
+#securityLogout {
+    --f7-button-height: 36px;
+    --f7-button-padding-horizontal: 14px;
+    --f7-button-tonal-bg-color: color-mix(in srgb, var(--f7-color-red) 16%, transparent);
+    --f7-button-tonal-pressed-bg-color: color-mix(in srgb, var(--f7-color-red) 24%, transparent);
+    --f7-button-tonal-text-color: color-mix(in srgb, var(--f7-color-red) 65%, var(--f7-text-color));
+}
+
+.account-shell .card-footer {
+    flex-wrap: wrap;
+    column-gap: 8px;
+    padding: 6px var(--account-padding);
+    background: rgba(var(--f7-theme-color-rgb), 0.045);
+    border-top: 1px solid var(--account-line);
+}
+
+.account-shell .card-footer .link {
+    color: var(--admin-accent);
+    min-height: 40px;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.account-shell .card-footer .link i, #securityLogout i {
+    font-size: 17px;
+}
+
+/* Allow long account names to wrap below the return link on narrow screens. */
+.security-identity, .security-identity .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    min-width: 0;
+}
+
+.security-identity {
+    margin-left: auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    min-height: 40px;
+    color: color-mix(in srgb, var(--f7-text-color) 75%, var(--f7-card-bg-color));
+}
+
+.security-identity .chip {
+    margin: 0;
+    padding: 0 8px;
+    height: auto;
+    min-height: 24px;
+    line-height: 1.5;
+    white-space: normal;
+    background: var(--account-soft);
+    border: 1px solid var(--account-line);
+    color: var(--f7-text-color);
+}
+
+.security-identity .f7-icons {
+    font-size: 14px;
+}
+
+a.security-identity .chip {
+    color: var(--admin-accent);
+}
+
+a.security-identity:hover .chip, a.security-identity:focus-visible .chip {
+    border-color: var(--admin-accent);
+}
+
+.account-shell .card-content {
+    padding: var(--account-padding);
+}
+
+#securityNotice {
+    margin: 0 0 16px;
+}
+
+.security-methods {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.security-methods summary {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--account-line);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.security-methods summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--account-soft);
+    color: var(--admin-accent);
+}
+
+.account-icon .f7-icons {
+    font-size: 22px;
+}
+
+.security-methods .badge {
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+.security-methods .badge.color-gray {
+    background: var(--account-soft);
+    color: var(--f7-text-color);
+}
+
+.security-methods .badge.color-green {
+    background: color-mix(in srgb, var(--f7-color-green) 14%, transparent);
+    color: color-mix(in srgb, var(--f7-color-green) 45%, var(--f7-text-color));
+}
+
+.method-title {
+    grid-column: 1 / -1;
+    margin: 12px 0 4px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.security-methods small {
+    grid-column: 1 / -1;
+    align-self: start;
+    display: block;
+    font-size: var(--f7-font-size);
+    color: var(--f7-text-color);
+    opacity: 0.75;
+}
+
+.security-methods summary .button {
+    --f7-button-text-color: var(--admin-accent);
+    --f7-button-outline-border-color: var(--account-line);
+    grid-column: 1 / -1;
+    margin-top: 16px;
+}
+
+.security-methods summary:hover, .security-methods details[open] summary {
+    border-color: var(--admin-accent);
+}
+
+.security-methods details[open] summary .button {
+    background-color: var(--account-soft);
+}
+
+.method-body {
+    padding-top: 16px;
+    scroll-margin-block: 16px;
+}
+
+.method-body .item-content {
+    padding-left: 0;
+}
+
+/* Offset the iOS input wrapper's negative bottom margin before the hint. */
+#passwordRules {
+    margin: calc(var(--f7-list-item-padding-vertical) + 4px) 0 0;
+    font-size: var(--f7-input-info-font-size);
+}
+
+/* On wide screens, keep the choices side by side and give the active form a full row. */
+@media (min-width: 800px) {
+    @supports selector(details::details-content) {
+        .security-methods {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .security-methods:has(#passkeys) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .security-methods details, .security-methods details::details-content {
+            display: contents;
+        }
+
+        .security-methods details:not([open]) .method-body {
+            display: none;
+        }
+
+        .method-body {
+            grid-column: 1 / -1;
+            order: 1;
+            border-top: 1px solid var(--account-line);
+        }
+    }
+}
+
+.saved-passkey {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#securityQR svg {
+    display: block;
+    width: 100%;
+}
+
+#securityKey {
+    height: auto;
+    field-sizing: content;
+    resize: none;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: var(--f7-font-size);
+}
+
+@media (max-width: 799px) {
+    .account-shell .card {
+        --account-padding: 16px;
+    }
+
+    .account-shell h1 {
+        font-size: 20px;
+    }
+
+    .security-methods {
+        gap: 12px;
+    }
+
+    .security-methods summary {
+        padding: 14px;
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: auto auto auto;
+        column-gap: 10px;
+    }
+
+    .account-icon {
+        grid-row: 1 / 3;
+    }
+
+    .method-title {
+        grid-area: 1 / 2;
+        margin: 0;
+    }
+
+    .security-methods summary small {
+        grid-column: 2 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .account-security .method-buttons {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .account-shell .card-header {
+        gap: 8px;
+    }
+
+    .account-shell h1 {
+        font-size: 18px;
+    }
+
+    .account-shell .card-footer .link {
+        font-size: 12px;
+    }
+
+    #securityLogout i, .security-identity .f7-icons {
+        display: none;
+    }
+
+    #securityLogout span {
+        margin-left: 0;
+    }
+
+    .security-methods summary {
+        column-gap: 8px;
+        padding: 12px;
+    }
+
+    .account-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .method-title {
+        font-size: 16px;
+    }
+}

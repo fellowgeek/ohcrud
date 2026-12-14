@@ -2,14 +2,16 @@
 // Provision the configured database and apply pending migrations outside the web router.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit(); }
 $arguments = array_slice($argv, 1);
+$usage = "Usage: php private/migrate.php [--status | --require-empty-users]\n";
 if ($arguments === ['--help']) {
-    echo "Usage: php private/migrate.php [--status]\n";
+    echo $usage;
     echo "Without arguments, create the configured database and framework tables, then apply pending migrations.\n";
     echo "Use --status to inspect migration history without changing the database.\n";
+    echo "Use --require-empty-users for first-administrator setup.\n";
     exit(0);
 }
-if ($arguments !== [] && $arguments !== ['--status']) {
-    fwrite(STDERR, "Usage: php private/migrate.php [--status]\n");
+if ($arguments !== [] && $arguments !== ['--status'] && $arguments !== ['--require-empty-users']) {
+    fwrite(STDERR, $usage);
     exit(1);
 }
 $GLOBALS['OHCRUD'] = true;
@@ -49,7 +51,18 @@ try {
         }
         exit(0);
     }
-    $applied = $migrations->migrate(function () {
+    $applied = $migrations->migrate(function () use ($db, $config, $arguments) {
+        // First-administrator setup must stop before changing a database that already has users.
+        if ($arguments === ['--require-empty-users']) {
+            $tableQuery = $config['DRIVER'] === 'SQLITE'
+                ? "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'Users' COLLATE NOCASE"
+                : "SELECT 1 FROM information_schema.tables WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Users'";
+            if ($db->query($tableQuery)->fetchColumn() !== false &&
+                $db->query('SELECT 1 FROM Users LIMIT 1')->fetchColumn() !== false) {
+                throw new RuntimeException('First-administrator setup refused because the database already has users.');
+            }
+        }
+
         // Reuse the same schema definitions as debug setup, without creating a default account.
         foreach ([\ohCRUD\Users::class, \app\models\mPages::class, \app\models\mFiles::class] as $class) {
             $model = new $class(true);

@@ -20,8 +20,11 @@ privileges required by table setup and pending migrations.
 Debug mode may remain disabled. Existing debug-mode table initialization still
 works, but numbered migrations run only through the CLI. Existing rows are
 preserved; a fresh Pages table receives its initial home page. No administrator
-account is created. Provision one separately with `private/create-admin.php` and
-its documented `OHCRUD_ADMIN_USERNAME`, `OHCRUD_ADMIN_EMAIL` and
+account is created by the migration command. For a new database, the
+[first administrator script](getting-started.md#create-the-first-administrator)
+runs migrations and creates the account in one step. Alternatively, provision
+one separately with `private/create-admin.php` and its documented
+`OHCRUD_ADMIN_USERNAME`, `OHCRUD_ADMIN_EMAIL` and
 `OHCRUD_ADMIN_PASSWORD` environment variables.
 
 `--status` lists applied and pending migrations without creating databases or
@@ -42,7 +45,7 @@ command. The command never loads the HTTP bootstrap or routes a web request.
 ## Writing migrations
 
 Use an increasing numeric prefix and a descriptive name, for example
-`003-page-index.sql` or `004-content-update.php`. Versions must be unique, including
+`005-page-index.sql` or `006-content-update.php`. Versions must be unique, including
 across SQL and PHP files. SQL files execute on the configured database and should
 support both engines. For engine-specific operations, a PHP file returns a callable:
 
@@ -56,6 +59,8 @@ return function ($db, $driver) {
     $db->exec('CREATE TABLE IF NOT EXISTS Labels (ID INTEGER PRIMARY KEY)');
 };
 ```
+
+The generic admin editor excludes the `Migrations` table. Use `php private/migrate.php --status` to review it.
 
 `Migrations` records each filename, SHA-256 checksum and completion timestamp only
 after successful execution. Repeat runs skip completed migrations. Never edit or
@@ -77,6 +82,10 @@ an active lock file would defeat coordination between processes.
 
 Migration `002-audit-columns.php` provisions framework audit columns before normal
 writes. The generic CRUD helper retains its existing handling for custom tables.
+
+Migration `003-passkeys.php` creates passkey storage with site-wide sign-in off.
+Migration `004-passkey-status.php` adds per-key controls. Existing registrations
+stay enabled subject to the site-wide setting. Apply both before enabling sign-in.
 
 ## Regression checks
 

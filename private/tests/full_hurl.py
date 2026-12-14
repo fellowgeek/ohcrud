@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory(prefix=identifier + '-') as directory:
     settings = settings.replace("define('__OHCRUD_CACHE_ENABLED__', false)", "define('__OHCRUD_CACHE_ENABLED__', true)")
     settings = settings.replace('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', 'isolated-test-secret-at-least-32-characters')
     settings = settings.replace("'DRIVER' => 'MYSQL'", "'DRIVER' => 'SQLITE'")
-    settings = settings.replace("'database_filename.db'", "'/app/test.sqlite'")
+    settings = settings.replace("'/data/data.db'", "'/app/test.sqlite'")
     (root / 'settings.php').write_text(settings)
     routes = (repo / 'public/routes.php').read_text().replace("    'http://localhost',", "    'http://localhost',\n    'https://example.com',")
     (root / 'routes.php').write_text(routes)

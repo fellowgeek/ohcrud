@@ -1,4 +1,8 @@
 {
+    "name": "fellowgeek/ohcrud",
+    "description": "A PHP framework for database-backed applications, websites and APIs.",
+    "type": "project",
+    "license": "MIT",
     "authors": [
         {
             "name": "Erfan Reed",
@@ -6,22 +10,35 @@
         }
     ],
     "require": {
+        "php": ">=8.2",
+        "ext-fileinfo": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "ext-session": "*",
         "monolog/monolog": "^3.8.1",
         "fellowgeek/php-ref": "dev-master",
         "michelf/php-markdown": "^2.0.0",
         "ezyang/htmlpurifier": "^4.10",
         "filp/whoops": "^2.3",
         "spomky-labs/otphp": "^11.4.3",
-        "matthiasmullie/minify": "^1.3.75"
+        "matthiasmullie/minify": "^1.3.75",
+        "web-auth/webauthn-lib": "^5.3.13"
     },
     "autoload": {
         "files": [
             "settings.php",
             "routes.php"
-            ],
-	    "psr-4": {
+        ],
+        "psr-4": {
             "app\\": "app/",
             "ohCRUD\\": "ohcrud/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
         }
     }
 }

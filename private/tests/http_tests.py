@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-http-') as directory:
     settings = settings.replace("'/ramdisk/'", repr(str(root / 'cache') + '/'))
     settings = settings.replace('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', 'isolated-test-secret-at-least-32-characters')
     settings = settings.replace("'DRIVER' => 'MYSQL'", "'DRIVER' => 'SQLITE'")
-    settings = settings.replace("'database_filename.db'", repr(str(root / 'test.sqlite')))
+    settings = settings.replace("'/data/data.db'", repr(str(root / 'test.sqlite')))
     (root / 'settings.php').write_text(settings)
     env = dict(os.environ, OHCRUD_TEST_ROOT=str(root))
     subprocess.run(['php', str(repo / 'private/tests/seed.php')], env=env, check=True)

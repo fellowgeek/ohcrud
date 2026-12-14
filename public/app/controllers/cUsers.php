@@ -98,10 +98,38 @@ class cUsers extends \ohCRUD\DB {
         return $this;
     }
 
+    // Never take the target account ID from a password change request.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function changePassword($request) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        $payload = $request->payload ?? null;
+        if ($this->checkCSRF($payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $users = new \ohCRUD\Users;
+        if ($users->changePassword($payload->PASSWORD ?? null, $payload->NEW_PASSWORD ?? null, $payload->TOTP ?? null) === false) {
+            if ($users->outputStatusCode === 400 && isset($users->errors[0]) == true) {
+                return $this->error($users->errors[0])->output();
+            }
+            if ($users->outputStatusCode === 500) {
+                return $this->error('Could not save your password. Please try again.', 500)->output();
+            }
+            return $this->error('Check your current password and, if enabled, enter a fresh authenticator code.', 403)->output();
+        }
+        $this->data = true;
+        return $this->output();
+    }
+
     // Begin a self-service enrollment after verifying the existing credentials.
     #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
     public function beginTOTP($request) {
         return $this->changeTOTP($request, 'beginTOTP');
+    }
+
+    // Discard an unconfirmed setup without changing the current authenticator.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function cancelTOTP($request) {
+        return $this->changeTOTP($request, 'cancelTOTP');
     }
 
     // Prove possession of the pending authenticator before enabling it.
@@ -123,11 +151,72 @@ class cUsers extends \ohCRUD\DB {
             return $this->error('Missing or invalid CSRF token.')->output();
         }
         $users = new \ohCRUD\Users;
-        $result = $method === 'confirmTOTP'
-            ? $users->confirmTOTP($request->payload->TOTP ?? null)
-            : $users->$method($request->payload->PASSWORD ?? null, $request->payload->TOTP ?? null);
+        if ($method === 'cancelTOTP') {
+            $result = $users->cancelTOTP($request->payload->ENROLLMENT_ID ?? null);
+        } elseif ($method === 'confirmTOTP') {
+            $result = $users->confirmTOTP($request->payload->TOTP ?? null);
+        } else {
+            $result = $users->$method($request->payload->PASSWORD ?? null, $request->payload->TOTP ?? null);
+        }
         if ($result === false) {
             return $this->error('Unable to change authenticator. Check credentials, code and challenge expiry.', 403)->output();
+        }
+        $this->data = $result;
+        return $this->output();
+    }
+
+    // Issue registration options after reauthenticating the account owner.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function passkeyRegistrationOptions($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->registrationOptions($payload->LABEL ?? null, $payload->PASSWORD ?? null, $payload->TOTP ?? null);
+        });
+    }
+
+    // Complete registration for the account that started the challenge.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function registerPasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->register($payload->CREDENTIAL ?? null);
+        });
+    }
+
+    // Remove a credential from the reauthenticated user's account.
+    #[\ohCRUD\Endpoint(permission: PHP_INT_MAX, methods: ['POST'])]
+    public function revokePasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            return $passkeys->revoke($payload->ID ?? null, $payload->PASSWORD ?? null, $payload->TOTP ?? null);
+        });
+    }
+
+    // Start a username-free sign-in challenge.
+    #[\ohCRUD\Endpoint(permission: __OHCRUD_PERMISSION_ALL__, methods: ['POST'])]
+    public function passkeyLoginOptions($request) {
+        return $this->passkeyResponse($request, function ($passkeys) {
+            return $passkeys->loginOptions();
+        });
+    }
+
+    // Sign in only after verifying the authenticator's response.
+    #[\ohCRUD\Endpoint(permission: __OHCRUD_PERMISSION_ALL__, methods: ['POST'])]
+    public function loginPasskey($request) {
+        return $this->passkeyResponse($request, function ($passkeys, $payload) {
+            if ($passkeys->loginWithPasskey($payload->CREDENTIAL ?? null) === false) {
+                return false;
+            }
+            return (object) ['loggedIn' => true, 'REDIRECT' => $this->localRedirect($payload->REDIRECT ?? '/')];
+        }, 401);
+    }
+
+    // Apply CSRF protection and return only the data the ceremony needs.
+    private function passkeyResponse($request, $action, $failureStatus = 403) {
+        $this->setOutputType(\ohCRUD\Core::OUTPUT_JSON);
+        if ($this->checkCSRF($request->payload->CSRF ?? '') === false) {
+            return $this->error('Missing or invalid CSRF token.')->output();
+        }
+        $result = $action(new \ohCRUD\Passkeys, $request->payload);
+        if ($result === false) {
+            return $this->error('Unable to complete the passkey request. Check your credentials or try again.', $failureStatus)->output();
         }
         $this->data = $result;
         return $this->output();
@@ -149,6 +238,7 @@ class cUsers extends \ohCRUD\DB {
         $this->unsetSession('tempUser');
         $this->unsetSession('authentication');
         $this->unsetSession('pendingTOTP');
+        $this->unsetSession('pendingPasskey');
         $this->regenerateSession();
 
         $this->output();

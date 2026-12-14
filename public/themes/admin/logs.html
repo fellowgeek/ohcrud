@@ -89,18 +89,10 @@
 										</div>
 									</a>
 								</li>
-								<li>
-									<a class="item-link item-content external" href="/?action=server">
-										<div class="item-media">
-											<i class="f7-icons">info_circle</i>
-										</div>
-										<div class="item-inner">
-											<div class="item-title">Server Details</div>
-										</div>
-									</a>
-								</li>
                             </ul>
                         </div>
+
+						<?php include __DIR__ . '/server-menu.phtml'; ?>
 
 						<!-- LOGS -->
 						<div class="block-header">LOGS</div>
@@ -143,7 +135,7 @@
 						<div class="navbar">
 							<div class="navbar-bg"></div>
 							<div class="navbar-inner">
-								<div class="title">Log Context</div>
+								<div class="title">Log Entry</div>
 								<div class="right">
 									<!-- Link to close popup -->
 									<a class="link popup-close"><i class="f7-icons">xmark</i></a>
@@ -152,19 +144,7 @@
 						</div>
 						<div class="page-content">
 
-                            <div id="logHeader" class="block margin-top-15px margin-bottom-15px">
-                            </div>
-
-                            <div class="block-title margin-top-15px">Context</div>
-                            <div class="list list-strong-ios list-dividers-ios inset-ios margin-top-15px">
-                                <ul id="logContext">
-                                </ul>
-                            </div>
-
-                            <div class="block-title">Extra</div>
-                            <div class="card monospace">
-                                <div id="logExtra" class="card-content card-content-padding"></div>
-                            </div>
+                            <div id="logDetails"></div>
 
 						</div>
 					</div>

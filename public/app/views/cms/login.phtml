@@ -1,63 +1,93 @@
 <?php
 // Validate return destinations before inserting them into HTML attributes.
 $loginRedirect = $this->localRedirect($_REQUEST['redirect'] ?? '/');
+$backPath = parse_url($loginRedirect, PHP_URL_PATH) ?? '/';
+if ($backPath === '/security/' || $backPath === '/login/') {
+    $backPath = '/';
+}
+$passkeyLogin = defined('__OHCRUD_PASSKEY_ORIGIN__') &&
+    \ohCRUD\Passkeys::relyingPartyId() !== null && (new \ohCRUD\Passkeys)->enabled();
+if ($passkeyLogin == true) {
+    $this->includeJSFile('/global/js/passkeys.js');
+}
 ?>
-<input type="hidden" id="REDIRECT_FULL" name="REDIRECT_FULL" value="<?= htmlspecialchars($loginRedirect, ENT_QUOTES, 'UTF-8') ?>">
-<input type="hidden" id="REDIRECT_PATH" name="REDIRECT_PATH" value="<?= htmlspecialchars(parse_url($loginRedirect, PHP_URL_PATH) ?? '/', ENT_QUOTES, 'UTF-8') ?>">
+<input type="hidden" id="REDIRECT_FULL" name="REDIRECT_FULL" value="<?= strtr($this->escapeHTML($loginRedirect), ['{' => '&#123;', '[' => '&#91;']) ?>">
 
 <div class="card card-login no-margin">
-    <div class="card-header">Please sign in</div>
-
-    <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
-        <ul>
-            <li class="item-content item-input">
-                <div class="item-inner">
-                <div class="item-title item-label">Username</div>
-                <div class="item-input-wrap">
-                    <input type="text" id="USERNAME" name="USERNAME" maxlength="100" required validate data-error-message="Please enter a username.">
-                </div>
-                </div>
-            </li>
-
-            <li class="item-content item-input">
-                <div class="item-inner">
-                <div class="item-title item-label">Password</div>
-                <div class="item-input-wrap">
-                    <input type="password" id="PASSWORD" name="PASSWORD" maxlength="100" required validate data-error-message="Please enter a password.">
-                </div>
-                </div>
-            </li>
-        </ul>
+    <header class="card-header">
+        <h1 class="no-margin">Please sign in</h1>
+    </header>
+    <div class="card-content">
+        <form id="loginForm" method="post">
+            <div class="list list-strong-ios no-margin account-fields">
+                <ul>
+                    <li class="item-content item-input">
+                        <span class="account-icon"><i class="f7-icons" aria-hidden="true">person</i></span>
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="USERNAME">Username</label>
+                            <div class="item-input-wrap">
+                                <input type="text" id="USERNAME" name="USERNAME" autocomplete="<?= $passkeyLogin == true ? 'username webauthn' : 'username' ?>" autocapitalize="none" spellcheck="false" maxlength="100" required>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="item-content item-input">
+                        <span class="account-icon"><i class="f7-icons" aria-hidden="true">lock</i></span>
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="PASSWORD">Password</label>
+                            <div class="item-input-wrap">
+                                <input type="password" id="PASSWORD" name="PASSWORD" autocomplete="current-password" maxlength="100" required>
+                            </div>
+                        </div>
+                        <button class="password-reveal link icon-only" type="button" aria-label="Show password" aria-controls="PASSWORD">
+                            <i class="f7-icons" aria-hidden="true">eye</i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <p class="account-message" id="loginMessage" role="alert"></p>
+            <button id="btnLogin" type="submit" class="button button-fill margin-top">Sign in</button>
+        </form>
+        <?php if ($passkeyLogin == true) { ?>
+            <div id="passkeyLogin" hidden>
+                <div class="account-divider" role="status">or</div>
+                <button id="btnPasskeyLogin" type="button" class="button button-fill color-black">
+                    <i class="icon f7-icons" aria-hidden="true">lock</i>
+                    <span>Sign in with a passkey</span>
+                </button>
+                <p id="passkeyLoginMessage" class="account-message" role="status"></p>
+            </div>
+        <?php } ?>
     </div>
-
-    <div class="grid grid-gap grid-cols-1 medium-grid-cols-4 margin margin-horizontal">
-        <button id="btnLogin" class="button button-fill">LOGIN</button>
-        <button id="btnLoginCancel" class="button button-outline">CANCEL</button>
-    </div>
-
+    <nav class="card-footer">
+        <a id="btnLoginCancel" class="external link" href="<?= strtr($this->escapeHTML($backPath), ['{' => '&#123;', '[' => '&#91;']) ?>"><i class="f7-icons" aria-hidden="true">arrow_left</i> Back to site</a>
+    </nav>
 </div>
 
-<div class="card card-totp no-margin hidden">
-    <div class="card-header">Enter your time based code</div>
-
-    <div class="list list-strong-ios list-dividers-ios inset-ios no-margin-vertical">
-        <p class="font-medium">Enter the code from your authenticator app.</p>
-        <ul>
-            <li class="item-content item-input">
-                <div class="item-inner">
-                <div class="item-title item-label">TOTP Code</div>
-                <div class="item-input-wrap">
-                    <input type="text" id="TOTP" name="TOTP" maxlength="6" required validate pattern="[0-9]{6}" data-error-message="Please enter a 6 digit code." oninput="maskInputNumber(this);" class="input-code">
-                </div>
-                </div>
-            </li>
-
-        </ul>
+<div class="card card-totp no-margin" hidden>
+    <header class="card-header">
+        <h1 class="no-margin">Verify your sign-in</h1>
+        <p class="no-margin" id="verifyInstructions">Enter the six-digit code from your authenticator app.</p>
+    </header>
+    <div class="card-content">
+        <form id="verifyForm" method="post">
+            <div class="list list-strong-ios no-margin account-fields">
+                <ul>
+                    <li class="item-content item-input">
+                        <span class="account-icon"><i class="f7-icons" aria-hidden="true">device_phone_portrait</i></span>
+                        <div class="item-inner">
+                            <label class="item-title item-label" for="TOTP">Authenticator code</label>
+                            <div class="item-input-wrap">
+                                <input type="text" class="input-code" id="TOTP" aria-describedby="verifyInstructions" name="TOTP" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <p class="account-message" id="verifyMessage" role="alert"></p>
+            <button id="btnLoginVerify" type="submit" class="button button-fill margin-top">Verify code</button>
+        </form>
     </div>
-
-    <div class="grid grid-gap grid-cols-1 medium-grid-cols-4 margin margin-horizontal">
-        <button id="btnLoginVerify" class="button button-fill">VERIFY</button>
-        <button id="btnLoginCancel" class="button button-outline">CANCEL</button>
-    </div>
-
+    <nav class="card-footer">
+        <a class="external link" href="/login/?redirect=<?= rawurlencode($loginRedirect) ?>"><i class="f7-icons" aria-hidden="true">arrow_left</i> Back to sign in</a>
+    </nav>
 </div>
