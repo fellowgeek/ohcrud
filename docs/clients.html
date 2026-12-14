@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser requests · ohCRUD 3.0</title>
+    <meta name="description" content="Send browser requests with fetch, JSON and session CSRF tokens.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Browser requests · ohCRUD 3.0">
+    <meta property="og:description" content="Send browser requests with fetch, JSON and session CSRF tokens.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/clients.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="quickstart">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html" aria-current="page">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/clients.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/clients.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Browser requests</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#read-json-with-fetch">Read JSON with fetch</a>
+<a href="#post-a-json-object">Post a JSON object</a>
+<a href="#use-the-bundled-helper">Use the bundled helper</a>
+<a href="#upload-and-session-boundaries">Upload and session boundaries</a></nav>
+            </details>
+            <article><p>Use the CMS session for same-origin requests from a theme or component. The theme’s <code>{{CMS:JAVASCRIPT}}</code> placeholder emits per-request constants, including <code>__CSRF__</code> and <code>__OHCRUD_BASE_API_ROUTE__</code>. The global client helper loads through the asset pipeline.</p>
+<h2 id="read-json-with-fetch">Read JSON with fetch</h2>
+<p>This example calls the <a href="quickstart.html">greeting endpoint</a> from an application page. Build the query string with <code>URLSearchParams</code>. Check the response type because a proxy error or authentication challenge can return HTML or an empty body.</p>
+<div class="example">
+        <div class="code-tools"><span>JAVASCRIPT</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">readGreeting</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-keyword">const</span> query = <span class="hljs-keyword">new</span> <span class="hljs-title class_">URLSearchParams</span>({name});
+    <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/greeting/hello/?&#x27;</span> + query);
+    <span class="hljs-keyword">const</span> type = response.<span class="hljs-property">headers</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;content-type&#x27;</span>) ?? <span class="hljs-string">&#x27;&#x27;</span>;
+    <span class="hljs-keyword">if</span> (type.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;application/json&#x27;</span>) == <span class="hljs-literal">false</span>) {
+        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Unexpected response. HTTP &#x27;</span> + response.<span class="hljs-property">status</span>);
+    }
+
+    <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+    <span class="hljs-keyword">if</span> (response.<span class="hljs-property">ok</span> === <span class="hljs-literal">false</span> || result.<span class="hljs-property">success</span> !== <span class="hljs-literal">true</span>) {
+        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(result.<span class="hljs-property">errors</span>?.<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27; &#x27;</span>) || <span class="hljs-string">&#x27;Unable to read greeting.&#x27;</span>);
+    }
+    <span class="hljs-keyword">return</span> result.<span class="hljs-property">data</span>.<span class="hljs-property">message</span>;
+}</code></pre>
+    </div>
+<p>Use <code>textContent</code> when placing the returned string in the DOM. Display a retry message on network failures. Never assign an untrusted API value directly to <code>innerHTML</code>.</p>
+<h2 id="post-a-json-object">Post a JSON object</h2>
+<p>Run this example on a CMS page while signed in as a level-1 administrator. It reads a page of rows without changing any records. The admin API uses POST even for this read.</p>
+<div class="example">
+        <div class="code-tools"><span>JAVASCRIPT</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(__OHCRUD_BASE_API_ROUTE__ + <span class="hljs-string">&#x27;/admin/getTableData/&#x27;</span>, {
+    <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+    <span class="hljs-attr">credentials</span>: <span class="hljs-string">&#x27;same-origin&#x27;</span>,
+    <span class="hljs-attr">headers</span>: {<span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>},
+    <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({
+        <span class="hljs-attr">CSRF</span>: __CSRF__,
+        <span class="hljs-attr">TABLE</span>: <span class="hljs-string">&#x27;Pages&#x27;</span>,
+        <span class="hljs-attr">PAGE</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">LIMIT</span>: <span class="hljs-number">10</span>,
+        <span class="hljs-attr">ORDER_BY</span>: <span class="hljs-string">&#x27;ID&#x27;</span>,
+        <span class="hljs-attr">ORDER</span>: <span class="hljs-string">&#x27;DESC&#x27;</span>
+    })
+});
+<span class="hljs-keyword">if</span> (response.<span class="hljs-property">ok</span> === <span class="hljs-literal">false</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Unable to read pages. HTTP &#x27;</span> + response.<span class="hljs-property">status</span>);
+}
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">data</span>, result.<span class="hljs-property">pagination</span>);</code></pre>
+    </div>
+<p>Keep the field names uppercase. A JSON array fails before the handler. For repeatable writes, disable duplicate submissions while a request is pending and confirm the resulting state before retrying after a timeout.</p>
+<h2 id="use-the-bundled-helper">Use the bundled helper</h2>
+<p><a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/public/global/js/global.js">global.js</a> exposes <code>httpRequest(url, options, successCallback, errorCallback, isRaw = false)</code>. With a body in normal mode, it adds <code>CSRF</code> and stringifies the object. Pass a fresh options object on every call because the helper mutates it.</p>
+<div class="example">
+        <div class="code-tools"><span>JAVASCRIPT</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-keyword">await</span> <span class="hljs-title function_">httpRequest</span>(
+    __OHCRUD_BASE_API_ROUTE__ + <span class="hljs-string">&#x27;/admin/getTableList/&#x27;</span>,
+    {
+        <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+        <span class="hljs-attr">headers</span>: {<span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>},
+        <span class="hljs-attr">body</span>: {}
+    },
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> (<span class="hljs-params">response</span>) {
+        <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">data</span>);
+    },
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> (<span class="hljs-params">response</span>) {
+        <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(response.<span class="hljs-property">status</span>, result.<span class="hljs-property">errors</span>);
+    }
+);</code></pre>
+    </div>
+<p>The success callback receives the Fetch response. The error callback receives an object with <code>ok: false</code>, a status (0 for network errors) and a <code>json()</code> fallback. Aborted requests can return without either callback. The helper does not return the parsed body to its caller.</p>
+<h2 id="upload-and-session-boundaries">Upload and session boundaries</h2>
+<p>Use the <a href="media.html">multipart upload recipe</a> for files. With <code>httpRequest</code>, set the final argument to <code>true</code> for raw bodies, add <code>CSRF</code> to your own <code>FormData</code> and let the browser set the multipart boundary.</p>
+<p>When a session expires, reauthenticate and reload the CMS page to obtain fresh session state. Do not store a rendered token in a shared HTML cache. A cross-origin browser client must also satisfy the <a href="routing.html#http-access-checks">route policy</a>. Keep API tokens out of browser bundles and follow the <a href="authentication.html#api-authentication">API authentication guide</a> for non-browser clients.</p>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="authentication.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Authentication and passkeys</b></a>
+<a href="deployment.html"><span>Next</span>
+                <b>Server deployment<svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#read-json-with-fetch">Read JSON with fetch</a>
+<a href="#post-a-json-object">Post a JSON object</a>
+<a href="#use-the-bundled-helper">Use the bundled helper</a>
+<a href="#upload-and-session-boundaries">Upload and session boundaries</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T01:51:11.506Z",
+  "title": "Design System: ohCRUD 3.0",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plum ink",
+        "canonical": "#2e2345",
+        "tonalRamp": [
+          "oklch(15% 0.0154 297.3)",
+          "oklch(26% 0.0309 297.3)",
+          "oklch(38% 0.0494 297.3)",
+          "oklch(49% 0.0617 297.3)",
+          "oklch(61% 0.0617 297.3)",
+          "oklch(72% 0.0494 297.3)",
+          "oklch(84% 0.0309 297.3)",
+          "oklch(95% 0.0154 297.3)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body",
+        "canonical": "#484057",
+        "tonalRamp": [
+          "oklch(15% 0.0099 300.5)",
+          "oklch(26% 0.0198 300.5)",
+          "oklch(38% 0.0317 300.5)",
+          "oklch(49% 0.0396 300.5)",
+          "oklch(61% 0.0396 300.5)",
+          "oklch(72% 0.0317 300.5)",
+          "oklch(84% 0.0198 300.5)",
+          "oklch(95% 0.0099 300.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#665976",
+        "tonalRamp": [
+          "oklch(15% 0.0120 305.1)",
+          "oklch(26% 0.0241 305.1)",
+          "oklch(38% 0.0386 305.1)",
+          "oklch(49% 0.0482 305.1)",
+          "oklch(61% 0.0482 305.1)",
+          "oklch(72% 0.0386 305.1)",
+          "oklch(84% 0.0241 305.1)",
+          "oklch(95% 0.0120 305.1)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#334bee",
+        "tonalRamp": [
+          "oklch(15% 0.0550 268.7)",
+          "oklch(26% 0.1050 268.7)",
+          "oklch(38% 0.1550 268.7)",
+          "oklch(49% 0.2100 268.7)",
+          "oklch(61% 0.1900 268.7)",
+          "oklch(72% 0.1300 268.7)",
+          "oklch(84% 0.0710 268.7)",
+          "oklch(95% 0.0190 268.7)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Link violet",
+        "canonical": "#5b32ae",
+        "tonalRamp": [
+          "oklch(15% 0.0462 292.3)",
+          "oklch(26% 0.0924 292.3)",
+          "oklch(38% 0.1478 292.3)",
+          "oklch(49% 0.1848 292.3)",
+          "oklch(61% 0.1848 292.3)",
+          "oklch(72% 0.1300 292.3)",
+          "oklch(84% 0.0710 292.3)",
+          "oklch(95% 0.0190 292.3)"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Deep violet",
+        "canonical": "#39247a",
+        "tonalRamp": [
+          "oklch(15% 0.0345 288.1)",
+          "oklch(26% 0.0690 288.1)",
+          "oklch(38% 0.1103 288.1)",
+          "oklch(49% 0.1379 288.1)",
+          "oklch(61% 0.1379 288.1)",
+          "oklch(72% 0.1103 288.1)",
+          "oklch(84% 0.0690 288.1)",
+          "oklch(95% 0.0190 288.1)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ivory paper",
+        "canonical": "#fffcf6",
+        "tonalRamp": [
+          "oklch(15% 0.0021 84.6)",
+          "oklch(26% 0.0043 84.6)",
+          "oklch(38% 0.0068 84.6)",
+          "oklch(49% 0.0085 84.6)",
+          "oklch(61% 0.0085 84.6)",
+          "oklch(72% 0.0068 84.6)",
+          "oklch(84% 0.0043 84.6)",
+          "oklch(95% 0.0021 84.6)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Lilac wash",
+        "canonical": "#f7f1ff",
+        "tonalRamp": [
+          "oklch(15% 0.0049 305.3)",
+          "oklch(26% 0.0098 305.3)",
+          "oklch(38% 0.0157 305.3)",
+          "oklch(49% 0.0196 305.3)",
+          "oklch(61% 0.0196 305.3)",
+          "oklch(72% 0.0157 305.3)",
+          "oklch(84% 0.0098 305.3)",
+          "oklch(95% 0.0049 305.3)"
+        ]
+      },
+      "select": {
+        "role": "neutral",
+        "displayName": "Lilac selection",
+        "canonical": "#e9dfff",
+        "tonalRamp": [
+          "oklch(15% 0.0111 299.8)",
+          "oklch(26% 0.0221 299.8)",
+          "oklch(38% 0.0354 299.8)",
+          "oklch(49% 0.0443 299.8)",
+          "oklch(61% 0.0443 299.8)",
+          "oklch(72% 0.0354 299.8)",
+          "oklch(84% 0.0221 299.8)",
+          "oklch(95% 0.0111 299.8)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d6cde0",
+        "tonalRamp": [
+          "oklch(15% 0.0069 307.0)",
+          "oklch(26% 0.0138 307.0)",
+          "oklch(38% 0.0221 307.0)",
+          "oklch(49% 0.0277 307.0)",
+          "oklch(61% 0.0277 307.0)",
+          "oklch(72% 0.0221 307.0)",
+          "oklch(84% 0.0138 307.0)",
+          "oklch(95% 0.0069 307.0)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#e8e1ed",
+        "tonalRamp": [
+          "oklch(15% 0.0044 311.6)",
+          "oklch(26% 0.0089 311.6)",
+          "oklch(38% 0.0142 311.6)",
+          "oklch(49% 0.0177 311.6)",
+          "oklch(61% 0.0177 311.6)",
+          "oklch(72% 0.0142 311.6)",
+          "oklch(84% 0.0089 311.6)",
+          "oklch(95% 0.0044 311.6)"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "#ffa8c7",
+        "tonalRamp": [
+          "oklch(15% 0.0272 356.8)",
+          "oklch(26% 0.0543 356.8)",
+          "oklch(38% 0.0869 356.8)",
+          "oklch(49% 0.1087 356.8)",
+          "oklch(61% 0.1087 356.8)",
+          "oklch(72% 0.0869 356.8)",
+          "oklch(84% 0.0543 356.8)",
+          "oklch(95% 0.0190 356.8)"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Peach",
+        "canonical": "#ffb88a",
+        "tonalRamp": [
+          "oklch(15% 0.0256 53.8)",
+          "oklch(26% 0.0512 53.8)",
+          "oklch(38% 0.0819 53.8)",
+          "oklch(49% 0.1024 53.8)",
+          "oklch(61% 0.1024 53.8)",
+          "oklch(72% 0.0819 53.8)",
+          "oklch(84% 0.0512 53.8)",
+          "oklch(95% 0.0190 53.8)"
+        ]
+      },
+      "lemon": {
+        "role": "secondary",
+        "displayName": "Lemon",
+        "canonical": "#ffdd74",
+        "tonalRamp": [
+          "oklch(15% 0.0325 91.7)",
+          "oklch(26% 0.0649 91.7)",
+          "oklch(38% 0.1039 91.7)",
+          "oklch(49% 0.1299 91.7)",
+          "oklch(61% 0.1299 91.7)",
+          "oklch(72% 0.1039 91.7)",
+          "oklch(84% 0.0649 91.7)",
+          "oklch(95% 0.0190 91.7)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#86e3b8",
+        "tonalRamp": [
+          "oklch(15% 0.0272 162.9)",
+          "oklch(26% 0.0543 162.9)",
+          "oklch(38% 0.0869 162.9)",
+          "oklch(49% 0.1086 162.9)",
+          "oklch(61% 0.1086 162.9)",
+          "oklch(72% 0.0869 162.9)",
+          "oklch(84% 0.0543 162.9)",
+          "oklch(95% 0.0190 162.9)"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "#8dd6ff",
+        "tonalRamp": [
+          "oklch(15% 0.0232 234.0)",
+          "oklch(26% 0.0463 234.0)",
+          "oklch(38% 0.0741 234.0)",
+          "oklch(49% 0.0927 234.0)",
+          "oklch(61% 0.0927 234.0)",
+          "oklch(72% 0.0741 234.0)",
+          "oklch(84% 0.0463 234.0)",
+          "oklch(95% 0.0190 234.0)"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#c9a6ff",
+        "tonalRamp": [
+          "oklch(15% 0.0321 301.6)",
+          "oklch(26% 0.0642 301.6)",
+          "oklch(38% 0.1027 301.6)",
+          "oklch(49% 0.1284 301.6)",
+          "oklch(61% 0.1284 301.6)",
+          "oklch(72% 0.1027 301.6)",
+          "oklch(84% 0.0642 301.6)",
+          "oklch(95% 0.0190 301.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "emphasis": {
+        "role": "primary",
+        "displayName": "Violet",
+        "canonical": "#7940c1",
+        "tonalRamp": [
+          "oklch(15% 0.0480 299.8)",
+          "oklch(26% 0.0960 299.8)",
+          "oklch(38% 0.1537 299.8)",
+          "oklch(49% 0.1921 299.8)",
+          "oklch(61% 0.1900 299.8)",
+          "oklch(72% 0.1300 299.8)",
+          "oklch(84% 0.0710 299.8)",
+          "oklch(95% 0.0190 299.8)"
+        ]
+      },
+      "explore-paper": {
+        "role": "secondary",
+        "displayName": "Pale yellow",
+        "canonical": "#fff1ba",
+        "tonalRamp": [
+          "oklch(15% 0.0180 95.5)",
+          "oklch(26% 0.0360 95.5)",
+          "oklch(38% 0.0575 95.5)",
+          "oklch(49% 0.0719 95.5)",
+          "oklch(61% 0.0719 95.5)",
+          "oklch(72% 0.0575 95.5)",
+          "oklch(84% 0.0360 95.5)",
+          "oklch(95% 0.0180 95.5)"
+        ]
+      },
+      "code-ground": {
+        "role": "neutral",
+        "displayName": "Code ground",
+        "canonical": "#29213f",
+        "tonalRamp": [
+          "oklch(15% 0.0138 294.8)",
+          "oklch(26% 0.0275 294.8)",
+          "oklch(38% 0.0440 294.8)",
+          "oklch(49% 0.0550 294.8)",
+          "oklch(61% 0.0550 294.8)",
+          "oklch(72% 0.0440 294.8)",
+          "oklch(84% 0.0275 294.8)",
+          "oklch(95% 0.0138 294.8)"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Code text",
+        "canonical": "#fff8ef",
+        "tonalRamp": [
+          "oklch(15% 0.0035 74.4)",
+          "oklch(26% 0.0070 74.4)",
+          "oklch(38% 0.0113 74.4)",
+          "oklch(49% 0.0141 74.4)",
+          "oklch(61% 0.0141 74.4)",
+          "oklch(72% 0.0113 74.4)",
+          "oklch(84% 0.0070 74.4)",
+          "oklch(95% 0.0035 74.4)"
+        ]
+      },
+      "rose-ink": {
+        "role": "secondary",
+        "displayName": "Rose ink",
+        "canonical": "#972451",
+        "tonalRamp": [
+          "oklch(15% 0.0385 1.9)",
+          "oklch(26% 0.0770 1.9)",
+          "oklch(38% 0.1232 1.9)",
+          "oklch(49% 0.1540 1.9)",
+          "oklch(61% 0.1540 1.9)",
+          "oklch(72% 0.1232 1.9)",
+          "oklch(84% 0.0710 1.9)",
+          "oklch(95% 0.0190 1.9)"
+        ]
+      },
+      "rose-paper": {
+        "role": "secondary",
+        "displayName": "Rose paper",
+        "canonical": "#ffdaea",
+        "tonalRamp": [
+          "oklch(15% 0.0115 350.1)",
+          "oklch(26% 0.0229 350.1)",
+          "oklch(38% 0.0367 350.1)",
+          "oklch(49% 0.0458 350.1)",
+          "oklch(61% 0.0458 350.1)",
+          "oklch(72% 0.0367 350.1)",
+          "oklch(84% 0.0229 350.1)",
+          "oklch(95% 0.0115 350.1)"
+        ]
+      },
+      "rose-wash": {
+        "role": "secondary",
+        "displayName": "Rose wash",
+        "canonical": "#fff0f5",
+        "tonalRamp": [
+          "oklch(15% 0.0044 355.1)",
+          "oklch(26% 0.0087 355.1)",
+          "oklch(38% 0.0139 355.1)",
+          "oklch(49% 0.0174 355.1)",
+          "oklch(61% 0.0174 355.1)",
+          "oklch(72% 0.0139 355.1)",
+          "oklch(84% 0.0087 355.1)",
+          "oklch(95% 0.0044 355.1)"
+        ]
+      },
+      "peach-ink": {
+        "role": "secondary",
+        "displayName": "Peach ink",
+        "canonical": "#943912",
+        "tonalRamp": [
+          "oklch(15% 0.0330 40.7)",
+          "oklch(26% 0.0660 40.7)",
+          "oklch(38% 0.1056 40.7)",
+          "oklch(49% 0.1321 40.7)",
+          "oklch(61% 0.1321 40.7)",
+          "oklch(72% 0.1056 40.7)",
+          "oklch(84% 0.0660 40.7)",
+          "oklch(95% 0.0190 40.7)"
+        ]
+      },
+      "peach-paper": {
+        "role": "secondary",
+        "displayName": "Peach paper",
+        "canonical": "#ffdcc5",
+        "tonalRamp": [
+          "oklch(15% 0.0124 55.3)",
+          "oklch(26% 0.0248 55.3)",
+          "oklch(38% 0.0397 55.3)",
+          "oklch(49% 0.0497 55.3)",
+          "oklch(61% 0.0497 55.3)",
+          "oklch(72% 0.0397 55.3)",
+          "oklch(84% 0.0248 55.3)",
+          "oklch(95% 0.0124 55.3)"
+        ]
+      },
+      "peach-wash": {
+        "role": "secondary",
+        "displayName": "Peach wash",
+        "canonical": "#fff3e9",
+        "tonalRamp": [
+          "oklch(15% 0.0046 62.5)",
+          "oklch(26% 0.0093 62.5)",
+          "oklch(38% 0.0149 62.5)",
+          "oklch(49% 0.0186 62.5)",
+          "oklch(61% 0.0186 62.5)",
+          "oklch(72% 0.0149 62.5)",
+          "oklch(84% 0.0093 62.5)",
+          "oklch(95% 0.0046 62.5)"
+        ]
+      },
+      "lemon-ink": {
+        "role": "secondary",
+        "displayName": "Lemon ink",
+        "canonical": "#775005",
+        "tonalRamp": [
+          "oklch(15% 0.0238 75.7)",
+          "oklch(26% 0.0476 75.7)",
+          "oklch(38% 0.0762 75.7)",
+          "oklch(49% 0.0952 75.7)",
+          "oklch(61% 0.0952 75.7)",
+          "oklch(72% 0.0762 75.7)",
+          "oklch(84% 0.0476 75.7)",
+          "oklch(95% 0.0190 75.7)"
+        ]
+      },
+      "lemon-paper": {
+        "role": "secondary",
+        "displayName": "Lemon paper",
+        "canonical": "#ffefae",
+        "tonalRamp": [
+          "oklch(15% 0.0210 95.9)",
+          "oklch(26% 0.0420 95.9)",
+          "oklch(38% 0.0673 95.9)",
+          "oklch(49% 0.0841 95.9)",
+          "oklch(61% 0.0841 95.9)",
+          "oklch(72% 0.0673 95.9)",
+          "oklch(84% 0.0420 95.9)",
+          "oklch(95% 0.0190 95.9)"
+        ]
+      },
+      "lemon-wash": {
+        "role": "secondary",
+        "displayName": "Lemon wash",
+        "canonical": "#fff9e4",
+        "tonalRamp": [
+          "oklch(15% 0.0071 93.7)",
+          "oklch(26% 0.0141 93.7)",
+          "oklch(38% 0.0226 93.7)",
+          "oklch(49% 0.0282 93.7)",
+          "oklch(61% 0.0282 93.7)",
+          "oklch(72% 0.0226 93.7)",
+          "oklch(84% 0.0141 93.7)",
+          "oklch(95% 0.0071 93.7)"
+        ]
+      },
+      "mint-ink": {
+        "role": "secondary",
+        "displayName": "Mint ink",
+        "canonical": "#106044",
+        "tonalRamp": [
+          "oklch(15% 0.0218 163.8)",
+          "oklch(26% 0.0435 163.8)",
+          "oklch(38% 0.0696 163.8)",
+          "oklch(49% 0.0870 163.8)",
+          "oklch(61% 0.0870 163.8)",
+          "oklch(72% 0.0696 163.8)",
+          "oklch(84% 0.0435 163.8)",
+          "oklch(95% 0.0190 163.8)"
+        ]
+      },
+      "mint-paper": {
+        "role": "secondary",
+        "displayName": "Mint paper",
+        "canonical": "#bff3dc",
+        "tonalRamp": [
+          "oklch(15% 0.0154 166.2)",
+          "oklch(26% 0.0308 166.2)",
+          "oklch(38% 0.0493 166.2)",
+          "oklch(49% 0.0616 166.2)",
+          "oklch(61% 0.0616 166.2)",
+          "oklch(72% 0.0493 166.2)",
+          "oklch(84% 0.0308 166.2)",
+          "oklch(95% 0.0154 166.2)"
+        ]
+      },
+      "mint-wash": {
+        "role": "secondary",
+        "displayName": "Mint wash",
+        "canonical": "#edfcf4",
+        "tonalRamp": [
+          "oklch(15% 0.0047 162.9)",
+          "oklch(26% 0.0095 162.9)",
+          "oklch(38% 0.0151 162.9)",
+          "oklch(49% 0.0189 162.9)",
+          "oklch(61% 0.0189 162.9)",
+          "oklch(72% 0.0151 162.9)",
+          "oklch(84% 0.0095 162.9)",
+          "oklch(95% 0.0047 162.9)"
+        ]
+      },
+      "sky-ink": {
+        "role": "secondary",
+        "displayName": "Sky ink",
+        "canonical": "#155887",
+        "tonalRamp": [
+          "oklch(15% 0.0251 244.8)",
+          "oklch(26% 0.0501 244.8)",
+          "oklch(38% 0.0802 244.8)",
+          "oklch(49% 0.1003 244.8)",
+          "oklch(61% 0.1003 244.8)",
+          "oklch(72% 0.0802 244.8)",
+          "oklch(84% 0.0501 244.8)",
+          "oklch(95% 0.0190 244.8)"
+        ]
+      },
+      "sky-paper": {
+        "role": "secondary",
+        "displayName": "Sky paper",
+        "canonical": "#cdeaff",
+        "tonalRamp": [
+          "oklch(15% 0.0105 239.4)",
+          "oklch(26% 0.0210 239.4)",
+          "oklch(38% 0.0335 239.4)",
+          "oklch(49% 0.0419 239.4)",
+          "oklch(61% 0.0419 239.4)",
+          "oklch(72% 0.0335 239.4)",
+          "oklch(84% 0.0210 239.4)",
+          "oklch(95% 0.0105 239.4)"
+        ]
+      },
+      "sky-wash": {
+        "role": "secondary",
+        "displayName": "Sky wash",
+        "canonical": "#eff9ff",
+        "tonalRamp": [
+          "oklch(15% 0.0033 233.7)",
+          "oklch(26% 0.0067 233.7)",
+          "oklch(38% 0.0106 233.7)",
+          "oklch(49% 0.0133 233.7)",
+          "oklch(61% 0.0133 233.7)",
+          "oklch(72% 0.0106 233.7)",
+          "oklch(84% 0.0067 233.7)",
+          "oklch(95% 0.0033 233.7)"
+        ]
+      },
+      "lilac-ink": {
+        "role": "secondary",
+        "displayName": "Lilac ink",
+        "canonical": "#602da3",
+        "tonalRamp": [
+          "oklch(15% 0.0446 298.3)",
+          "oklch(26% 0.0892 298.3)",
+          "oklch(38% 0.1427 298.3)",
+          "oklch(49% 0.1784 298.3)",
+          "oklch(61% 0.1784 298.3)",
+          "oklch(72% 0.1300 298.3)",
+          "oklch(84% 0.0710 298.3)",
+          "oklch(95% 0.0190 298.3)"
+        ]
+      },
+      "page-label": {
+        "role": "secondary",
+        "displayName": "Page label",
+        "canonical": "#ffd5be",
+        "tonalRamp": [
+          "oklch(15% 0.0141 50.3)",
+          "oklch(26% 0.0283 50.3)",
+          "oklch(38% 0.0452 50.3)",
+          "oklch(49% 0.0565 50.3)",
+          "oklch(61% 0.0565 50.3)",
+          "oklch(72% 0.0452 50.3)",
+          "oklch(84% 0.0283 50.3)",
+          "oklch(95% 0.0141 50.3)"
+        ]
+      },
+      "page-line": {
+        "role": "secondary",
+        "displayName": "Page line",
+        "canonical": "#a53e25",
+        "tonalRamp": [
+          "oklch(15% 0.0354 34.9)",
+          "oklch(26% 0.0708 34.9)",
+          "oklch(38% 0.1133 34.9)",
+          "oklch(49% 0.1417 34.9)",
+          "oklch(61% 0.1417 34.9)",
+          "oklch(72% 0.1133 34.9)",
+          "oklch(84% 0.0708 34.9)",
+          "oklch(95% 0.0190 34.9)"
+        ]
+      },
+      "component-label": {
+        "role": "secondary",
+        "displayName": "Component label",
+        "canonical": "#aff0d4",
+        "tonalRamp": [
+          "oklch(15% 0.0190 166.2)",
+          "oklch(26% 0.0380 166.2)",
+          "oklch(38% 0.0608 166.2)",
+          "oklch(49% 0.0759 166.2)",
+          "oklch(61% 0.0759 166.2)",
+          "oklch(72% 0.0608 166.2)",
+          "oklch(84% 0.0380 166.2)",
+          "oklch(95% 0.0190 166.2)"
+        ]
+      },
+      "component-line": {
+        "role": "secondary",
+        "displayName": "Component line",
+        "canonical": "#116b51",
+        "tonalRamp": [
+          "oklch(15% 0.0226 167.7)",
+          "oklch(26% 0.0452 167.7)",
+          "oklch(38% 0.0723 167.7)",
+          "oklch(49% 0.0903 167.7)",
+          "oklch(61% 0.0903 167.7)",
+          "oklch(72% 0.0723 167.7)",
+          "oklch(84% 0.0452 167.7)",
+          "oklch(95% 0.0190 167.7)"
+        ]
+      },
+      "theme-label": {
+        "role": "secondary",
+        "displayName": "Theme label",
+        "canonical": "#e2ceff",
+        "tonalRamp": [
+          "oklch(15% 0.0174 303.6)",
+          "oklch(26% 0.0349 303.6)",
+          "oklch(38% 0.0558 303.6)",
+          "oklch(49% 0.0697 303.6)",
+          "oklch(61% 0.0697 303.6)",
+          "oklch(72% 0.0558 303.6)",
+          "oklch(84% 0.0349 303.6)",
+          "oklch(95% 0.0174 303.6)"
+        ]
+      },
+      "theme-line": {
+        "role": "secondary",
+        "displayName": "Theme line",
+        "canonical": "#6833a0",
+        "tonalRamp": [
+          "oklch(15% 0.0422 302.3)",
+          "oklch(26% 0.0844 302.3)",
+          "oklch(38% 0.1350 302.3)",
+          "oklch(49% 0.1687 302.3)",
+          "oklch(61% 0.1687 302.3)",
+          "oklch(72% 0.1300 302.3)",
+          "oklch(84% 0.0710 302.3)",
+          "oklch(95% 0.0190 302.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Three-line homepage introduction."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Headings for homepage sections."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Main guide title."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Guide sections listed in the outline."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "Steps and topics within a section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default prose and interface text."
+      },
+      "article": {
+        "displayName": "Article",
+        "purpose": "Procedures, lists and reference material."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary and secondary actions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Masthead links and admin controls."
+      },
+      "chapter": {
+        "displayName": "Chapter",
+        "purpose": "Chapter list links."
+      },
+      "annotation": {
+        "displayName": "Annotation",
+        "purpose": "Labels attached to parts in the drawing."
+      },
+      "tool": {
+        "displayName": "Tool",
+        "purpose": "Copy buttons and Markdown downloads."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Preformatted code and terminal examples."
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-dialog",
+        "value": "0 24px 72px #21183736",
+        "purpose": "Separate modal search from the page."
+      }
+    ],
+    "backdrop": {
+      "name": "search-dialog",
+      "value": "#291d3ca3"
+    },
+    "focus": [
+      {
+        "name": "default",
+        "outline": "3px solid #334bee",
+        "offset": "4px"
+      },
+      {
+        "name": "copy-on-code",
+        "outline": "3px solid #ffffff",
+        "offset": "4px"
+      },
+      {
+        "name": "search-result",
+        "outline": "3px solid #334bee",
+        "offset": "-3px"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shared easing for assembly layers, arrows and disclosure chevrons."
+      },
+      {
+        "name": "assembly",
+        "value": "translate .4s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Raise a linked part by 9px on hover or focus."
+      },
+      {
+        "name": "navigation",
+        "value": "transform .25s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shift a link arrow by 3px or rotate a disclosure chevron by 180 degrees."
+      },
+      {
+        "name": "action",
+        "value": "background-color .18s, border-color .18s",
+        "purpose": "Change action colors on hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Remove transitions, plate lift and button movement when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-header-spacing",
+        "value": "82rem"
+      },
+      {
+        "name": "inline-outline",
+        "value": "74rem"
+      },
+      {
+        "name": "menu",
+        "value": "63rem"
+      },
+      {
+        "name": "single-column",
+        "value": "50rem"
+      },
+      {
+        "name": "compact-search",
+        "value": "36rem"
+      },
+      {
+        "name": "narrow-actions",
+        "value": "23rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quick start",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lead to the first task with a solid cobalt action.",
+      "html": "<a class=\"ds-button\" href=\"#quick-start\">Quick start <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-button { display:inline-flex; align-items:center; gap:.75rem; font:650 1.0625rem/1.6 \"DM Sans\",sans-serif; padding:0 1.4375rem; border:1px solid var(--blue, #334bee); border-radius:.5rem; min-height:3.5rem; box-sizing:border-box; color:white; background:var(--blue, #334bee); text-decoration:none; transition:background-color .18s,border-color .18s; } .ds-button:active { transform:translateY(1px); } .ds-button:hover { background:var(--deep, #39247a); border-color:var(--deep, #39247a); } .ds-button:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; } @media (prefers-reduced-motion: reduce) { .ds-button, .ds-button:active { transition:none; transform:none; translate:none; } }"
+    },
+    {
+      "name": "Read the docs",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Offer a companion link beside the primary action.",
+      "html": "<a class=\"ds-button ds-secondary\" href=\"docs/index.html\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg> Read the docs</a>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-button { display:inline-flex; align-items:center; gap:.75rem; font:650 1.0625rem/1.6 \"DM Sans\",sans-serif; padding:0 1.4375rem; border:1px solid var(--blue, #334bee); border-radius:.5rem; min-height:3.5rem; box-sizing:border-box; color:white; background:var(--blue, #334bee); text-decoration:none; transition:background-color .18s,border-color .18s; } .ds-button:active { transform:translateY(1px); } .ds-button.ds-secondary { color:var(--ink, #2e2345); background:white; border-color:#b7a6c5; } .ds-button.ds-secondary:hover { border-color:var(--blue, #334bee); color:var(--link, #5b32ae); background:var(--wash, #f7f1ff); } .ds-button:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; } @media (prefers-reduced-motion: reduce) { .ds-button, .ds-button:active { transition:none; transform:none; translate:none; } }"
+    },
+    {
+      "name": "Search trigger",
+      "kind": "button",
+      "refersTo": "search-trigger",
+      "description": "Open documentation search from the masthead.",
+      "html": "<button type=\"button\" class=\"ds-search-trigger\" aria-label=\"Search documentation\" aria-haspopup=\"dialog\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /></svg><span>Search docs</span><kbd>Ctrl K</kbd></button>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-search-trigger { display:flex; align-items:center; box-sizing:border-box; color:var(--muted, #665976); font:450 .9375rem/1.6 \"DM Sans\",sans-serif; background:white; border:1px solid var(--rule, #d6cde0); border-radius:.5rem; gap:.6rem; padding:0 .75rem; width:17rem; max-width:100%; height:2.75rem; cursor:pointer; } .ds-search-trigger:is(:hover,:active) { border-color:var(--blue, #334bee); color:var(--link, #5b32ae); } .ds-search-trigger kbd { margin-left:auto; font:550 .8125rem/1.5 \"DM Sans\",sans-serif; padding:0 .35rem; border:1px solid var(--faint, #e8e1ed); border-radius:.25rem; white-space:nowrap; } .ds-search-trigger:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    },
+    {
+      "name": "Search dialog",
+      "kind": "input",
+      "refersTo": "search-dialog",
+      "description": "Pair a search field with keyboard-accessible guide results.",
+      "html": "<section class=\"ds-search-box\" aria-label=\"Search documentation\"><div class=\"ds-search-row\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /></svg><input type=\"search\" id=\"query\" aria-label=\"Search documentation\" placeholder=\"Search guides, methods and routes\" autocomplete=\"off\"><button type=\"button\" class=\"ds-close-search\" aria-label=\"Close search\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" /></svg></button></div><p class=\"ds-result-status\" role=\"status\">Suggested guides</p><div class=\"ds-results\"><a data-topic=\"index\" href=\"docs/installation.html\">Installation<p>Install PHP dependencies, set up SQLite and create the first administrator.</p></a><a data-topic=\"publish\" href=\"docs/publish.html\">Publish your first page<p>Publish a Markdown schedule from draft to public page.</p></a></div></section>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-search-box { font:450 1rem/1.6 \"DM Sans\",sans-serif; color:var(--ink, #2e2345); background:white; box-shadow:0 24px 72px #21183736; width:min(42rem,94vw); max-width:100%; border-radius:.875rem; } .ds-search-row { display:flex; align-items:center; gap:.875rem; padding:1rem 1.25rem; border-bottom:1px solid var(--rule, #d6cde0); } .ds-search-row > svg { color:var(--link, #5b32ae); } .ds-search-row input { flex:1; min-width:0; font:inherit; font-size:1.1rem; color:inherit; background:none; outline:none; border:0; padding:0; caret-color:var(--blue, #334bee); } .ds-search-row:focus-within { background:var(--wash, #f7f1ff); border-bottom-color:var(--blue, #334bee); } .ds-search-row input::placeholder { color:var(--muted, #665976); } .ds-close-search { box-sizing:border-box; width:2.25rem; height:2.25rem; font:inherit; color:inherit; background:white; border:1px solid var(--rule, #d6cde0); border-radius:.5rem; cursor:pointer; } .ds-close-search:is(:hover,:active) { color:var(--link, #5b32ae); border-color:var(--blue, #334bee); } .ds-result-status { color:var(--muted, #665976); padding:1rem 1.25rem .5rem; font-size:.9rem; margin:0; } .ds-results { padding:.3rem .625rem 1rem; } .ds-results [data-topic=\"index\"] { --topic-ink:#972451; --topic-paper:#ffdaea; } .ds-results [data-topic=\"publish\"] { --topic-ink:#943912; --topic-paper:#ffdcc5; } .ds-results a { display:block; padding:.8rem; border-radius:.5rem; font-weight:650; color:var(--topic-ink); text-decoration:none; } .ds-results a:is(:hover,:focus-visible,:active) { color:var(--topic-ink); background:var(--topic-paper); } .ds-results a:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:-3px; } .ds-results p { margin:.15rem 0 0; color:var(--body, #484057); font:450 .9rem/1.45 \"DM Sans\",sans-serif; } .ds-close-search:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    },
+    {
+      "name": "Chapter list",
+      "kind": "nav",
+      "refersTo": "chapter-link",
+      "description": "Mark the current chapter in a group of guide links.",
+      "html": "<nav class=\"ds-chapters\" aria-label=\"Chapters\"><section data-topic=\"index\"><h2><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" /></svg>Getting started</h2><a href=\"docs/index.html\">Overview</a><a href=\"docs/installation.html\" aria-current=\"page\">Installation</a><a href=\"docs/development.html\">Local development</a><a href=\"docs/compose.html\">HTTPS with Docker Compose</a><a href=\"docs/configuration.html\">Configuration</a><a href=\"docs/upgrade.html\">What’s new in 3.0</a></section></nav>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-chapters { color:var(--ink, #2e2345); background:white; font:450 1rem/1.6 \"DM Sans\",sans-serif; max-width:18rem; padding-right:1.5rem; border-right:1px solid var(--faint, #e8e1ed); } .ds-chapters [data-topic=\"index\"] { --topic-ink:#972451; --topic-paper:#ffdaea; --topic-wash:#fff0f5; } .ds-chapters h2 { color:var(--topic-ink); display:flex; align-items:center; gap:.6rem; font:700 .9375rem/1.5 \"DM Sans\",sans-serif; letter-spacing:-.01em; margin:0 0 .5rem; padding-left:.65rem; } .ds-chapters svg { color:inherit; } .ds-chapters a { display:block; color:var(--muted, #665976); font:500 .9375rem/1.45 \"DM Sans\",sans-serif; padding:.46rem .625rem; border-radius:.4rem; text-decoration:none; overflow-wrap:anywhere; } .ds-chapters a:is(:hover,:active) { background:var(--topic-wash); color:var(--topic-ink); } .ds-chapters a[aria-current] { color:var(--topic-ink); background:var(--topic-paper); font-weight:700; } .ds-chapters a:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    },
+    {
+      "name": "Admin view controls",
+      "kind": "button",
+      "refersTo": "tour-control",
+      "description": "Select a screenshot of the editor, table browser or site settings.",
+      "html": "<div class=\"ds-tour-controls\" role=\"group\" aria-label=\"Admin examples\"><button type=\"button\" aria-pressed=\"true\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M13 21h8\" /><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /></svg>Page editor</button><button type=\"button\" aria-pressed=\"false\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M3 9h18\" /><path d=\"M9 3v18\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /></svg>Table browser</button><button type=\"button\" aria-pressed=\"false\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M14 17H5\" /><path d=\"M19 7h-9\" /><circle cx=\"17\" cy=\"17\" r=\"3\" /><circle cx=\"7\" cy=\"7\" r=\"3\" /></svg>Site settings</button></div>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-tour-controls { --topic-ink:#943912; --topic-paper:#ffdcc5; --topic-wash:#fff3e9; display:flex; gap:.4rem; flex-wrap:wrap; } .ds-tour-controls button { display:flex; align-items:center; gap:.45rem; background:none; border:none; color:var(--ink, #2e2345); font:600 .9375rem/1.6 \"DM Sans\",sans-serif; min-height:2.75rem; padding:.5rem .875rem; border-radius:.5rem; cursor:pointer; } .ds-tour-controls button:is(:hover,:active) { background:var(--topic-wash); color:var(--link, #5b32ae); } .ds-tour-controls [aria-pressed=\"true\"] { background:var(--topic-paper); color:var(--topic-ink); font-weight:700; } .ds-tour-controls button:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    },
+    {
+      "name": "Guide group",
+      "kind": "nav",
+      "refersTo": "guide-summary",
+      "description": "Expand related guides under a single heading.",
+      "html": "<details class=\"ds-guide\" data-topic=\"index\" open><summary><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" /></svg> Getting started <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m6 9 6 6 6-6\" /></svg></summary><div><a href=\"docs/index.html\">Overview <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a><a href=\"docs/installation.html\">Installation <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a><a href=\"docs/development.html\">Local development <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a><a href=\"docs/compose.html\">HTTPS with Docker Compose <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a><a href=\"docs/configuration.html\">Configuration <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a><a href=\"docs/upgrade.html\">What’s new in 3.0 <svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></a></div></details>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-guide { --topic-ink:#972451; --topic-paper:#ffdaea; background:var(--paper, #fffcf6); border-block:1px solid var(--rule, #d6cde0); color:var(--ink, #2e2345); font:450 1rem/1.6 \"DM Sans\",sans-serif; } .ds-guide summary { display:flex; align-items:center; gap:.875rem; font-size:1.18rem; font-weight:650; padding:1.25rem .75rem; color:var(--topic-ink); cursor:pointer; list-style:none; } .ds-guide summary::-webkit-details-marker { display:none; } .ds-guide svg { color:var(--topic-ink); transition:transform .25s var(--ease, cubic-bezier(.16, 1, .3, 1)); } .ds-guide summary svg:last-child { margin-left:auto; } .ds-guide[open] summary svg:last-child { transform:rotate(180deg); } .ds-guide div { display:grid; padding:.5rem .75rem 1rem 3rem; } .ds-guide a { padding-block:.625rem; display:flex; align-items:center; justify-content:space-between; text-decoration:none; color:inherit; } .ds-guide summary:is(:hover,:active),.ds-guide[open] summary { background:var(--topic-paper); } .ds-guide a:is(:hover,:active) { color:var(--topic-ink); text-decoration:underline; } .ds-guide a:hover svg { transform:translateX(3px); } .ds-guide :is(a,summary):focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; } @media (prefers-reduced-motion: reduce) { .ds-guide svg { transition:none; } }"
+    },
+    {
+      "name": "Code example",
+      "kind": "custom",
+      "refersTo": "code-example",
+      "description": "Show commands with a language label and a copy button.",
+      "html": "<div class=\"ds-example\"><div class=\"ds-code-tools\"><span>SH</span><button type=\"button\" class=\"ds-copy\" data-copy=\"code\"><svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></svg><span>Copy</span></button></div><pre tabindex=\"0\"><code>php -v\nphp -r <span class=\"ds-hljs-string\">&#x27;print_r(PDO::getAvailableDrivers());&#x27;</span>\ncomposer --version</code></pre></div>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-example { background:#29213f; color:#fff8ef; font:450 1rem/1.6 \"DM Sans\",sans-serif; border-radius:.75rem; min-width:0; } .ds-code-tools { display:flex; align-items:center; justify-content:space-between; padding:.5rem 1.25rem; font-size:.875rem; color:#e4d8f7; border-bottom:1px solid #514465; } .ds-copy { padding:0; border:0; background:none; color:inherit; font:550 .875rem/1.5 \"DM Sans\",sans-serif; display:inline-flex; align-items:center; gap:.375rem; min-height:2.25rem; cursor:pointer; } .ds-copy:is(:hover,:active) { color:white; text-decoration:underline; } .ds-copy:focus-visible { outline:3px solid white; outline-offset:4px; } .ds-copy:disabled { cursor:progress; } .ds-example pre { margin:0; padding:1.25rem; overflow-x:auto; font:450 .9rem/1.8 var(--mono, \"JetBrains Mono\", monospace); font-variant-ligatures:none; } .ds-example code { font:inherit; font-variant-ligatures:none; } .ds-hljs-string { color:#93efc7; } .ds-example pre:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    },
+    {
+      "name": "CMS assembly",
+      "kind": "custom",
+      "refersTo": "assembly-label",
+      "description": "Follow the peach page, mint components or lavender theme to the corresponding guide.",
+      "html": "<svg class=\"ds-plan\" aria-labelledby=\"plan-title\" role=\"group\" viewBox=\"0 0 749 698\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#fffefa\" stroke=\"#3f3157\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><title id=\"plan-title\">Explore the layers of a CMS page</title><defs><pattern id=\"hatch\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 6 6 0\" stroke=\"#bb91f3\" stroke-width=\".9\"/></pattern><pattern id=\"dots\" width=\"10\" height=\"10\" patternUnits=\"userSpaceOnUse\"><circle cx=\"5\" cy=\"5\" r=\"1\" fill=\"#a680cd\" stroke=\"none\"/></pattern><path id=\"outline\" d=\"M98 196 392 55 602 161 308 302Z\"/><g id=\"plate\"><path d=\"M98 196v14l210 106v-14Z\" fill=\"var(--left-edge)\"/><path d=\"M308 302v14l294-141v-14Z\" fill=\"var(--right-edge)\"/><use href=\"#outline\"/></g><g id=\"tile\"><path d=\"M0 0v19l85 43V43Z\" fill=\"#98e4c1\"/><path d=\"M85 43v19l85-41V2Z\" fill=\"#4db893\"/><path d=\"M0 0 85-41 170 2 85 43Z\" fill=\"#f6fff9\"/></g><g id=\"dot\" fill=\"currentColor\" stroke=\"#fff\" stroke-width=\"2\"><circle r=\"4.8\"/></g><path id=\"cross\" stroke=\"#aa90ae\" stroke-width=\"1\" d=\"M-7 0H7M0-7V7\"/></defs><g><use href=\"#cross\" x=\"50\" y=\"48\"/><use href=\"#cross\" x=\"686\" y=\"48\"/><use href=\"#cross\" x=\"50\" y=\"648\"/><use href=\"#cross\" x=\"686\" y=\"648\"/></g><a class=\"ds-part ds-theme-layer\" href=\"docs/themes.html\" aria-label=\"Theme layouts\"><g transform=\"translate(0 311)\"><use href=\"#outline\" y=\"36\" fill=\"url(#hatch)\" stroke=\"#ad86d8\" stroke-width=\"1\"/><use href=\"#plate\"/><g transform=\"matrix(.92 -.44 .84 .425 98 196)\"><rect x=\"10\" y=\"10\" width=\"300\" height=\"230\" fill=\"#f4eaff\" stroke-width=\"1.7\"/><rect x=\"18\" y=\"18\" width=\"284\" height=\"214\" fill=\"url(#dots)\" stroke-dasharray=\"6 4\"/><rect x=\"30\" y=\"30\" width=\"260\" height=\"29\" fill=\"#b890f9\"/><rect x=\"30\" y=\"70\" width=\"72\" height=\"103\" fill=\"#ffa8c6\"/><rect x=\"112\" y=\"70\" width=\"178\" height=\"103\" fill=\"url(#hatch)\"/><rect x=\"30\" y=\"183\" width=\"260\" height=\"37\" fill=\"#ffd7a7\"/><path d=\"M30 0v250M290 0v250M0 30h320M0 220h320\" fill=\"none\" stroke-dasharray=\"4 5\" stroke-width=\".95\"/></g></g><g class=\"ds-leader\"><path d=\"M485 524 547 568h97\"/><use href=\"#dot\" x=\"485\" y=\"524\"/><rect x=\"548\" y=\"536\" width=\"77\" height=\"30\" rx=\"4\"/><text x=\"559\" y=\"557\">Theme</text></g></a><g pointer-events=\"none\" fill=\"none\" stroke=\"#8a7398\" stroke-width=\"1.15\" stroke-dasharray=\"5 6\"><path d=\"M98 196v311M602 161v311M308 302v311M392 55v311\"/><use href=\"#outline\" y=\"176\"/></g><a class=\"ds-part ds-component-layer\" href=\"docs/components.html\" aria-label=\"Components and views\"><g transform=\"translate(111 348)\"><path d=\"M0 0v19l88 44V44Z\" fill=\"#99e7c7\"/><path d=\"M88 44v19L368-71v-19Z\" fill=\"#328a77\"/><path d=\"M0 0 280-134 368-90 88 44Z\" fill=\"#79dcb6\"/><g transform=\"matrix(.92 -.44 .84 .425 0 0)\" fill=\"#214b4d\" stroke=\"none\"><path d=\"M19 20h107v10H19Zm0 21h139v5H19Zm0 12h102v5H19Z\"/><path d=\"M19 67h54v17H19Z\" fill=\"#fff5a4\"/><path d=\"M183 84 225 18 285 84Z\" fill=\"#4e81b1\"/><path d=\"M220 84 258 39 291 84Z\" fill=\"#fff6c7\"/><circle cx=\"272\" cy=\"23\" r=\"11\" fill=\"#ffe182\"/></g></g><g transform=\"translate(215 399)\"><use href=\"#tile\"/><use href=\"#tile\" x=\"98\" y=\"-47\"/><use href=\"#tile\" x=\"196\" y=\"-94\"/><g transform=\"matrix(.92 -.44 .84 .425 0 0)\" fill=\"#365773\" stroke=\"none\"><rect x=\"16\" y=\"17\" width=\"61\" height=\"43\" fill=\"#ffe39f\"/><path d=\"M16 60 35 27 51 49 61 39 77 60Z\" fill=\"#e87882\"/><circle cx=\"61\" cy=\"29\" r=\"7\" fill=\"white\"/><path d=\"M16 68h61v6H16Zm108-46h57v12h-57Zm0 21h57v6h-57Zm0 13h57v6h-57Zm0 13h39v6h-39Z\" fill=\"#4971a0\"/><circle cx=\"260\" cy=\"50\" r=\"31\" fill=\"#9865dc\"/><path d=\"M251 33v34l25-17Z\" fill=\"white\"/></g></g><g class=\"ds-leader\"><path d=\"M547 317 591 278h123\"/><use href=\"#dot\" x=\"547\" y=\"317\"/><rect x=\"596\" y=\"246\" width=\"118\" height=\"30\" rx=\"4\"/><text x=\"608\" y=\"267\">Components</text></g></a><g stroke=\"#75688f\" stroke-width=\"1\" fill=\"none\" stroke-dasharray=\"4 6\"><path d=\"M215 399v-129m170 131V272m-85 170V305m196 43V208m85 99V169\"/></g><a class=\"ds-part ds-page-layer\" href=\"docs/pages.html\" aria-label=\"CMS pages\"><use href=\"#plate\"/><g transform=\"matrix(.92 -.44 .84 .425 98 196)\"><path d=\"M0 28h320\" fill=\"none\"/><g fill=\"#453657\" stroke=\"none\"><circle cx=\"14\" cy=\"14\" r=\"4.5\" fill=\"#f06578\"/><circle cx=\"27\" cy=\"14\" r=\"4\" fill=\"#ffc14a\"/><circle cx=\"40\" cy=\"14\" r=\"4\" fill=\"#57bf94\"/><rect x=\"76\" y=\"9\" width=\"171\" height=\"10\" rx=\"5\" fill=\"#f2e7ee\"/><path d=\"M289 9h16v3h-16Zm0 6h16v3h-16Z\"/><path d=\"M17 46h46v11H17Z\" fill=\"#7651bc\"/><path d=\"M185 48h29v6h-29Zm41 0h29v6h-29Z\"/><path d=\"M266 42h36v18h-36Z\" fill=\"#ff8668\"/><rect x=\"17\" y=\"74\" width=\"285\" height=\"97\" fill=\"#c4ecff\"/><circle cx=\"270\" cy=\"96\" r=\"14\" fill=\"#ffc348\"/><path d=\"M148 171 221 85 295 171Z\" fill=\"#77c9a6\"/><path d=\"M190 171 255 119 302 155v16Z\" fill=\"#459e89\"/><path d=\"M145 171 182 132 234 171Z\" fill=\"#b694e8\"/><path d=\"M30 95h101v13H30Zm0 25h114v5H30Zm0 11h90v5H30Z\" fill=\"#3c365f\"/><rect x=\"30\" y=\"145\" width=\"49\" height=\"16\" rx=\"3\" fill=\"#f8757a\"/><path d=\"M17 186h87v47H17Z\" fill=\"#ffd1df\"/><path d=\"M116 186h87v47h-87Z\" fill=\"#ffea9e\"/><path d=\"M215 186h87v47h-87Z\" fill=\"#d9c6fb\"/><path d=\"M25 194h49v7H25Zm99 0h49v7h-49Zm99 0h49v7h-49Z\"/><path d=\"M25 209h70v4H25Zm0 9h51v4H25Zm99-9h70v4h-70Zm0 9h51v4h-51Zm99-9h70v4h-70Zm0 9h51v4h-51Z\" fill=\"#847191\"/></g></g><g class=\"ds-leader\"><path d=\"M507 132 562 87h101\"/><use href=\"#dot\" x=\"507\" y=\"132\"/><rect x=\"554\" y=\"55\" width=\"93\" height=\"30\" rx=\"4\"/><text x=\"564\" y=\"76\">CMS page</text></g></a></svg>",
+      "css": ".ds-plan { display:block; width:100%; overflow:visible; background-color:#fbf7ff; background-image:linear-gradient(90deg,#ddd1ed80 1px,transparent 1px),linear-gradient(#ddd1ed80 1px,transparent 1px),linear-gradient(90deg,#d6bfe580 1px,transparent 1px),linear-gradient(#d6bfe580 1px,transparent 1px); background-size:24px 24px,24px 24px,120px 120px,120px 120px; } .ds-page-layer { --left-edge: #ffcfbc; --right-edge: #ff9078; --label: #ffd5be; --line: #a53e25; } .ds-component-layer { --label: #aff0d4; --line: #116b51; } .ds-theme-layer { --left-edge: #e3cbff; --right-edge: #ab83e4; --label: #e2ceff; --line: #6833a0; } .ds-plan text { font: 700 15px \"DM Sans\", sans-serif; fill: var(--ink, #2e2345); stroke: none; } .ds-leader { color: var(--line); fill: none; stroke: currentColor; stroke-width: 1.5; } .ds-leader rect { fill: var(--label); stroke: none; } .ds-part > :not(.ds-leader) { transition: translate .4s var(--ease, cubic-bezier(.16, 1, .3, 1)); } .ds-part:is(:hover, :focus-visible, :active) > :not(.ds-leader) { translate: 0 -9px; } .ds-part:active text, .ds-part:hover text, .ds-part:focus-visible text { fill: var(--line); text-decoration: underline; } .ds-part:active .ds-leader, .ds-part:hover .ds-leader, .ds-part:focus-visible .ds-leader { stroke-width: 2.5; } @media (max-width:63rem) { .ds-plan text { font-size: 19px; } .ds-page-layer .ds-leader rect { width: 114px; } .ds-component-layer .ds-leader rect { width: 141px; } .ds-theme-layer .ds-leader rect { width: 87px; } } @media (max-width:50rem) { .ds-plan text { font-size: 23px; } .ds-page-layer .ds-leader rect { width: 133px; } .ds-component-layer .ds-leader { transform: translateX(-12px); } .ds-component-layer .ds-leader rect { width: 166px; } .ds-theme-layer .ds-leader rect { width: 98px; } .ds-leader rect { height: 34px; transform: translateY(-4px); } } .ds-part:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; } @media (prefers-reduced-motion:reduce) { .ds-part:is(:hover,:focus-visible,:active) > :not(.ds-leader) { transition:none; translate:none; } }"
+    },
+    {
+      "name": "Masthead navigation",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Repeat the six guide colors under the main navigation.",
+      "html": "<nav class=\"ds-full-nav\" aria-label=\"Main\"><a href=\"docs/index.html\">Documentation</a><a href=\"index.html#guides\">Guides</a><a href=\"docs/api.html\">API reference</a><a href=\"docs/agents.html\">For agents</a><a href=\"https://github.com/fellowgeek/ohcrud\">GitHub<svg aria-hidden=\"true\" class=\"ds-icon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M7 7h10v10\" /><path d=\"M7 17 17 7\" /></svg></a></nav>",
+      "css": ".ds-icon { width:1.2em; height:1.2em; flex:none; stroke-width:1.8; vertical-align:middle; } .ds-full-nav { display:flex; position:relative; flex-wrap:wrap; align-items:center; background:var(--paper, #fffcf6); color:var(--ink, #2e2345); gap:0 1.25rem; font:600 .9375rem/1.6 \"DM Sans\",sans-serif; padding-bottom:4px; } .ds-full-nav::after { content:\"\"; position:absolute; inset:auto 0 0; height:4px; background:linear-gradient(90deg, var(--rose, #ffa8c7) 0 16.67%, var(--peach, #ffb88a) 16.67% 33.33%, var(--lemon, #ffdd74) 33.33% 50%, var(--mint, #86e3b8) 50% 66.67%, var(--sky, #8dd6ff) 66.67% 83.33%, var(--lilac, #c9a6ff) 83.33%); } .ds-full-nav a { display:flex; align-items:center; gap:.35rem; min-height:2.75rem; color:inherit; text-decoration:none; text-underline-offset:.2em; } .ds-full-nav a:is(:hover,:active) { color:var(--link, #5b32ae); } .ds-full-nav [aria-current] { color:var(--link, #5b32ae); text-decoration:underline; text-decoration-thickness:2px; } .ds-full-nav a:focus-visible { outline:3px solid var(--blue, #334bee); outline-offset:4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The assembly drawing",
+    "overview": "The exploded view of a CMS page doubles as a table of contents. A peach page sits above mint components and a lavender theme. Plum outlines, registration marks and diagonal hatching show how the pieces fit. Follow a label to open the guide for that layer.\n\nA pastel rainbow runs under the masthead and curls beneath the final line of the introduction. Its six colors reappear in the guide directory, chapter list and search results. Warm ivory gives way to white in the manual, where bold labels and underlines keep the navigation clear.",
+    "keyCharacteristics": [
+      "A blue Oh face and cobalt primary actions on warm ivory.",
+      "Six pastel colors in guide order, each paired with a visible topic label.",
+      "A linked assembly drawing on pale lilac graph paper.",
+      "Plum headings and dark code examples with a copy control."
+    ],
+    "rules": [
+      {
+        "name": "The Selection Rule",
+        "body": "Keep each topic’s label and color together across the directory, chapter list and search results. Use bold text for the current chapter and an underline for the active section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dialog Rule",
+        "body": "Reserve the soft shadow (`0 24px 72px #21183736`) and translucent plum backdrop (`#291d3ca3`) for modal search. Keep screenshots, code examples and navigation flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep rose, peach, lemon, mint, sky and lilac in guide order across the 4px stripe and the headline ribbon.",
+      "Do keep the 24px and 120px grid behind the assembly and fade it toward the text.",
+      "Do keep the article within 46rem and let wide reference tables scroll inside their border.",
+      "Do give each diagram link the same underline and 2.5-unit leader on hover and keyboard focus."
+    ],
+    "donts": [
+      "Don't rely on color alone to identify a topic or active page. Keep the label and its bold or underlined state.",
+      "Don't extend the search shadow to the sticky masthead, article navigation or screenshots.",
+      "Don't move a leader with its plate during the 9px lift.",
+      "Don't hide the three admin examples when JavaScript is unavailable."
+    ]
+  }
+}

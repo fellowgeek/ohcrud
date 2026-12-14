@@ -1,0 +1,54 @@
+# ohCRUD 3.0.0
+
+> A PHP 8.2+ framework with an integrated CMS, admin tools, attribute routing and PDO storage.
+
+- [Full documentation in Markdown](https://fellowgeek.github.io/ohcrud/llms-full.txt)
+- [Coding agent guide](https://fellowgeek.github.io/ohcrud/guide/agents.md)
+- [Framework source](https://github.com/fellowgeek/ohcrud)
+
+## Getting started
+
+- [ohCRUD documentation](https://fellowgeek.github.io/ohcrud/guide/index.md) — Choose a learning path and find your way around the framework.
+- [Installation](https://fellowgeek.github.io/ohcrud/guide/installation.md) — Install PHP dependencies, set up SQLite and create the first administrator.
+- [Local development](https://fellowgeek.github.io/ohcrud/guide/development.md) — Start the local server, edit a view and check the results.
+- [HTTPS with Docker Compose](https://fellowgeek.github.io/ohcrud/guide/compose.md) — Run Nginx, PHP-FPM and MariaDB locally with a trusted certificate.
+- [Configuration](https://fellowgeek.github.io/ohcrud/guide/configuration.md) — Set database credentials, secrets, storage, cookies and CMS defaults.
+- [What’s new in 3.0](https://fellowgeek.github.io/ohcrud/guide/upgrade.md) — Review the 3.0.0 release and upgrade an existing 2.6 application.
+
+## CMS and admin
+
+- [Publish your first page](https://fellowgeek.github.io/ohcrud/guide/publish.md) — Publish a Markdown schedule from draft to public page.
+- [CMS pages](https://fellowgeek.github.io/ohcrud/guide/pages.md) — Choose file or database content, set visibility and embed pages.
+- [Admin tools](https://fellowgeek.github.io/ohcrud/guide/admin.md) — Browse tables, manage accounts and control site settings.
+- [Components and views](https://fellowgeek.github.io/ohcrud/guide/components.md) — Build a reusable PHP component with a local template, metadata and assets.
+- [Themes and layouts](https://fellowgeek.github.io/ohcrud/guide/themes.md) — Design a layout with CMS placeholders and manage its assets.
+- [Files and images](https://fellowgeek.github.io/ohcrud/guide/media.md) — Upload files and request resized images.
+
+## Application code
+
+- [Your first page and API](https://fellowgeek.github.io/ohcrud/guide/quickstart.md) — Build a greeting endpoint and a file-backed PHP page.
+- [Request lifecycle](https://fellowgeek.github.io/ohcrud/guide/architecture.md) — Trace a request through the bootstrap, router, controller and CMS.
+- [Routing and requests](https://fellowgeek.github.io/ohcrud/guide/routing.md) — Declare endpoint permissions, HTTP methods and request policies.
+- [Migrations](https://fellowgeek.github.io/ohcrud/guide/migrations.md) — Apply ordered SQL and PHP changes and recover from partial changes.
+- [Models and controllers](https://fellowgeek.github.io/ohcrud/guide/models.md) — Create a Notes table, model and public and protected endpoints.
+- [Show a record on a page](https://fellowgeek.github.io/ohcrud/guide/notebook.md) — Reuse the Notes model in a styled component on a CMS page.
+- [Authentication and passkeys](https://fellowgeek.github.io/ohcrud/guide/authentication.md) — Manage sessions, permission levels, tokens, TOTP and passkeys.
+- [Browser requests](https://fellowgeek.github.io/ohcrud/guide/clients.md) — Send browser requests with fetch, JSON and session CSRF tokens.
+
+## Deployment
+
+- [Server deployment](https://fellowgeek.github.io/ohcrud/guide/deployment.md) — Set up a production host, verify a release and recover safely.
+- [Testing](https://fellowgeek.github.io/ohcrud/guide/testing.md) — Check code with PHP, JavaScript, migrations and disposable Hurl fixtures.
+- [Troubleshooting](https://fellowgeek.github.io/ohcrud/guide/troubleshooting.md) — Diagnose configuration, routing, storage and rendering problems.
+
+## Reference
+
+- [API reference](https://fellowgeek.github.io/ohcrud/guide/api.md) — Look up all 41 built-in and example endpoints by path, verb and access.
+- [Admin API](https://fellowgeek.github.io/ohcrud/guide/admin-api.md) — Find fields for administrative requests and pagination.
+- [Core reference](https://fellowgeek.github.io/ohcrud/guide/core.md) — Use output, errors, sessions, escaping, logs and caching.
+- [Database reference](https://fellowgeek.github.io/ohcrud/guide/database.md) — Look up PDO CRUD methods, return values, audit fields and failure behavior.
+- [Coding conventions](https://fellowgeek.github.io/ohcrud/guide/style.md) — Follow the project’s naming, layout and control-flow conventions.
+
+## For agents
+
+- [Guide for coding agents](https://fellowgeek.github.io/ohcrud/guide/agents.md) — Plan a feature, select source files and verify the result with a coding agent.

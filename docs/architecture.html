@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request lifecycle · ohCRUD 3.0</title>
+    <meta name="description" content="Trace a request through the bootstrap, router, controller and CMS.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Request lifecycle · ohCRUD 3.0">
+    <meta property="og:description" content="Trace a request through the bootstrap, router, controller and CMS.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/architecture.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="quickstart">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html" aria-current="page">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/architecture.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/architecture.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Request lifecycle</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#two-paths-through-the-router">Two paths through the router</a>
+<a href="#class-responsibilities">Class responsibilities</a>
+<a href="#request-and-response-contracts">Request and response contracts</a>
+<a href="#extending-the-framework">Extending the framework</a>
+<a href="#application-responsibilities">Application responsibilities</a></nav>
+            </details>
+            <article><p>A request to <code>/greeting/hello/</code> can call a PHP method, while <code>/studio/</code> can render a Markdown page. Both start in <code>public/index.php</code>. The route map determines where they go next.</p>
+<h2 id="two-paths-through-the-router">Two paths through the router</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>API request</th>
+<th>Page request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry</td>
+<td>HTTP request or CLI path</td>
+<td>HTTP request or CLI path</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Load settings and routes, open and release session</td>
+<td>Same bootstrap</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Match a controller prefix and method</td>
+<td>Send unmatched paths to the CMS</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Check method attributes, payload, origin, verb and permissions</td>
+<td>Select a file view or check page permissions and publication status</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Call the annotated controller method</td>
+<td>Render content, components and the theme</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Call Core output from the handler</td>
+<td>Insert session controls and send HTML</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/public/index.php">The bootstrap</a> sets the <code>OHCRUD</code> guard and public-permission constant, loads Composer, checks the secret, configures the session cookie, and releases the session lock. Composer loads settings and routes before class dispatch. The router derives a trailing-slash path and checks an existing authenticated session against current account state.</p>
+<p>API policy is resolved before controller construction. Only explicitly annotated public instance methods can run. An unknown method under a known prefix returns 404. It does not fall back to a CMS page. An unmatched prefix goes to the configured default handler. The API access-policy stages do not wrap the CMS fallback. CMS authorization is implemented by its own page and admin checks.</p>
+<p>Handlers populate inherited response state and call <code>output()</code>. The router does not automatically serialize a returned value. <code>error()</code> records failure, and <code>output()</code> prints a response. Neither terminates PHP. Return immediately when a failure must stop processing.</p>
+<h2 id="class-responsibilities">Class responsibilities</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inheritance and role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Core</code></td>
+<td>Response state, output, sessions, CSRF, logging, cache, utility methods</td>
+</tr>
+<tr>
+<td><code>DB extends Core</code></td>
+<td>A configured PDO connection and fluent SQL/CRUD helpers</td>
+</tr>
+<tr>
+<td><code>Users extends DB</code></td>
+<td>Password/token authentication, TOTP, account session validation</td>
+</tr>
+<tr>
+<td><code>Passkeys extends Users</code></td>
+<td>WebAuthn registration, sign-in and credential management</td>
+</tr>
+<tr>
+<td><code>SiteSettings</code></td>
+<td>Controlled updates of supported settings and passkey policy synchronization</td>
+</tr>
+<tr>
+<td><code>Router extends Core</code></td>
+<td>Dispatch, endpoint reflection, access checks</td>
+</tr>
+<tr>
+<td><code>mPages</code>, <code>mFiles</code></td>
+<td>DB-backed schema initialization and domain constants</td>
+</tr>
+<tr>
+<td><code>mContent</code></td>
+<td>Plain rendering data object. No database inheritance</td>
+</tr>
+<tr>
+<td><code>cPages extends mPages</code>, <code>cFiles extends mFiles</code></td>
+<td>Endpoint logic atop the corresponding model</td>
+</tr>
+<tr>
+<td><code>cCMS extends mPages</code></td>
+<td>Content resolution and rendering</td>
+</tr>
+<tr>
+<td><code>Component extends DB</code></td>
+<td>Reusable rendering class with request, variables, and assets</td>
+</tr>
+<tr>
+<td><code>Migrations</code></td>
+<td>CLI-only migration orchestration over a supplied PDO connection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Controllers may extend <code>Core</code> when no database is needed. Extending a model is the established way to reuse query methods. Keep services local to the method when possible. Core serializes object properties visible from its scope, which can include protected state. Keep credentials and services outside the response object.</p>
+<h2 id="request-and-response-contracts">Request and response contracts</h2>
+<ul>
+<li>Web query/form fields appear on <code>$request</code>. JSON object bodies appear on <code>$request-&gt;payload</code> for API routes.</li>
+<li>CLI query strings become top-level request properties. CLI does not decode an HTTP JSON body.</li>
+<li>DB reads store arrays of row objects in <code>$data</code>. <code>first()</code> returns one object or <code>false</code>.</li>
+<li>JSON output is a state envelope, not just <code>$data</code>. Consumers should inspect HTTP status, <code>success</code>, <code>errors</code>, and <code>data</code>.</li>
+<li>CMS rendering separates source text from generated HTML in <code>mContent</code>. File templates and components run trusted PHP. Database Markdown is purified.</li>
+</ul>
+<p>Read <a href="routing.html">Router</a>, <a href="core.html">Core</a>, <a href="database.html">DB</a>.</p>
+<h2 id="extending-the-framework">Extending the framework</h2>
+<p>There is no service container, event dispatcher, middleware stack, plugin installer, relationship mapper, or scaffold generator. Use ordinary autoloaded PHP classes and explicit calls. For example, create <code>public/app/services/TitleFormatter.php</code>.</p>
+<div class="example">
+        <div class="code-tools"><span>PHP</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">namespace</span> <span class="hljs-title class_">app</span>\<span class="hljs-title class_">services</span>;
+
+<span class="hljs-comment">// Prevent direct access to this class.</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$GLOBALS</span>[<span class="hljs-string">&#x27;OHCRUD&#x27;</span>]) == <span class="hljs-literal">false</span>) { <span class="hljs-keyword">die</span>(); }
+
+<span class="hljs-comment">// Normalize a title before the controller persists it.</span>
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">TitleFormatter</span> </span>{
+
+    <span class="hljs-comment">// Keep application formatting rules in one place.</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">format</span>(<span class="hljs-params"><span class="hljs-variable">$title</span></span>) </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">trim</span>(<span class="hljs-variable">$title</span>);
+    }
+}</code></pre>
+    </div>
+<p>In your controller, check that the title is a string before passing it to the formatter.</p>
+<div class="example">
+        <div class="code-tools"><span>PHP</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-variable">$formatter</span> = <span class="hljs-keyword">new</span> \app\services\<span class="hljs-title function_ invoke__">TitleFormatter</span>();
+<span class="hljs-variable">$title</span> = <span class="hljs-variable">$formatter</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-variable">$request</span>-&gt;payload-&gt;TITLE);</code></pre>
+    </div>
+<p>For shared authorization, use a base controller with a <code>Permission</code> attribute and explicit validation helpers. For post-write behavior, call a service only after checking write success (and after committing any transaction). No automatic model events run. Introduce a durable queue explicitly if delivery/retries matter. <code>Core::background()</code> is a detached CLI convenience without persistence or retries.</p>
+<p>To replace CMS fallback behavior, register your class as <code>__OHCRUD_DEFAULT_PATH_HANDLER__</code>. The router constructs it with <code>$request</code> and calls <code>defaultPathHandler($path)</code> if present. Keep route normalization, response generation, and authorization explicit. Most <code>cCMS</code> rendering methods are private. Subclassing does not provide an overridable template-method API for them.</p>
+<h2 id="application-responsibilities">Application responsibilities</h2>
+<p>The database helper is not an ORM. It does not enforce field-level business rules or ownership. The admin is a broad database-administration interface, not a tenant-safe application back office. Uploaded paths are public assets, not private downloads. Design application policies around these actual boundaries. See <a href="authentication.html">authentication</a> and <a href="deployment.html">deployment</a>.</p>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="quickstart.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Your first page and API</b></a>
+<a href="routing.html"><span>Next</span>
+                <b>Routing and requests<svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#two-paths-through-the-router">Two paths through the router</a>
+<a href="#class-responsibilities">Class responsibilities</a>
+<a href="#request-and-response-contracts">Request and response contracts</a>
+<a href="#extending-the-framework">Extending the framework</a>
+<a href="#application-responsibilities">Application responsibilities</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

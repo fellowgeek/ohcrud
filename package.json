@@ -1,0 +1,18 @@
+{
+    "name": "ohcrud-website",
+    "version": "3.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node tools/build.mjs",
+        "test": "node tools/check.mjs"
+    },
+    "devDependencies": {
+        "@fontsource-variable/dm-sans": "^5.3.1",
+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/space-grotesk": "^5.3.1",
+        "highlight.js": "^11.12.0",
+        "lucide-static": "^1.91.0",
+        "markdown-it": "^15.0.3"
+    }
+}

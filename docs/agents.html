@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guide for coding agents · ohCRUD 3.0</title>
+    <meta name="description" content="Plan a feature, select source files and verify the result with a coding agent.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Guide for coding agents · ohCRUD 3.0">
+    <meta property="og:description" content="Plan a feature, select source files and verify the result with a coding agent.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/agents.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="agents">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html" aria-current="page">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html" aria-current="page">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html" aria-current="page">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/agents.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/agents.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Guide for coding agents</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#establish-the-working-context">Establish the working context</a>
+<a href="#choose-the-smallest-change">Choose the smallest change</a>
+<a href="#preserve-the-contracts">Preserve the contracts</a>
+<a href="#example-task-brief">Example task brief</a>
+<a href="#validate-and-hand-off">Validate and hand off</a></nav>
+            </details>
+            <article><p>Use this page to plan an ohCRUD 3.0 change in a framework checkout. Each guide on this site has a Markdown source. The <a href="../llms.txt">small index</a> points to individual topics. The <a href="../llms-full.txt">full bundle</a> includes all guides and examples in reading order.</p>
+<h2 id="establish-the-working-context">Establish the working context</h2>
+<ol>
+<li>Check the working directory, branch and local instructions. The application checkout contains <code>public/index.php</code> and <code>private/migrate.php</code>. The <code>gh-pages</code> branch contains this website only.</li>
+<li>Read the project's <a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/AGENTS.md">AGENTS.md</a> and <a href="style.html">style guide</a>. Check the version in <code>public/ohcrud/Core.php</code> and PHP constraints in <code>public/composer.json</code>. If they differ from this guide, trust the installed code.</li>
+<li>Read the implementation, its callers and adjacent tests before editing. Record the required URL, verb, permission, payload, output and failure cases.</li>
+<li>Check <code>git status --short</code> and preserve unrelated work. Use <code>public/settings.sample.php</code> for configuration names. Avoid printing private settings, secret environment values or database contents.</li>
+</ol>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>git status --short --branch
+git grep -n <span class="hljs-string">&#x27;__OHCRUD_ENDPOINTS__&#x27;</span> -- public/routes.php
+git grep -n <span class="hljs-string">&#x27;function show&#x27;</span> -- public/app/controllers
+git grep -n <span class="hljs-string">&#x27;function read(&#x27;</span> -- public/ohcrud/DB.php</code></pre>
+    </div>
+<p>An empty search can be expected. For example, <code>show</code> appears in the tutorial’s Notes controller only after you create it.</p>
+<h2 id="choose-the-smallest-change">Choose the smallest change</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Inspect first</th>
+<th>Deliver and verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publish editorial content</td>
+<td><a href="pages.html">CMS pages</a>, <code>cPages::save</code></td>
+<td>Confirm the URL is free, save in the intended environment with permission, and check draft and anonymous behavior.</td>
+</tr>
+<tr>
+<td>Add a code-owned page</td>
+<td><a href="quickstart.html#3-add-a-rendered-page">File views</a>, <code>public/app/views/cms/test.phtml</code></td>
+<td>Add a guarded lowercase view. Check it does not shadow protected content, and escape output.</td>
+</tr>
+<tr>
+<td>Expose a controller</td>
+<td><a href="routing.html">Routing</a>, <code>cExample</code> and <code>public/routes.php</code></td>
+<td>Add the prefix and one annotated public method. Check wrong verb, bad data and access.</td>
+</tr>
+<tr>
+<td>Store application data</td>
+<td><a href="models.html">Models</a>, <a href="migrations.html">migrations</a> and <code>DB.php</code></td>
+<td>Add the next unused migration, provide audit columns and bind values. Verify a second migration run is a no-op.</td>
+</tr>
+<tr>
+<td>Reuse page markup</td>
+<td><a href="components.html">Components</a>, <code>Component.php</code></td>
+<td>Match class and path case. Fill <code>content-&gt;html</code>, register assets, check escaping and repeated markers.</td>
+</tr>
+<tr>
+<td>Ship a layout</td>
+<td><a href="themes.html">Themes</a>, <code>public/themes/focus/index.html</code></td>
+<td>Keep the required CMS markers, use relative assets and test normal and admin sessions.</td>
+</tr>
+<tr>
+<td>Change sign-in</td>
+<td><a href="authentication.html">Authentication</a>, <code>cUsers</code>, <code>Users</code>, <code>Passkeys</code></td>
+<td>Trace pending and verified sessions, CSRF, permission limits and invalidation. Use disposable credentials.</td>
+</tr>
+<tr>
+<td>Change administration</td>
+<td><a href="admin-api.html">Admin API</a>, <code>cAdmin</code> and <code>admin.js</code></td>
+<td>Match the UI action, endpoint and response. Verify admin access and lower-privilege rejection.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="preserve-the-contracts">Preserve the contracts</h2>
+<ul>
+<li>Use four spaces, explicit boolean checks, strict sentinel comparisons and short comments above meaningful steps. Keep the <code>OHCRUD</code> guard. Follow filenames and namespace case.</li>
+<li>The router maps a prefix plus method. It requires <code>Endpoint</code> attributes. An inherited <code>Permission</code> still applies. Lower positive numbers have more access. Public is <code>-1</code>.</li>
+<li>JSON must be an object. Read fields from <code>$request-&gt;payload</code>. Check <code>CSRF</code> inside each browser write handler, even in debug mode. Check the current account’s authority over the selected record.</li>
+<li>CRUD helpers return the instance. <code>first()</code> returns a row or <code>false</code>. Check <code>success</code> immediately and use a field allowlist. Bind values, and allow only known SQL identifiers.</li>
+<li>Set the output type, fill <code>data</code>, then return <code>output()</code>. Return immediately after an error response. Keep secrets out of serializable properties.</li>
+<li>Preserve the distinction between a controller sending an HTTP response and a component returning rendered content. No generator, ORM or middleware registration is needed.</li>
+</ul>
+<h2 id="example-task-brief">Example task brief</h2>
+<p>Copy this into an agent session after adjusting the scope and test environment. The approval boundary for database changes belongs to the project owner.</p>
+<div class="example">
+        <div class="code-tools"><span>TEXT</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>Implement a published-note read endpoint in this ohCRUD 3.0 checkout.
+Use the existing Notes model and /notes/ controller prefix if present.
+Expose GET /notes/show/?id=1 to the public. Require a positive integer.
+Return only ID, TITLE and STATUS for published rows. Bind the ID.
+Distinguish invalid input (400), missing or hidden rows (404),
+database failure (500) and wrong method (405).
+Preserve existing routes and local changes. Use a disposable SQLite
+fixture for checks. Report changed files, tests and any unverified paths.</code></pre>
+    </div>
+<h2 id="validate-and-hand-off">Validate and hand off</h2>
+<p>Run commands from the framework root. Replace the paths with the files you changed. Keep the HTTP and CLI test paths separate because CLI dispatch skips web access restrictions.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>git diff --check
+php -l public/app/controllers/cExample.php
+php -l public/app/views/cms/test.phtml
+php private/tests/router.php
+php private/tests/component.php
+python3 private/tests/migrations.py</code></pre>
+    </div>
+<p>Use <a href="testing.html">the test matrix</a> for wider coverage. Never aim write or delete fixtures at an existing application database. Keep dependencies, minified assets, local settings, uploads and credentials out of the change. Report observed statuses, any manual deployment actions, skipped checks and assumptions. Link to relevant source or guide sections so another developer can reproduce the result.</p>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="style.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Coding conventions</b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#establish-the-working-context">Establish the working context</a>
+<a href="#choose-the-smallest-change">Choose the smallest change</a>
+<a href="#preserve-the-contracts">Preserve the contracts</a>
+<a href="#example-task-brief">Example task brief</a>
+<a href="#validate-and-hand-off">Validate and hand off</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

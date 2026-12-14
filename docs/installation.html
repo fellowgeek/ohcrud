@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Installation · ohCRUD 3.0</title>
+    <meta name="description" content="Install PHP dependencies, set up SQLite and create the first administrator.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Installation · ohCRUD 3.0">
+    <meta property="og:description" content="Install PHP dependencies, set up SQLite and create the first administrator.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/installation.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="index">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html" aria-current="page">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/installation.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/installation.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Installation</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#run-it-locally">Run it locally</a>
+<a href="#prerequisites">Prerequisites</a>
+<a href="#initialize-the-schema">Initialize the schema</a>
+<a href="#start-a-local-development-server">Start a local development server</a>
+<a href="#create-the-first-administrator">Create the first administrator</a></nav>
+            </details>
+            <article><p>Set up a fresh copy of ohCRUD 3.0 with SQLite and the PHP development server. This path works on macOS and Linux. Use <a href="compose.html">Docker Compose</a> for HTTPS or MariaDB, or follow the <a href="upgrade.html">upgrade guide</a> if you already have a database.</p>
+<h2 id="run-it-locally">Run it locally</h2>
+<p>Install PHP 8.2 or later with PDO SQLite, GD, Fileinfo, Mbstring, OpenSSL and sessions. You also need Git, Composer, Bash and the OpenSSL command. Check the active PHP binary before installing packages.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>php -v
+php -r <span class="hljs-string">&#x27;print_r(PDO::getAvailableDrivers());&#x27;</span>
+composer --version</code></pre>
+    </div>
+<p>Look for <code>sqlite</code> in the driver list. Clone the framework and generate settings before you install dependencies. From this point on, run commands in the framework repository root.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/fellowgeek/ohcrud.git
+<span class="hljs-built_in">cd</span> ohcrud
+php private/setup-local.php
+composer --working-dir=public install
+composer --working-dir=public check-platform-reqs</code></pre>
+    </div>
+<p>The setup script creates a private <code>public/settings.php</code> with a random application secret, configures <code>var/data.db</code>, prepares log, cache, upload and bundle directories, and allows cookies over loopback HTTP. It stops if local settings or the database already exist. <strong>Keep your existing settings and secret</strong> when resuming an installation.</p>
+<p>For a new site, replace the example email and run the two commands below. The first applies migrations and creates an administrator. Keep the generated password private. To skip account creation, substitute <code>php private/migrate.php</code> for the first command.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>./private/create-admin.sh admin admin@example.com
+php -S 127.0.0.1:8000 -t public private/dev-router.php</code></pre>
+    </div>
+<p>Open <code>http://127.0.0.1:8000/login/</code>. Sign in and replace the initial password under <strong>Account security → Password</strong>. Now <a href="publish.html">publish a page</a>, or <a href="quickstart.html">build your first endpoint</a>. Press Ctrl+C to stop the server. On subsequent days, run just the server command.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP 8.2+ for the checked-in dependency lock</td>
+<td>The WebAuthn library requires at least 8.2. The Compose image uses 8.5.</td>
+</tr>
+<tr>
+<td>Composer</td>
+<td>Install <code>public/composer.lock</code> dependencies and PSR-4 autoloading</td>
+</tr>
+<tr>
+<td>PDO plus <code>pdo_sqlite</code> or <code>pdo_mysql</code></td>
+<td>SQLite files or MySQL/MariaDB connections</td>
+</tr>
+<tr>
+<td>OpenSSL, sessions, JSON, PCRE, hash</td>
+<td>Encryption, authentication, requests, and rendering</td>
+</tr>
+<tr>
+<td>Fileinfo and GD with JPEG/PNG/GIF/WebP support</td>
+<td>Upload inspection and image processing</td>
+</tr>
+<tr>
+<td>Mbstring</td>
+<td>Unicode handling. Check your PHP build and dependency requirements</td>
+</tr>
+<tr>
+<td>Writable private log/cache/session directories</td>
+<td>Runtime state. Keep these outside the document root</td>
+</tr>
+<tr>
+<td>Writable <code>public/global/files/</code></td>
+<td>Uploaded media</td>
+</tr>
+</tbody>
+</table></div>
+<p>The framework does not use the separate SQLite3 class extension for its database layer. Curl is useful for the smoke checks below, but the default framework HTTP path does not require PHP's cURL extension. Optional dependency integrations can have additional requirements. Run Composer's platform check in the actual serving runtime as well as on the host.</p>
+<h2 id="initialize-the-schema">Initialize the schema</h2>
+<p>Use these commands for manual setup or an existing application. The administrator script already ran migrations if you used the quick path.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>php private/migrate.php --status
+php private/migrate.php</code></pre>
+    </div>
+<p>This creates the configured database if necessary, framework tables, migration history, and a home page. SQLite's parent directory must already exist. MySQL database creation requires additional privileges when the database is absent. No administrator is seeded. See <a href="migrations.html">migrations</a> for privileges, locking, and upgrade behavior.</p>
+<h2 id="start-a-local-development-server">Start a local development server</h2>
+<p>Use the local configuration above and run from the repository root.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>php -S 127.0.0.1:8000 -t public private/dev-router.php</code></pre>
+    </div>
+<p>In another terminal, check the application.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>curl -i http://127.0.0.1:8000/example/publicEndPoint/
+curl -i <span class="hljs-string">&#x27;http://127.0.0.1:8000/test/?name=Ada&#x27;</span></code></pre>
+    </div>
+<p>Expect HTTP 200 with <code>Hello from ohCRUD!</code> and a page containing <code>Welcome, Ada!</code>. Visit <code>http://127.0.0.1:8000/login/</code> to sign in. Use the numeric address shown. The <a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/private/dev-router.php">local router</a> accepts only loopback requests, serves theme and component assets and supports raster uploads. Use HTTPS Compose to test passkeys, non-image downloads, proxy rules and image resizing. The local router is for development only.</p>
+<h2 id="create-the-first-administrator">Create the first administrator</h2>
+<p>The setup script requires Bash and the OpenSSL command. Install Composer dependencies and configure <code>public/settings.php</code> before running it.</p>
+<h3 id="docker-compose">Docker Compose</h3>
+<p>Keep Docker Desktop or Docker Engine running and complete the <a href="compose.html#https-development-with-compose">HTTPS Compose setup</a> through step 4. That step starts the ohCRUD <code>mysql</code>, <code>php</code>, and <code>web</code> services. Wait until MariaDB is ready before creating the account. The script runs PHP in a one-off Compose container on the same network as MariaDB. The running <code>php</code> and <code>web</code> services serve the site when you sign in.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>./private/create-admin.sh --docker admin admin@example.com</code></pre>
+    </div>
+<h3 id="native-php-on-macos-or-linux">Native PHP on macOS or Linux</h3>
+<p>Make PHP available on your <code>PATH</code>. If your installation uses MySQL or MariaDB, start that database service before running the script.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>./private/create-admin.sh admin admin@example.com</code></pre>
+    </div>
+<h3 id="initial-sign-in">Initial sign-in</h3>
+<p>In both modes, use a username of 3–32 lowercase letters or digits and a valid email address. The script checks that the database has no users, applies pending migrations, and prints a randomly generated 32-character initial password after creating the administrator.</p>
+<p>Sign in at <code>/login/</code>, then open <strong>Account security → Password</strong> at <code>/security/</code> to replace the initial password. Choose at least eight characters, including an uppercase letter, a lowercase letter, and a number. You can also set up an authenticator app and, when allowed by the site, add a passkey.</p>
+<h3 id="manual-native-provisioning">Manual native provisioning</h3>
+<p>To use a password you supply, export the following variables and run the PHP command after applying the migrations.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OHCRUD_ADMIN_USERNAME</code></td>
+<td>3–32 lowercase letters/digits</td>
+</tr>
+<tr>
+<td><code>OHCRUD_ADMIN_EMAIL</code></td>
+<td>Valid email address</td>
+</tr>
+<tr>
+<td><code>OHCRUD_ADMIN_PASSWORD</code></td>
+<td>At least 15 characters</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run the provisioner, then remove the password from the environment.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>php private/create-admin.php
+<span class="hljs-built_in">unset</span> OHCRUD_ADMIN_PASSWORD</code></pre>
+    </div>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="index.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Overview</b></a>
+<a href="development.html"><span>Next</span>
+                <b>Local development<svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#run-it-locally">Run it locally</a>
+<a href="#prerequisites">Prerequisites</a>
+<a href="#initialize-the-schema">Initialize the schema</a>
+<a href="#start-a-local-development-server">Start a local development server</a>
+<a href="#create-the-first-administrator">Create the first administrator</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

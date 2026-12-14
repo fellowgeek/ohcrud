@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Migrations · ohCRUD 3.0</title>
+    <meta name="description" content="Apply ordered SQL and PHP changes and recover from partial changes.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Migrations · ohCRUD 3.0">
+    <meta property="og:description" content="Apply ordered SQL and PHP changes and recover from partial changes.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/migrations.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="quickstart">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html" aria-current="page">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/migrations.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/migrations.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Migrations</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#writing-migrations">Writing migrations</a>
+<a href="#rehearse-an-application-change">Rehearse an application change</a>
+<a href="#regression-checks">Regression checks</a>
+<a href="#source-and-next-steps">Source and next steps</a></nav>
+            </details>
+            <article><p>Configure <code>public/settings.php</code>, install dependencies, then run from the repository root.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>composer --working-dir=public install
+php private/migrate.php --status
+php private/migrate.php</code></pre>
+    </div>
+<p>The command uses the single connection in <code>__OHCRUD_DB_CONFIG__</code>. It creates a
+missing SQLite database file or MySQL database, initializes <code>Users</code>, <code>AuthState</code>,
+<code>Pages</code> and <code>Files</code>, and applies pending migrations from <code>private/migrations/</code>.
+SQLite's parent directory must exist and be writable. Creating a MySQL database
+requires <code>CREATE DATABASE</code> privileges. An existing database only needs the
+privileges required by table setup and pending migrations.</p>
+<p>Debug mode may remain disabled. Existing debug-mode table initialization still
+works, but numbered migrations run only through the CLI. Existing rows are
+preserved. A fresh Pages table receives its initial home page. No administrator
+account is created by the migration command. For a new database, the
+<a href="installation.html#create-the-first-administrator">first administrator script</a>
+runs migrations and creates the account in one step. Alternatively, provision
+one separately with <code>private/create-admin.php</code> and its documented
+<code>OHCRUD_ADMIN_USERNAME</code>, <code>OHCRUD_ADMIN_EMAIL</code> and
+<code>OHCRUD_ADMIN_PASSWORD</code> environment variables.</p>
+<p><code>--status</code> lists applied and pending migrations without creating databases or
+tables. Exit status is zero on success and nonzero on invalid arguments,
+configuration failures, changed history, lock contention or migration failures.</p>
+<p>For the repository's Compose layout, mount the private commands into a one-off PHP
+container and select its existing application mount.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>docker compose run --<span class="hljs-built_in">rm</span> -v <span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>/private:/private:ro&quot;</span> \
+    -e OHCRUD_PUBLIC_PATH=/app php php /private/migrate.php</code></pre>
+    </div>
+<p><code>OHCRUD_PUBLIC_PATH</code> is optional and defaults to <code>../public</code> relative to the
+command. The command never loads the HTTP bootstrap or routes a web request.</p>
+<h2 id="writing-migrations">Writing migrations</h2>
+<p>Use an increasing numeric prefix and a descriptive name, for example
+<code>005-page-index.sql</code> or <code>006-content-update.php</code>. Versions must be unique, including
+across SQL and PHP files. SQL files execute on the configured database and should
+support both engines. For engine-specific operations, a PHP file returns a callable.</p>
+<div class="example">
+        <div class="code-tools"><span>PHP</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$GLOBALS</span>[<span class="hljs-string">&#x27;OHCRUD&#x27;</span>]) == <span class="hljs-literal">false</span>) { <span class="hljs-keyword">die</span>(); }
+
+<span class="hljs-comment">// Add the application schema update using the supplied connection.</span>
+<span class="hljs-keyword">return</span> <span class="hljs-function"><span class="hljs-keyword">function</span> (<span class="hljs-params"><span class="hljs-variable">$db</span>, <span class="hljs-variable">$driver</span></span>) </span>{
+    <span class="hljs-comment">// $driver is &#x27;sqlite&#x27; or &#x27;mysql&#x27;; $db is a PDO connection.</span>
+    <span class="hljs-variable">$db</span>-&gt;<span class="hljs-title function_ invoke__">exec</span>(<span class="hljs-string">&#x27;CREATE TABLE IF NOT EXISTS Labels (ID INTEGER PRIMARY KEY)&#x27;</span>);
+};</code></pre>
+    </div>
+<p>The generic admin editor excludes the <code>Migrations</code> table. Use <code>php private/migrate.php --status</code> to review it.</p>
+<p><code>Migrations</code> records each filename, SHA-256 checksum and completion timestamp only
+after successful execution. Repeat runs skip completed migrations. Never edit or
+remove an applied file. Add another migration instead. The runner refuses changed
+or missing history, duplicate versions, or newly introduced older migrations before
+initializing tables or applying pending work.</p>
+<p>SQLite migration bodies and their history records run in one transaction. MySQL
+DDL implicitly commits, so failed migrations may leave partial schema changes.
+Write MySQL migrations to resume safely, inspect failures, and then rerun. Do not
+commit or roll back the runner's SQLite transaction inside a PHP migration.
+Base table initialization is idempotent but occurs separately from these per-file
+transactions. This command applies forward migrations. It does not implement
+automatic rollback or destructive reset commands.</p>
+<p>Concurrent runs are rejected with a MySQL database advisory lock or a SQLite lock
+file beside the database. Keep the SQLite <code>.migration.lock</code> file in place. Removing
+an active lock file would defeat coordination between processes.</p>
+<p>Migration <code>002-audit-columns.php</code> provisions framework audit columns before normal
+writes. The generic CRUD helper retains its existing handling for custom tables.</p>
+<p>Migration <code>003-passkeys.php</code> creates passkey storage with site-wide sign-in off.
+Migration <code>004-passkey-status.php</code> adds per-key controls. Existing registrations
+stay enabled subject to the site-wide setting. Apply both before enabling sign-in.</p>
+<h2 id="rehearse-an-application-change">Rehearse an application change</h2>
+<p>Suppose <a href="models.html#create-the-schema">the Notes migration</a> is version 005 and the application lists published notes in ID order. Check the largest applied and pending number before choosing 006. For a fresh disposable checkout, save this as <code>private/migrations/006-notes-status.sql</code> only after creating the Notes table.</p>
+<div class="example">
+        <div class="code-tools"><span>SQL</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-keyword">CREATE</span> INDEX idx_notes_status_id <span class="hljs-keyword">ON</span> Notes (STATUS, ID);</code></pre>
+    </div>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>php private/migrate.php --status
+php private/migrate.php
+php private/migrate.php --status
+php private/migrate.php</code></pre>
+    </div>
+<p>Look for <strong>Pending</strong> before the first run, <strong>Applied</strong> afterward and <strong>0 migration(s) applied</strong> on the final run. A version such as <code>006</code> and <code>6</code> counts as the same number. Use digits, a hyphen or underscore, a descriptive name containing letters, digits, underscores or hyphens, and a lowercase <code>.sql</code> or <code>.php</code> extension. Other filenames can be skipped during discovery.</p>
+<p>If a MySQL DDL statement succeeds but the history write fails, the index can already exist. Inspect the target schema and the recorded checksums before retrying. For complex changes, use a PHP migration that inspects driver metadata and verifies any existing object before proceeding. In a shared project, introduce a nullable column first, deploy code that supports both schemas, backfill and verify it, then enforce a stricter constraint in a later version.</p>
+<h2 id="regression-checks">Regression checks</h2>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>python3 private/tests/migrations.py
+python3 private/tests/migrations.py --mysql</code></pre>
+    </div>
+<p>The default test uses a disposable SQLite database. The MySQL variant uses the
+running Compose MariaDB service, creates a uniquely named test database, and drops
+only that database afterward. Neither test loads local application settings.</p>
+<h2 id="source-and-next-steps">Source and next steps</h2>
+<p>The command is <a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/private/migrate.php">private/migrate.php</a>. Ordering, checksums, and locks are implemented in <a href="https://github.com/fellowgeek/ohcrud/blob/2fe40243250729641ab14bf1793f63b2ce491a6d/public/ohcrud/Migrations.php">Migrations.php</a>. Add application tables using the <a href="models.html#create-the-schema">Notes migration example</a>, then follow the <a href="deployment.html#production-deployment">deployment procedure</a>.</p>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="routing.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Routing and requests</b></a>
+<a href="models.html"><span>Next</span>
+                <b>Models and controllers<svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#writing-migrations">Writing migrations</a>
+<a href="#rehearse-an-application-change">Rehearse an application change</a>
+<a href="#regression-checks">Regression checks</a>
+<a href="#source-and-next-steps">Source and next steps</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

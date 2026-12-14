@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ohCRUD 3.0 · A PHP framework with a CMS built in</title>
+    <meta name="description" content="Build database-backed websites, internal tools and APIs in PHP with a Markdown CMS, an admin panel, SQLite or MySQL, and session authentication.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="ohCRUD 3.0 · A PHP framework with a CMS built in">
+    <meta property="og:description" content="Build database-backed websites, internal tools and APIs in PHP with a Markdown CMS, an admin panel, SQLite or MySQL, and session authentication.">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="alternate" type="text/markdown" href="llms.txt">
+    <script src="assets/search-index.js" defer></script>
+    <script src="assets/site.js" defer></script>
+</head>
+<body class="landing" data-base="" data-topic="home">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="index.html" aria-label="ohCRUD 3.0 home">
+        <img src="assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="docs/index.html">Documentation</a>
+<a href="index.html#guides">Guides</a>
+<a href="docs/api.html">API reference</a>
+<a href="docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="docs/index.html">Documentation</a>
+<a href="index.html#guides">Guides</a>
+<a href="docs/api.html">API reference</a>
+<a href="docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <main id="main">
+        <section class="intro">
+            <div class="wrap intro-grid">
+                <div class="intro-copy">
+                    <h1>A PHP framework<br>with a <strong>CMS</strong><br><span class="ribbon">built in.<svg aria-hidden="true" viewBox="0 0 300 26" fill="none" stroke-width="3.4" stroke-linecap="round">
+                            <path stroke="var(--rose)" d="M3 8Q87 -2 167 5T297 4"/>
+                            <path stroke="var(--peach)" d="M3 11Q87 1 167 8T297 7"/>
+                            <path stroke="var(--lemon)" d="M3 14Q87 4 167 11T297 10"/>
+                            <path stroke="var(--mint)" d="M3 17Q87 7 167 14T297 13"/>
+                            <path stroke="var(--sky)" d="M3 20Q87 10 167 17T297 16"/>
+                            <path stroke="var(--lilac)" d="M3 23Q87 13 167 20T297 19"/>
+                        </svg></span></h1>
+                    <p>Build your application in PHP. Give your team an admin panel to manage pages, files, and users from day one.</p>
+                    <div class="actions">
+                        <a class="button" href="#quick-start">Quick start <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+                        <a class="button secondary" href="docs/index.html"><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Read the docs</a>
+                    </div>
+                </div>
+                <svg class="plan" aria-labelledby="plan-title" role="group" viewBox="0 0 749 698" xmlns="http://www.w3.org/2000/svg" fill="#fffefa" stroke="#3f3157" stroke-width="1.5" stroke-linejoin="round">
+    <title id="plan-title">Explore the layers of a CMS page</title>
+    <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#bb91f3" stroke-width=".9"/></pattern>
+        <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#a680cd" stroke="none"/></pattern>
+        <path id="outline" d="M98 196 392 55 602 161 308 302Z"/>
+        <g id="plate">
+            <path d="M98 196v14l210 106v-14Z" fill="var(--left-edge)"/><path d="M308 302v14l294-141v-14Z" fill="var(--right-edge)"/>
+            <use href="#outline"/>
+        </g>
+        <g id="tile">
+            <path d="M0 0v19l85 43V43Z" fill="#98e4c1"/><path d="M85 43v19l85-41V2Z" fill="#4db893"/>
+            <path d="M0 0 85-41 170 2 85 43Z" fill="#f6fff9"/>
+        </g>
+        <g id="dot" fill="currentColor" stroke="#fff" stroke-width="2"><circle r="4.8"/></g>
+        <path id="cross" stroke="#aa90ae" stroke-width="1" d="M-7 0H7M0-7V7"/>
+    </defs>
+    <g><use href="#cross" x="50" y="48"/><use href="#cross" x="686" y="48"/><use href="#cross" x="50" y="648"/><use href="#cross" x="686" y="648"/></g>
+    <a class="part theme-layer" href="docs/themes.html" aria-label="Theme layouts">
+        <g transform="translate(0 311)">
+            <use href="#outline" y="36" fill="url(#hatch)" stroke="#ad86d8" stroke-width="1"/>
+            <use href="#plate"/>
+            <g transform="matrix(.92 -.44 .84 .425 98 196)">
+                <rect x="10" y="10" width="300" height="230" fill="#f4eaff" stroke-width="1.7"/>
+                <rect x="18" y="18" width="284" height="214" fill="url(#dots)" stroke-dasharray="6 4"/>
+                <rect x="30" y="30" width="260" height="29" fill="#b890f9"/>
+                <rect x="30" y="70" width="72" height="103" fill="#ffa8c6"/>
+                <rect x="112" y="70" width="178" height="103" fill="url(#hatch)"/>
+                <rect x="30" y="183" width="260" height="37" fill="#ffd7a7"/>
+                <path d="M30 0v250M290 0v250M0 30h320M0 220h320" fill="none" stroke-dasharray="4 5" stroke-width=".95"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M485 524 547 568h97"/><use href="#dot" x="485" y="524"/><rect x="548" y="536" width="77" height="30" rx="4"/><text x="559" y="557">Theme</text>
+        </g>
+    </a>
+    <g pointer-events="none" fill="none" stroke="#8a7398" stroke-width="1.15" stroke-dasharray="5 6">
+        <path d="M98 196v311M602 161v311M308 302v311M392 55v311"/>
+        <use href="#outline" y="176"/>
+    </g>
+    <a class="part component-layer" href="docs/components.html" aria-label="Components and views">
+        <g transform="translate(111 348)">
+            <path d="M0 0v19l88 44V44Z" fill="#99e7c7"/><path d="M88 44v19L368-71v-19Z" fill="#328a77"/>
+            <path d="M0 0 280-134 368-90 88 44Z" fill="#79dcb6"/>
+            <g transform="matrix(.92 -.44 .84 .425 0 0)" fill="#214b4d" stroke="none">
+                <path d="M19 20h107v10H19Zm0 21h139v5H19Zm0 12h102v5H19Z"/><path d="M19 67h54v17H19Z" fill="#fff5a4"/>
+                <path d="M183 84 225 18 285 84Z" fill="#4e81b1"/><path d="M220 84 258 39 291 84Z" fill="#fff6c7"/>
+                <circle cx="272" cy="23" r="11" fill="#ffe182"/>
+            </g>
+        </g>
+        <g transform="translate(215 399)">
+            <use href="#tile"/><use href="#tile" x="98" y="-47"/><use href="#tile" x="196" y="-94"/>
+            <g transform="matrix(.92 -.44 .84 .425 0 0)" fill="#365773" stroke="none">
+                <rect x="16" y="17" width="61" height="43" fill="#ffe39f"/><path d="M16 60 35 27 51 49 61 39 77 60Z" fill="#e87882"/><circle cx="61" cy="29" r="7" fill="white"/>
+                <path d="M16 68h61v6H16Zm108-46h57v12h-57Zm0 21h57v6h-57Zm0 13h57v6h-57Zm0 13h39v6h-39Z" fill="#4971a0"/>
+                <circle cx="260" cy="50" r="31" fill="#9865dc"/><path d="M251 33v34l25-17Z" fill="white"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M547 317 591 278h123"/><use href="#dot" x="547" y="317"/><rect x="596" y="246" width="118" height="30" rx="4"/><text x="608" y="267">Components</text>
+        </g>
+    </a>
+    <g stroke="#75688f" stroke-width="1" fill="none" stroke-dasharray="4 6"><path d="M215 399v-129m170 131V272m-85 170V305m196 43V208m85 99V169"/></g>
+    <a class="part page-layer" href="docs/pages.html" aria-label="CMS pages">
+        <use href="#plate"/>
+        <g transform="matrix(.92 -.44 .84 .425 98 196)">
+            <path d="M0 28h320" fill="none"/>
+            <g fill="#453657" stroke="none">
+                <circle cx="14" cy="14" r="4.5" fill="#f06578"/><circle cx="27" cy="14" r="4" fill="#ffc14a"/><circle cx="40" cy="14" r="4" fill="#57bf94"/>
+                <rect x="76" y="9" width="171" height="10" rx="5" fill="#f2e7ee"/>
+                <path d="M289 9h16v3h-16Zm0 6h16v3h-16Z"/>
+                <path d="M17 46h46v11H17Z" fill="#7651bc"/><path d="M185 48h29v6h-29Zm41 0h29v6h-29Z"/><path d="M266 42h36v18h-36Z" fill="#ff8668"/>
+                <rect x="17" y="74" width="285" height="97" fill="#c4ecff"/>
+                <circle cx="270" cy="96" r="14" fill="#ffc348"/>
+                <path d="M148 171 221 85 295 171Z" fill="#77c9a6"/><path d="M190 171 255 119 302 155v16Z" fill="#459e89"/><path d="M145 171 182 132 234 171Z" fill="#b694e8"/>
+                <path d="M30 95h101v13H30Zm0 25h114v5H30Zm0 11h90v5H30Z" fill="#3c365f"/>
+                <rect x="30" y="145" width="49" height="16" rx="3" fill="#f8757a"/>
+                <path d="M17 186h87v47H17Z" fill="#ffd1df"/>
+                <path d="M116 186h87v47h-87Z" fill="#ffea9e"/>
+                <path d="M215 186h87v47h-87Z" fill="#d9c6fb"/>
+                <path d="M25 194h49v7H25Zm99 0h49v7h-49Zm99 0h49v7h-49Z"/>
+                <path d="M25 209h70v4H25Zm0 9h51v4H25Zm99-9h70v4h-70Zm0 9h51v4h-51Zm99-9h70v4h-70Zm0 9h51v4h-51Z" fill="#847191"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M507 132 562 87h101"/><use href="#dot" x="507" y="132"/><rect x="554" y="55" width="93" height="30" rx="4"/><text x="564" y="76">CMS page</text>
+        </g>
+    </a>
+</svg>
+
+            </div>
+        </section>
+        <nav class="explore" aria-label="Explore the framework">
+            <div class="wrap">
+                <h2>Explore the framework</h2>
+                <a href="docs/routing.html">Routing <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+<a href="docs/database.html">Database <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+<a href="docs/authentication.html">Authentication <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+<a href="docs/pages.html">Content management <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+<a href="docs/components.html">Components <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+            </div>
+        </nav>
+        <section class="wrap tour" data-topic="publish" id="admin" aria-labelledby="tour-title">
+        <h2 id="tour-title">Inside the <span>admin panel</span></h2>
+        <div class="tour-controls" role="group" aria-label="Admin examples">
+            <button type="button" aria-controls="editor" aria-pressed="true"><svg aria-hidden="true" class="lucide lucide-pen-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> </svg>Page editor</button>
+<button type="button" aria-controls="tables" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-table-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /> </svg>Table browser</button>
+<button type="button" aria-controls="settings" aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-settings-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg>Site settings</button>
+        </div>
+        <div class="tour-panel" id="editor">
+            <div>
+                <h3>Page editor</h3>
+                <p>Write a page in Markdown, add a reusable component and choose a theme. Save a draft before publishing it.</p>
+                <a class="inline-link" href="docs/publish.html">Publish a page <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+            </div>
+            <figure>
+                <a href="assets/editor.png" aria-label="Open full-size Page editor screenshot">
+                    <img width="1060" height="650" loading="lazy" src="assets/editor.png" alt="Studio hours in the Markdown editor">
+                </a>
+                <figcaption>ohCRUD 3.0 · Sample installation</figcaption>
+            </figure>
+        </div>
+<div class="tour-panel" id="tables">
+            <div>
+                <h3>Table browser</h3>
+                <p>Browse records, choose the columns you need and edit a row. The admin panel builds its controls from your database schema.</p>
+                <a class="inline-link" href="docs/admin.html">Explore admin tools <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+            </div>
+            <figure>
+                <a href="assets/tables.png" aria-label="Open full-size Table browser screenshot">
+                    <img width="1060" height="650" loading="lazy" src="assets/tables.png" alt="The Pages table with example studio records">
+                </a>
+                <figcaption>ohCRUD 3.0 · Sample installation</figcaption>
+            </figure>
+        </div>
+<div class="tour-panel" id="settings">
+            <div>
+                <h3>Site settings</h3>
+                <p>Manage logging, caching and asset minification. On an HTTPS site, you can also enable passkey sign-in.</p>
+                <a class="inline-link" href="docs/admin.html#site-settings">Configure the site <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+            </div>
+            <figure>
+                <a href="assets/settings.png" aria-label="Open full-size Site settings screenshot">
+                    <img width="1060" height="650" loading="lazy" src="assets/settings.png" alt="Passkey and logging controls in the settings panel">
+                </a>
+                <figcaption>ohCRUD 3.0 · Sample installation</figcaption>
+            </figure>
+        </div>
+    </section>
+        <section id="quick-start" class="quick" data-topic="index">
+        <div class="wrap">
+            <div>
+                <h2>Run ohCRUD locally</h2>
+                <p>Start a new SQLite project on macOS or Linux with PHP 8.2+, Composer, Git, Bash and OpenSSL. Check the <a href="docs/installation.html#prerequisites">required PHP extensions</a> first.</p>
+                <p>Replace the example email. The installer prints a temporary password. Open <code>http://127.0.0.1:8000/login/</code> and change it after signing in.</p>
+                <a class="inline-link" href="docs/installation.html">Full installation guide <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+                <a class="inline-link" href="docs/compose.html">Use Docker Compose <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+            </div>
+            <div class="example">
+        <div class="code-tools"><span>Terminal</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/<wbr>fellowgeek/ohcrud.git
+<span class="hljs-built_in">cd</span> ohcrud
+php private/setup-local.php
+composer --working-dir=public install
+composer --working-dir=public check-platform-reqs
+./private/create-admin.sh admin admin@example.com
+php -S 127.0.0.1:8000 -t public private/dev-router.php</code></pre>
+    </div>
+
+        </div>
+    </section>
+        <section class="wrap directory" id="guides">
+        <div>
+            <h2>Framework guides</h2>
+            <p>Follow a build from setup to deployment, or go straight to a method or setting.</p>
+            <a class="inline-link" href="docs/index.html">Documentation overview <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+        </div>
+        <div class="guide-list">
+            <details data-topic="index" open>
+                <summary><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg> Getting started <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/index.html">Overview <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/installation.html">Installation <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/development.html">Local development <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/compose.html">HTTPS with Docker Compose <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/configuration.html">Configuration <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/upgrade.html">What’s new in 3.0 <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+<details data-topic="publish">
+                <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg> CMS and admin <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/publish.html">Publish your first page <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/pages.html">CMS pages <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/admin.html">Admin tools <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/components.html">Components and views <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/themes.html">Themes and layouts <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/media.html">Files and images <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+<details data-topic="quickstart">
+                <summary><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg> Application code <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/quickstart.html">Your first page and API <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/architecture.html">Request lifecycle <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/routing.html">Routing and requests <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/migrations.html">Migrations <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/models.html">Models and controllers <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/notebook.html">Show a record on a page <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/authentication.html">Authentication and passkeys <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/clients.html">Browser requests <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+<details data-topic="deployment">
+                <summary><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg> Deployment <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/deployment.html">Server deployment <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/testing.html">Testing <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/troubleshooting.html">Troubleshooting <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+<details data-topic="api">
+                <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Reference <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/api.html">API reference <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/admin-api.html">Admin API <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/core.html">Core reference <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/database.html">Database reference <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a><a href="docs/style.html">Coding conventions <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+<details data-topic="agents">
+                <summary><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg> For agents <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <div><a href="docs/agents.html">Guide for coding agents <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div>
+            </details>
+        </div>
+    </section>
+    <section class="agents" data-topic="agents">
+        <div class="wrap">
+            <div>
+                <h2>Working with a coding agent?</h2>
+                <p>Give it the task guide, a single Markdown chapter or the full ohCRUD 3.0 manual.</p>
+            </div>
+            <div class="actions">
+                <a class="button" href="docs/agents.html">Agent guide <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+                <a class="button secondary" href="llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> Full text</a>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="index.html" aria-label="ohCRUD 3.0 home">
+        <img src="assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="docs/upgrade.html">Release notes</a>
+                <a href="docs/agents.html">Agent guide</a>
+                <a href="llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>

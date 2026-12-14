@@ -1,0 +1,89 @@
+<svg class="plan" aria-labelledby="plan-title" role="group" viewBox="0 0 749 698" xmlns="http://www.w3.org/2000/svg" fill="#fffefa" stroke="#3f3157" stroke-width="1.5" stroke-linejoin="round">
+    <title id="plan-title">Explore the layers of a CMS page</title>
+    <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#bb91f3" stroke-width=".9"/></pattern>
+        <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#a680cd" stroke="none"/></pattern>
+        <path id="outline" d="M98 196 392 55 602 161 308 302Z"/>
+        <g id="plate">
+            <path d="M98 196v14l210 106v-14Z" fill="var(--left-edge)"/><path d="M308 302v14l294-141v-14Z" fill="var(--right-edge)"/>
+            <use href="#outline"/>
+        </g>
+        <g id="tile">
+            <path d="M0 0v19l85 43V43Z" fill="#98e4c1"/><path d="M85 43v19l85-41V2Z" fill="#4db893"/>
+            <path d="M0 0 85-41 170 2 85 43Z" fill="#f6fff9"/>
+        </g>
+        <g id="dot" fill="currentColor" stroke="#fff" stroke-width="2"><circle r="4.8"/></g>
+        <path id="cross" stroke="#aa90ae" stroke-width="1" d="M-7 0H7M0-7V7"/>
+    </defs>
+    <g><use href="#cross" x="50" y="48"/><use href="#cross" x="686" y="48"/><use href="#cross" x="50" y="648"/><use href="#cross" x="686" y="648"/></g>
+    <a class="part theme-layer" href="docs/themes.html" aria-label="Theme layouts">
+        <g transform="translate(0 311)">
+            <use href="#outline" y="36" fill="url(#hatch)" stroke="#ad86d8" stroke-width="1"/>
+            <use href="#plate"/>
+            <g transform="matrix(.92 -.44 .84 .425 98 196)">
+                <rect x="10" y="10" width="300" height="230" fill="#f4eaff" stroke-width="1.7"/>
+                <rect x="18" y="18" width="284" height="214" fill="url(#dots)" stroke-dasharray="6 4"/>
+                <rect x="30" y="30" width="260" height="29" fill="#b890f9"/>
+                <rect x="30" y="70" width="72" height="103" fill="#ffa8c6"/>
+                <rect x="112" y="70" width="178" height="103" fill="url(#hatch)"/>
+                <rect x="30" y="183" width="260" height="37" fill="#ffd7a7"/>
+                <path d="M30 0v250M290 0v250M0 30h320M0 220h320" fill="none" stroke-dasharray="4 5" stroke-width=".95"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M485 524 547 568h97"/><use href="#dot" x="485" y="524"/><rect x="548" y="536" width="77" height="30" rx="4"/><text x="559" y="557">Theme</text>
+        </g>
+    </a>
+    <g pointer-events="none" fill="none" stroke="#8a7398" stroke-width="1.15" stroke-dasharray="5 6">
+        <path d="M98 196v311M602 161v311M308 302v311M392 55v311"/>
+        <use href="#outline" y="176"/>
+    </g>
+    <a class="part component-layer" href="docs/components.html" aria-label="Components and views">
+        <g transform="translate(111 348)">
+            <path d="M0 0v19l88 44V44Z" fill="#99e7c7"/><path d="M88 44v19L368-71v-19Z" fill="#328a77"/>
+            <path d="M0 0 280-134 368-90 88 44Z" fill="#79dcb6"/>
+            <g transform="matrix(.92 -.44 .84 .425 0 0)" fill="#214b4d" stroke="none">
+                <path d="M19 20h107v10H19Zm0 21h139v5H19Zm0 12h102v5H19Z"/><path d="M19 67h54v17H19Z" fill="#fff5a4"/>
+                <path d="M183 84 225 18 285 84Z" fill="#4e81b1"/><path d="M220 84 258 39 291 84Z" fill="#fff6c7"/>
+                <circle cx="272" cy="23" r="11" fill="#ffe182"/>
+            </g>
+        </g>
+        <g transform="translate(215 399)">
+            <use href="#tile"/><use href="#tile" x="98" y="-47"/><use href="#tile" x="196" y="-94"/>
+            <g transform="matrix(.92 -.44 .84 .425 0 0)" fill="#365773" stroke="none">
+                <rect x="16" y="17" width="61" height="43" fill="#ffe39f"/><path d="M16 60 35 27 51 49 61 39 77 60Z" fill="#e87882"/><circle cx="61" cy="29" r="7" fill="white"/>
+                <path d="M16 68h61v6H16Zm108-46h57v12h-57Zm0 21h57v6h-57Zm0 13h57v6h-57Zm0 13h39v6h-39Z" fill="#4971a0"/>
+                <circle cx="260" cy="50" r="31" fill="#9865dc"/><path d="M251 33v34l25-17Z" fill="white"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M547 317 591 278h123"/><use href="#dot" x="547" y="317"/><rect x="596" y="246" width="118" height="30" rx="4"/><text x="608" y="267">Components</text>
+        </g>
+    </a>
+    <g stroke="#75688f" stroke-width="1" fill="none" stroke-dasharray="4 6"><path d="M215 399v-129m170 131V272m-85 170V305m196 43V208m85 99V169"/></g>
+    <a class="part page-layer" href="docs/pages.html" aria-label="CMS pages">
+        <use href="#plate"/>
+        <g transform="matrix(.92 -.44 .84 .425 98 196)">
+            <path d="M0 28h320" fill="none"/>
+            <g fill="#453657" stroke="none">
+                <circle cx="14" cy="14" r="4.5" fill="#f06578"/><circle cx="27" cy="14" r="4" fill="#ffc14a"/><circle cx="40" cy="14" r="4" fill="#57bf94"/>
+                <rect x="76" y="9" width="171" height="10" rx="5" fill="#f2e7ee"/>
+                <path d="M289 9h16v3h-16Zm0 6h16v3h-16Z"/>
+                <path d="M17 46h46v11H17Z" fill="#7651bc"/><path d="M185 48h29v6h-29Zm41 0h29v6h-29Z"/><path d="M266 42h36v18h-36Z" fill="#ff8668"/>
+                <rect x="17" y="74" width="285" height="97" fill="#c4ecff"/>
+                <circle cx="270" cy="96" r="14" fill="#ffc348"/>
+                <path d="M148 171 221 85 295 171Z" fill="#77c9a6"/><path d="M190 171 255 119 302 155v16Z" fill="#459e89"/><path d="M145 171 182 132 234 171Z" fill="#b694e8"/>
+                <path d="M30 95h101v13H30Zm0 25h114v5H30Zm0 11h90v5H30Z" fill="#3c365f"/>
+                <rect x="30" y="145" width="49" height="16" rx="3" fill="#f8757a"/>
+                <path d="M17 186h87v47H17Z" fill="#ffd1df"/>
+                <path d="M116 186h87v47h-87Z" fill="#ffea9e"/>
+                <path d="M215 186h87v47h-87Z" fill="#d9c6fb"/>
+                <path d="M25 194h49v7H25Zm99 0h49v7h-49Zm99 0h49v7h-49Z"/>
+                <path d="M25 209h70v4H25Zm0 9h51v4H25Zm99-9h70v4h-70Zm0 9h51v4h-51Zm99-9h70v4h-70Zm0 9h51v4h-51Z" fill="#847191"/>
+            </g>
+        </g>
+        <g class="leader">
+            <path d="M507 132 562 87h101"/><use href="#dot" x="507" y="132"/><rect x="554" y="55" width="93" height="30" rx="4"/><text x="564" y="76">CMS page</text>
+        </g>
+    </a>
+</svg>

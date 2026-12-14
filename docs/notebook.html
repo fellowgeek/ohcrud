@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Show a record on a page · ohCRUD 3.0</title>
+    <meta name="description" content="Reuse the Notes model in a styled component on a CMS page.">
+    <meta name="theme-color" content="#fffcf6">
+    <meta property="og:title" content="Show a record on a page · ohCRUD 3.0">
+    <meta property="og:description" content="Reuse the Notes model in a styled component on a CMS page.">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="alternate" type="text/markdown" href="../guide/notebook.md">
+    <script src="../assets/search-index.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+</head>
+<body class="docs" data-base="../" data-topic="quickstart">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="mast">
+        <div class="wrap mast-inner">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav class="full-nav" aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            <button type="button" class="search-trigger js-only" aria-label="Search documentation" aria-haspopup="dialog">
+                <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Search docs</span><kbd>Ctrl K</kbd>
+            </button>
+            <details class="compact-nav">
+                <summary aria-label="Site navigation"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></summary>
+                <nav aria-label="Main"><a href="../docs/index.html">Documentation</a>
+<a href="../index.html#guides">Guides</a>
+<a href="../docs/api.html">API reference</a>
+<a href="../docs/agents.html">For agents</a>
+<a href="https://github.com/fellowgeek/ohcrud">GitHub<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></nav>
+            </details>
+        </div>
+    </header>
+    <div class="doc-frame">
+        <details class="chapters" open>
+        <summary><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> Documentation <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+        <nav aria-label="Chapters">
+            <section data-topic="index">
+                <h2><svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg>Getting started</h2>
+                <a href="index.html">Overview</a>
+<a href="installation.html">Installation</a>
+<a href="development.html">Local development</a>
+<a href="compose.html">HTTPS with Docker Compose</a>
+<a href="configuration.html">Configuration</a>
+<a href="upgrade.html">What’s new in 3.0</a>
+            </section>
+<section data-topic="publish">
+                <h2><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>CMS and admin</h2>
+                <a href="publish.html">Publish your first page</a>
+<a href="pages.html">CMS pages</a>
+<a href="admin.html">Admin tools</a>
+<a href="components.html">Components and views</a>
+<a href="themes.html">Themes and layouts</a>
+<a href="media.html">Files and images</a>
+            </section>
+<section data-topic="quickstart">
+                <h2><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>Application code</h2>
+                <a href="quickstart.html">Your first page and API</a>
+<a href="architecture.html">Request lifecycle</a>
+<a href="routing.html">Routing and requests</a>
+<a href="migrations.html">Migrations</a>
+<a href="models.html">Models and controllers</a>
+<a href="notebook.html" aria-current="page">Show a record on a page</a>
+<a href="authentication.html">Authentication and passkeys</a>
+<a href="clients.html">Browser requests</a>
+            </section>
+<section data-topic="deployment">
+                <h2><svg aria-hidden="true" class="lucide lucide-server" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg>Deployment</h2>
+                <a href="deployment.html">Server deployment</a>
+<a href="testing.html">Testing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+            </section>
+<section data-topic="api">
+                <h2><svg aria-hidden="true" class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Reference</h2>
+                <a href="api.html">API reference</a>
+<a href="admin-api.html">Admin API</a>
+<a href="core.html">Core reference</a>
+<a href="database.html">Database reference</a>
+<a href="style.html">Coding conventions</a>
+            </section>
+<section data-topic="agents">
+                <h2><svg aria-hidden="true" class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg>For agents</h2>
+                <a href="agents.html">Guide for coding agents</a>
+            </section>
+            <a class="bundle" href="../llms-full.txt" download><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> All guides as text</a>
+        </nav>
+    </details>
+        <main id="main" class="article">
+            <div class="page-tools">
+                <a href="../guide/notebook.md" download><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg> Markdown</a>
+                <button type="button" class="copy js-only" data-copy="page" data-file="../guide/notebook.md"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy page</span></button>
+            </div>
+            <h1><span>Show a record on a page</span></h1>
+            <details class="compact-sections">
+                <summary>On this page <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary>
+                <nav aria-label="In this article"><a href="#prepare-a-note">Prepare a note</a>
+<a href="#read-through-the-model">Read through the model</a>
+<a href="#add-the-view-and-styles">Add the view and styles</a>
+<a href="#place-it-in-the-cms">Place it in the CMS</a>
+<a href="#check-the-boundaries">Check the boundaries</a></nav>
+            </details>
+            <article><p>Connect the <a href="models.html">Notes model</a> to a reusable CMS component. You’ll reuse the same publication rule as the public API, render the title safely, and attach a stylesheet only to pages that include the component.</p>
+<h2 id="prepare-a-note">Prepare a note</h2>
+<p>Finish the Notes tutorial first. You need its migration, <code>mNotes::findPublished()</code>, a running site and one public note. Use the ID returned by <code>/notes/add/</code>. The example below uses <code>1</code>. Confirm that <code>/notes/show/?id=1</code> returns a title before debugging the CMS.</p>
+<p>Create the component directories from the framework root.</p>
+<div class="example">
+        <div class="code-tools"><span>SH</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-built_in">mkdir</span> -p public/app/components/Note/views public/app/components/Note/css</code></pre>
+    </div>
+<h2 id="read-through-the-model">Read through the model</h2>
+<p>Create <code>public/app/components/Note/Note.php</code>. Marker parameters are strings. Reject an invalid ID before querying. Keep the distinction between a failed query and a row the reader cannot see.</p>
+<div class="example">
+        <div class="code-tools"><span>PHP</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">namespace</span> <span class="hljs-title class_">app</span>\<span class="hljs-title class_">components</span>\<span class="hljs-title class_">Note</span>;
+
+<span class="hljs-comment">// Prevent direct access to this class.</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$GLOBALS</span>[<span class="hljs-string">&#x27;OHCRUD&#x27;</span>]) == <span class="hljs-literal">false</span>) { <span class="hljs-keyword">die</span>(); }
+
+<span class="hljs-comment">// Render one public note on the current CMS page.</span>
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Note</span> <span class="hljs-keyword">extends</span> \<span class="hljs-title">app</span>\<span class="hljs-title">components</span>\<span class="hljs-title">Component</span> </span>{
+
+    <span class="hljs-comment">// Reuse the model&#x27;s publication rule without calling the HTTP controller.</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">output</span>(<span class="hljs-params"><span class="hljs-variable">$parameters</span> = []</span>) </span>{
+        <span class="hljs-variable">$id</span> = <span class="hljs-title function_ invoke__">filter_var</span>(<span class="hljs-variable">$parameters</span>[<span class="hljs-string">&#x27;id&#x27;</span>] ?? <span class="hljs-literal">null</span>, FILTER_VALIDATE_INT);
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable">$id</span> === <span class="hljs-literal">false</span> || <span class="hljs-variable">$id</span> &lt; <span class="hljs-number">1</span>) {
+            <span class="hljs-variable language_">$this</span>-&gt;content-&gt;html = <span class="hljs-string">&#x27;&#x27;</span>;
+            <span class="hljs-keyword">return</span>;
+        }
+
+        <span class="hljs-variable">$notes</span> = <span class="hljs-keyword">new</span> \app\models\<span class="hljs-title function_ invoke__">mNotes</span>();
+        <span class="hljs-variable">$note</span> = <span class="hljs-variable">$notes</span>-&gt;<span class="hljs-title function_ invoke__">findPublished</span>(<span class="hljs-variable">$id</span>);
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable">$notes</span>-&gt;success === <span class="hljs-literal">false</span>) {
+            <span class="hljs-variable language_">$this</span>-&gt;content-&gt;html = <span class="hljs-string">&#x27;&lt;p&gt;Notes are temporarily unavailable.&lt;/p&gt;&#x27;</span>;
+            <span class="hljs-keyword">return</span>;
+        }
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable">$note</span> === <span class="hljs-literal">false</span>) {
+            <span class="hljs-variable language_">$this</span>-&gt;content-&gt;html = <span class="hljs-string">&#x27;&#x27;</span>;
+            <span class="hljs-keyword">return</span>;
+        }
+
+        <span class="hljs-comment">// Hand only the display value to the local template.</span>
+        <span class="hljs-variable language_">$this</span>-&gt;variables = [<span class="hljs-string">&#x27;title&#x27;</span> =&gt; <span class="hljs-variable">$note</span>-&gt;TITLE];
+        <span class="hljs-variable language_">$this</span>-&gt;<span class="hljs-title function_ invoke__">includeCSSFile</span>(<span class="hljs-string">&#x27;/app/components/Note/css/note.css&#x27;</span>, <span class="hljs-number">20</span>);
+        <span class="hljs-variable language_">$this</span>-&gt;content-&gt;html = <span class="hljs-variable language_">$this</span>-&gt;<span class="hljs-title function_ invoke__">loadView</span>(
+            <span class="hljs-string">&#x27;app/components/Note/views/NoteView.phtml&#x27;</span>
+        );
+    }
+}</code></pre>
+    </div>
+<p>The model opens its own connection. One query per marker is reasonable for a single featured note. For a full list, add a query returning multiple rows to the model and loop in one view. A component can appear several times on a page, so it should perform no writes.</p>
+<h2 id="add-the-view-and-styles">Add the view and styles</h2>
+<p>Create <code>public/app/components/Note/views/NoteView.phtml</code>. The title comes from stored user input. Escape it where it becomes HTML.</p>
+<div class="example">
+        <div class="code-tools"><span>PHP</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Prevent direct access to this template.</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$GLOBALS</span>[<span class="hljs-string">&#x27;OHCRUD&#x27;</span>]) == <span class="hljs-literal">false</span>) { <span class="hljs-keyword">die</span>(); }
+<span class="hljs-meta">?&gt;</span>
+&lt;aside <span class="hljs-class"><span class="hljs-keyword">class</span>=&quot;<span class="hljs-title">featured</span>-<span class="hljs-title">note</span>&quot;&gt;
+    &lt;<span class="hljs-title">strong</span>&gt;<span class="hljs-title">Studio</span> <span class="hljs-title">update</span>&lt;/<span class="hljs-title">strong</span>&gt;
+    &lt;<span class="hljs-title">p</span>&gt;&lt;?<span class="hljs-title">php</span> <span class="hljs-title">print</span>($<span class="hljs-title">this</span>-&gt;<span class="hljs-title">escapeHTML</span>($<span class="hljs-title">title</span>)); ?&gt;&lt;/<span class="hljs-title">p</span>&gt;
+&lt;/<span class="hljs-title">aside</span>&gt;</span></code></pre>
+    </div>
+<p>Save the following in <code>public/app/components/Note/css/note.css</code>. Scope the rules to this component so they leave the rest of the theme alone.</p>
+<div class="example">
+        <div class="code-tools"><span>CSS</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code><span class="hljs-selector-class">.featured-note</span> {
+    <span class="hljs-attribute">margin-block</span>: <span class="hljs-number">1.5rem</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">1rem</span>;
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid currentColor;
+}
+
+<span class="hljs-selector-class">.featured-note</span> <span class="hljs-selector-tag">p</span> {
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">0</span>;
+}</code></pre>
+    </div>
+<h2 id="place-it-in-the-cms">Place it in the CMS</h2>
+<p>On the <a href="publish.html">Studio hours page</a>, open <code>/studio/?action=edit</code>. Put the marker on its own line, leaving blank lines around it. Replace <code>1</code> with your actual ID. Save as Published.</p>
+<div class="example">
+        <div class="code-tools"><span>TEXT</span>
+            <button type="button" class="copy js-only" data-copy="code"><svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg><span>Copy</span></button>
+        </div>
+        <pre tabindex="0"><code>[[Note/Note|id=1]]</code></pre>
+    </div>
+<p>In a private window, visit <code>/studio/</code>. The saved title should appear below <strong>Studio update</strong>. View the HTML and look for the stylesheet, or a bundle if minification is enabled. The theme needs both <code>{{CMS:CONTENT}}</code> and <code>{{CMS:STYLESHEET}}</code>.</p>
+<h2 id="check-the-boundaries">Check the boundaries</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Try this in a test installation</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replace the ID with <code>abc</code></td>
+<td>The component emits no content. Other page text remains visible.</td>
+</tr>
+<tr>
+<td>Request an ID that does not exist</td>
+<td>The API returns 404. The page omits that component.</td>
+</tr>
+<tr>
+<td>Set the note’s <code>STATUS</code> to 0 in a disposable database</td>
+<td>Both the anonymous API and the component stop returning the title.</td>
+</tr>
+<tr>
+<td>Create a note titled <code>A &amp; B &lt; C</code></td>
+<td>The page displays the literal title. The HTML source contains escaped characters.</td>
+</tr>
+<tr>
+<td>Include the same marker twice</td>
+<td>Two notes render, but the CSS path is collected once.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For private records, check the user before loading data and include the owner or tenant in the query. Restricting only the containing page would still leave other pages free to call the installed component. Review the <a href="components.html#data-and-authorization">authorization rules</a>.</p>
+</article>
+            <nav class="neighbors" aria-label="Adjacent chapters">
+        <a href="models.html"><span>Previous</span>
+                <b><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>Models and controllers</b></a>
+<a href="authentication.html"><span>Next</span>
+                <b>Authentication and passkeys<svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></b></a>
+    </nav>
+        </main>
+        <aside class="outline">
+            <nav aria-label="On this page">
+                <h2>On this page</h2>
+                <a href="#prepare-a-note">Prepare a note</a>
+<a href="#read-through-the-model">Read through the model</a>
+<a href="#add-the-view-and-styles">Add the view and styles</a>
+<a href="#place-it-in-the-cms">Place it in the CMS</a>
+<a href="#check-the-boundaries">Check the boundaries</a>
+            </nav>
+            <a href="#main" class="to-top"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg> Back to top</a>
+        </aside>
+    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="ohCRUD 3.0 home">
+        <img src="../assets/logo.svg" width="40" height="40" alt="">ohCRUD <span>3.0</span>
+    </a>
+            <nav aria-label="Footer">
+                <a href="../docs/upgrade.html">Release notes</a>
+                <a href="../docs/agents.html">Agent guide</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://github.com/fellowgeek/ohcrud/blob/master/LICENSE">MIT license</a>
+                <a href="https://github.com/fellowgeek/ohcrud">GitHub <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            </nav>
+        </div>
+    </footer>
+    <dialog class="search-box" aria-label="Search documentation">
+        <div class="search-row">
+            <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>
+            <input type="search" id="query" aria-label="Search documentation" placeholder="Search guides, methods and routes" autocomplete="off" autofocus>
+            <button type="button" class="close-search" aria-label="Close search"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        <p class="result-status" role="status"></p>
+        <ul id="results"></ul>
+        <div class="search-help"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+    <div id="notice" role="status"></div>
+</body>
+</html>
