@@ -2,6 +2,28 @@
   Global Styles
 */
 
+:root {
+    --admin-accent: color-mix(in srgb, var(--f7-theme-color) 78%, var(--f7-text-color));
+}
+
+/* Highlight the active field's label in forms, popups and generated table rows. */
+.item-content:not(.item-link):focus-within > .item-inner > .item-title,
+.data-table-rows-select:focus-within,
+:is(.data-table:has(.CodeMirror:focus-within)) .data-table-title {
+    color: var(--admin-accent);
+    font-weight: 600;
+}
+
+/* Keep Framework7's custom controls visible and their native inputs in the tab order. */
+.list .toggle input[type="checkbox"],
+.list label.item-checkbox input[type="checkbox"] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
 /* Fix for the iOS list dividers */
 .ios .list-dividers-ios .item-inner::after {
     width: calc(100% - 15px);
@@ -297,6 +319,10 @@ input[readonly] {
 /*
 Dark Mode
 */
+.dark {
+    --admin-accent: color-mix(in srgb, var(--f7-theme-color) 55%, var(--f7-text-color));
+}
+
 .dark .page-current {
     background-image: url('../img/patterns/cartographer.png');
 }
