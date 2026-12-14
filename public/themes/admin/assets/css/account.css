@@ -22,7 +22,7 @@
     display: none !important;
 }
 
-.account-shell :is(input, button, a, summary):focus-visible {
+.account-shell :is(button, a, summary):focus-visible {
     outline: 2px solid var(--f7-theme-color);
     outline-offset: -2px;
 }
@@ -62,10 +62,6 @@
 .account-fields .item-content:focus-within {
     border-color: var(--account-accent);
     box-shadow: inset 0 0 0 1px var(--account-accent);
-}
-
-.account-shell .account-fields input:focus-visible {
-    outline: none;
 }
 
 .account-fields .account-icon {
@@ -313,6 +309,18 @@ a.security-identity:hover .chip, a.security-identity:focus-visible .chip {
 
 .method-body .item-content {
     padding-left: 0;
+}
+
+/* Show focus on the label while keeping the Framework7 input rows borderless. */
+.method-body .item-input:focus-within .item-label {
+    color: var(--account-accent);
+    font-weight: 600;
+}
+
+/* Offset the iOS input wrapper's negative bottom margin before the hint. */
+#passwordRules {
+    margin: calc(var(--f7-list-item-padding-vertical) + 4px) 0 0;
+    font-size: var(--f7-input-info-font-size);
 }
 
 /* On wide screens, keep the choices side by side and give the active form a full row. */
