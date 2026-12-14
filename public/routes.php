@@ -32,7 +32,8 @@ define('__OHCRUD_ENDPOINTS__', [
     __OHCRUD_BASE_API_ROUTE__ . '/files/' => 'app\controllers\cFiles',
     '/example/' => 'app\controllers\cExample',
 
-    // Register application controllers here after creating their classes (see docs/quickstart.md).
+    // Register application controllers here after creating their classes.
+    // See https://fellowgeek.github.io/ohcrud/docs/quickstart.html#2-register-the-route
     // '/greeting/' => 'app\controllers\cGreeting',
 ]);
 

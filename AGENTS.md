@@ -20,7 +20,8 @@ repository's coding-style reference and applies to new and modified code.
 | `public/settings.sample.php` | Tracked configuration example |
 | `public/composer.json` | Dependencies and autoloading: `app\`, `ohCRUD\` |
 | `private/` | Server/container configuration and Hurl integration tests |
-| `docs/` | Framework and API documentation |
+| `docs/` | Repository coding style and logo assets |
+| [Framework documentation](https://fellowgeek.github.io/ohcrud/docs/) | Guides and API reference, maintained in [`guide/` on `gh-pages`](https://github.com/fellowgeek/ohcrud/tree/gh-pages/guide) |
 
 ## Required coding conventions
 

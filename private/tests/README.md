@@ -1,6 +1,6 @@
 # Security regression tests
 
-[Documentation](../../docs/DOCUMENTATION.md) · [Deployment and testing](../../docs/deployment-and-testing.md)
+[Documentation](https://fellowgeek.github.io/ohcrud/docs/) · [Testing](https://fellowgeek.github.io/ohcrud/docs/testing.html) · [Server deployment](https://fellowgeek.github.io/ohcrud/docs/deployment.html)
 
 These tests require PHP with PDO SQLite, GD and the installed Composer dependencies,
 Python 3, Node.js, and Hurl. They never load local application settings or use the application database.
@@ -60,7 +60,7 @@ initialization preserves existing counters and replay state on SQLite and MySQL.
 With debug mode off, ordinary requests do not create tables. For installations
 provisioned directly in production, run `php private/migrate.php` in the configured
 application environment before deploying; it provisions framework tables and applies
-the pending [framework migrations](../../docs/Migrations.md), including audit columns and passkey storage. Missing authentication state
+the pending [framework migrations](https://fellowgeek.github.io/ohcrud/docs/migrations.html), including audit columns and passkey storage. Missing authentication state
 fails authentication closed. Do not grant the runtime account additional schema
 privileges just for this migration.
 
@@ -118,5 +118,5 @@ deploying assets with preserved metadata (or clear `public/global/minified/`).
 In-place edits with identical size and timestamps require the same invalidation.
 
 The migration CLI and its isolated SQLite/MySQL checks are documented in
-[Database setup and migrations](../../docs/Migrations.md). The default regression
+[Database setup and migrations](https://fellowgeek.github.io/ohcrud/docs/migrations.html#regression-checks). The default regression
 runner includes the SQLite migration checks; MySQL is an explicit optional run.
