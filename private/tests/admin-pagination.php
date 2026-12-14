@@ -58,3 +58,49 @@ if ($admin->pagination['showing'] !== '0 - 0 of 0' || count($admin->data) !== 0)
     throw new RuntimeException('Cleared log retained records.');
 }
 echo "Table, SQL, empty and deep log pagination passed.\n";
+
+// All formats share the same reverse pagination, including a literal zero at the start of the file.
+$longLine = '    ' . str_repeat('界', 1700);
+$access = '192.0.2.1 - - [10/Oct/2000:13:55:36 -0700] "GET /test HTTP/1.1" 404 42 "-" "Fixture"';
+$lines = [
+    '0',
+    '',
+    $longLine,
+    '{broken',
+    '[12-Dec-2026 12:00:00 UTC] PHP Stack trace:',
+    "invalid \xff byte",
+    '{"id":4,"msg":"custom"}',
+    '[12-Dec-2026 12:00:00 UTC] PHP Fatal error:  Example',
+    '[Sat Dec 12 12:00:00.123456 2026] [core:error] [pid 42] Example',
+    '2026/12/12 12:00:00 [warn] 12#0: Example',
+    '::1 - - [12/Dec/2026:12:00:00 +0000] "POST / HTTP/1.1" 503 -',
+    $access,
+    '{"message":"Saved","level_name":"INFO","channel":"system","context":{"id":7},"extra":{},"datetime":"2026-12-12T12:00:00Z"}',
+];
+file_put_contents($logPath, implode("\r\n", $lines) . "\r\n");
+$request->payload->PAGE = 1;
+$request->payload->LIMIT = 6;
+$admin->getLogData($request);
+[$framework, $combined, $common, $nginx, $apache, $php] = $admin->data;
+if ($admin->pagination['showing'] !== '1 - 6 of 12' || $framework->context->id !== 7 ||
+    $combined->message !== '404 GET /test HTTP/1.1' || $combined->level_name !== 'WARNING' ||
+    $combined->datetime !== '2000-10-10T13:55:36-07:00' || $combined->raw !== $access ||
+    $combined->context['client'] !== '192.0.2.1' || $combined->context['bytes'] !== 42 ||
+    $common->context['status'] !== 503 || $common->context['bytes'] !== null || $common->level_name !== 'ERROR') {
+    throw new RuntimeException('Framework or access log entry lost data.');
+}
+if ($nginx->channel !== 'nginx' || $nginx->level_name !== 'WARNING' || $nginx->message !== '12#0: Example' ||
+    $apache->channel !== 'apache' || $apache->level_name !== 'ERROR' || $apache->message !== '[pid 42] Example' ||
+    $php->channel !== 'php' || $php->level_name !== 'ERROR' || $php->message !== 'Example') {
+    throw new RuntimeException('Server error log was parsed incorrectly.');
+}
+$request->payload->PAGE = 2;
+$admin->getLogData($request);
+if ($admin->pagination['showing'] !== '7 - 12 of 12' || $admin->data[0]->id !== 4 ||
+    json_encode($admin->data) === false || $admin->data[2]->message !== 'Stack trace:' ||
+    $admin->data[2]->level_name !== null || $admin->data[2]->channel !== 'php' ||
+    $admin->data[3]->message !== '{broken' || $admin->data[4]->message !== $longLine ||
+    $admin->data[5]->message !== '0') {
+    throw new RuntimeException('Mixed log pagination dropped or corrupted an entry.');
+}
+echo "Mixed log formats and text fallback passed.\n";

@@ -40,7 +40,11 @@ check($passkeys->manageUserPasskey($userId, $first, 'invalid') === false, 'Unkno
 check($passkeys->manageUserPasskey($userId, [], 'delete') === false, 'Invalid ID accepted.');
 
 // Only sessions for the affected key end. Toggling the key back on must not revive them.
+$settingsFile = __SELF__ . 'settings.php';
+$original = file_get_contents($settingsFile);
 check($passkeys->setEnabled(true), 'Could not enable site policy.');
+$enabledSource = str_replace("define('__OHCRUD_PASSKEY_ENABLED__', false)", "define('__OHCRUD_PASSKEY_ENABLED__', true)", $original);
+check($original !== $enabledSource && file_get_contents($settingsFile) === $enabledSource, 'Unexpected settings edit.');
 $version = (int) $passkeys->settings()->VERSION;
 $active = function ($id, $sessionVersion) use ($db, $userId, $version) {
     $session = (object) ['id' => $id, 'version' => $version, 'sessionVersion' => $sessionVersion];
@@ -55,4 +59,18 @@ check($passkeys->manageUserPasskey($userId, $first, 'delete'), 'Delete failed.')
 check($active($first, 2) === false && count($passkeys->listForUser($userId)) === 1, 'Deleted credential retained.');
 check($passkeys->setEnabled(false) && $active($second, 0) === false, 'Site-wide setting ignored.');
 check($passkeys->manageUserPasskey($userId, $second, 'disable'), 'Admin blocked while site policy is off.');
+check(file_get_contents($settingsFile) === $original, 'Disabling passkeys did not restore the file.');
+
+// A manual configuration change must supersede the database mirror on the next request.
+$db->exec('UPDATE PasskeySettings SET ENABLED = 1 WHERE ID = 1');
+$policy = $passkeys->settings();
+check((int) $policy->ENABLED === 0 && (int) $policy->VERSION === $version + 2, 'File policy ignored.');
+check($active($second, 0) === false, 'Old session revived after a policy change.');
+
+// A computed setting cannot be safely rewritten. Leave the entire batch unchanged.
+$computed = str_replace("define('__OHCRUD_DEBUG_MODE__', false)", "define('__OHCRUD_DEBUG_MODE__', (bool) 0)", $original);
+file_put_contents($settingsFile, $computed);
+check(\ohCRUD\SiteSettings::save($db, ['PASSKEY_ENABLED' => true, 'DEBUG_MODE' => true]) === false, 'Computed value accepted.');
+check(file_get_contents($settingsFile) === $computed && $passkeys->enabled() === false, 'Failed save changed policy.');
+file_put_contents($settingsFile, $original);
 echo "Passkey permissions, credential scope, status changes and session invalidation passed.\n";

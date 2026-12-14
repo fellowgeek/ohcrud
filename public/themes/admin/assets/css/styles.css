@@ -196,6 +196,19 @@ input[readonly] {
     max-width: 500px;
 }
 
+/* Preserve indentation and wrap long requests in the log entry popup. */
+#logDetails pre,
+#logDetails .item-title,
+#logDetails .item-header {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#logDetails li > pre {
+    padding: 12px 16px;
+    margin: 0;
+}
+
 .data-table-row-selected {
     background-color: var(--f7-button-tonal-bg-color) !important;
 }

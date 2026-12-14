@@ -1,0 +1,125 @@
+<?php
+    // Only administrators can view installation details.
+    if (isset($GLOBALS['OHCRUD']) == false) { die(); }
+    if ($this->isAdmin == false) { return; }
+
+    $this->includeJSFile('/themes/admin/assets/js/settings.js');
+    $this->includeCSSFile('/themes/admin/assets/css/settings.css');
+    $writable = \ohCRUD\SiteSettings::writable();
+    $policy = \ohCRUD\Passkeys::policy($this->db);
+    $passkeyEnabled = defined('__OHCRUD_PASSKEY_ENABLED__') ? __OHCRUD_PASSKEY_ENABLED__ : (int) ($policy->ENABLED ?? 0) === 1;
+    $sections = [
+        'Sign-in & account access' => [
+            'PASSKEY_ENABLED' => ['Allow passkey sign-in', 'Turning this off ends passkey sessions. Users keep their enrolled keys.'],
+        ],
+        'Diagnostics & logging' => [
+            'DEBUG_MODE' => ['Debug mode', 'Shows detailed errors and enables automatic schema setup. Use only in development.'],
+            'LOG_ENABLED' => ['Application logging', 'Record application events and errors in the server log.'],
+        ],
+        'Page performance' => [
+            'CACHE_ENABLED' => ['Content caching', 'Reuse rendered Markdown for up to ' . (int) __OHCRUD_CMS_CACHE_DURATION__ . ' seconds.'],
+            'CMS_LAZY_LOAD_IMAGES' => ['Lazy-load images', 'Load images as they approach the visible area of the page.'],
+            'CMS_MINIFY_CSS' => ['Minify CSS', 'Combine and compress stylesheets to reduce download size.'],
+            'CMS_MINIFY_JS' => ['Minify JavaScript', 'Combine and compress scripts to reduce download size.'],
+        ],
+    ];
+
+    // Select public configuration fields explicitly. Never render passwords, usernames or secrets.
+    $database = __OHCRUD_DB_CONFIG__;
+    $connection = ['Driver' => $database['DRIVER']];
+    if ($database['DRIVER'] === 'MYSQL') {
+        $connection['Host'] = $database['MYSQL_HOST'];
+        $connection['Database'] = $database['MYSQL_DB'];
+    } else {
+        $connection['Database file'] = $database['SQLITE_DB'];
+    }
+    $connection['Persistent connection'] = (bool) $database['PERSISTENT_CONNECTION'];
+    $connection['Audit columns'] = __OHCRUD_DB_STAMP__;
+    $protected = [
+        'Database connection' => $connection,
+        'Security & sessions' => [
+            'Passkey origin' => defined('__OHCRUD_PASSKEY_ORIGIN__') == true && __OHCRUD_PASSKEY_ORIGIN__ !== '' ? __OHCRUD_PASSKEY_ORIGIN__ : 'Not configured',
+            'Session lifetime' => __OHCRUD_SESSION_LIFETIME__ . ' seconds',
+            'Secure cookies' => __OHCRUD_SESSION_SECURE_COOKIE__,
+            'Allow raw SQL execution' => __OHCRUD_ADMIN_ENABLE_SQL_EXECUTION__,
+            'Show SQL in debug responses' => __OHCRUD_DEBUG_MODE_SHOW_SQL__,
+        ],
+        'Application & theme' => [
+            'Application name' => __APP__,
+            'API base route' => __OHCRUD_BASE_API_ROUTE__,
+            'Default theme' => __OHCRUD_CMS_DEFAULT_THEME__,
+            'Default layout' => __OHCRUD_CMS_DEFAULT_LAYOUT__,
+            'Admin theme' => __OHCRUD_CMS_ADMIN_THEME__,
+            'Admin layout' => __OHCRUD_CMS_ADMIN_LAYOUT__,
+        ],
+    ];
+?>
+<form id="siteSettings" method="post">
+    <header>
+        <div>
+            <h1>Settings</h1>
+            <div id="settingsMessage" role="status" aria-live="polite">
+                <?= $writable == true ? 'Changes apply site-wide.' : 'Read only. This installation manages settings outside the admin panel.' ?>
+            </div>
+        </div>
+        <button type="submit" class="button button-fill" disabled>Save changes</button>
+    </header>
+
+    <?php foreach ($sections as $heading => $switches) { ?>
+        <section>
+            <h2><?= $heading ?></h2>
+            <div class="list list-strong-ios inset-ios">
+                <?php foreach ($switches as $key => [$title, $description]) {
+                    $enabled = $key === 'PASSKEY_ENABLED' ? $passkeyEnabled : constant('__OHCRUD_' . $key . '__');
+                    $restriction = \ohCRUD\SiteSettings::restriction($key, $policy);
+                ?>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setting-<?= $key ?>"><?= $title ?></label>
+                            <div class="setting-help" id="help-<?= $key ?>">
+                                <?= $description ?>
+                                <?php if ($restriction !== '') { ?>
+                                    <strong><?= $restriction ?></strong>
+                                <?php } ?>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" role="switch" name="<?= $key ?>" id="setting-<?= $key ?>"
+                                aria-describedby="help-<?= $key ?>" <?= $enabled == true ? 'checked' : '' ?>
+                                <?= $writable == false || $restriction !== '' ? 'disabled' : '' ?>>
+                            <span class="toggle-icon"></span>
+                        </label>
+                    </div>
+                <?php } ?>
+            </div>
+            <?php if (isset($switches['PASSKEY_ENABLED']) == true) { ?>
+                <p>Add your own keys in <a class="external" href="/security/">Account security</a> or manage keys in <a class="external" href="/?action=users">Users</a>.</p>
+            <?php } ?>
+        </section>
+    <?php } ?>
+
+    <section>
+        <h2>Deployment settings</h2>
+        <p>Read only. Change these values in settings.php on the server.</p>
+        <div class="list list-strong-ios inset-ios">
+            <?php foreach ($protected as $heading => $values) { ?>
+                <details>
+                    <summary><?= $heading ?><i aria-hidden="true" class="f7-icons">chevron_right</i></summary>
+                    <?php foreach ($values as $title => $value) { ?>
+                        <div class="setting-row">
+                            <span><?= $title ?></span>
+                            <?php if (is_bool($value) == true) { ?>
+                                <label class="toggle">
+                                    <input type="checkbox" role="switch" aria-label="<?= $title ?>" disabled <?= $value === true ? 'checked' : '' ?>>
+                                    <span class="toggle-icon"></span>
+                                </label>
+                            <?php } else { ?>
+                                <span class="setting-value"><?= $this->escapeHTML($value) ?></span>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                </details>
+            <?php } ?>
+        </div>
+    </section>
+</form>

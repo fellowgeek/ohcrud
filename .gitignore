@@ -6,6 +6,7 @@
 composer.phar
 vendor/
 settings.php
+/public/.settings-*.php
 /.env
 
 # IDE/editor configs

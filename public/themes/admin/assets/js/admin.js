@@ -43,6 +43,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof panel === 'undefined' || panel === null) {
         return;
     }
+    // Populate the shared sidebar once, including on Settings and Server Details.
+    loadTableList();
+    loadLogList();
+
     if (panel.opened === true) {
         $$('.panel-left-fab-icon').text('chevron_left');}
     else {
@@ -51,6 +55,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     $$('.panel-left-fab').click(function () {
         panel.toggle();
+    });
+
+    // Keep the current page and unsaved edits in place while clearing the server cache.
+    $$('#btnClearCache').on('click', async function () {
+        if (this.disabled === true) {
+            return;
+        }
+        this.disabled = true;
+        this.textContent = 'CLEARING…';
+        const showResult = async function (response) {
+            const result = await response.json();
+            if (response.ok === false || result.success !== true) {
+                notify({title: 'Cache not cleared', text: result.errors.map(escapeHtml).join('<br/>'), closeOnClick: true});
+                return;
+            }
+            const count = result.data.cleared;
+            const text = count === 0 ? 'The cache was already empty.' : count + (count === 1 ? ' file removed.' : ' files removed.');
+            notify({title: 'Cache cleared', text, closeOnClick: true});
+        };
+        try {
+            await httpRequest(__OHCRUD_BASE_API_ROUTE__ + '/admin/clearCache/', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: {}
+            }, showResult, showResult);
+        } finally {
+            this.textContent = 'CLEAR CACHE';
+            this.disabled = false;
+        }
     });
 
     // Event listener for when the left panel is opened
@@ -179,12 +212,6 @@ $$(document).on('page:init', function (e, pageObject) {
 
         // Load current status
         loadStatus();
-
-        // Load table list
-        loadTableList();
-
-        // Load log list
-        loadLogList();
 
         // Initialize the text editor
         ohCrudEditor = new SimpleMDE({
@@ -408,14 +435,8 @@ $$(document).on('page:init', function (e, pageObject) {
         let btnFileView = $$('#btnFileView');
         let btnTableView = $$('#btnTableView');
 
-        // Load table list
-        loadTableList();
-
         // Load table details
         loadTableDetails(tableName);
-
-        // Load log list
-        loadLogList();
 
         // Handle pagination button events
         btnPageNext.on('click', function () {
@@ -657,12 +678,6 @@ $$(document).on('page:init', function (e, pageObject) {
         let btnRunSQL = $$('#btnRunSQL');
         let btnExportCSV = document.getElementById('btnExportCSV');
 
-        // Load table list
-        loadTableList();
-
-        // Load log list
-        loadLogList();
-
         // Handle run SQL button
         btnRunSQL.on('click', function () {
             let sqlQuery = sqlEditor.getValue();
@@ -725,12 +740,6 @@ $$(document).on('page:init', function (e, pageObject) {
         let btnPageNext = $$('#btnPageNext');
         let btnPagePrevious = $$('#btnPagePrevious');
 
-        // Load table list
-        loadTableList();
-
-        // Load log list
-        loadLogList();
-
         // Load log data
         loadLogData(logName, getFromURL('page'));
 
@@ -767,7 +776,7 @@ $$(document).on('page:init', function (e, pageObject) {
 
         // Handle log context popup events
         $$('.context-popup').on('popup:closed', function () {
-            rowKeyValue = $$(this).data('row-key-value');
+            const rowKeyValue = $$(this).data('row-key-value');
 
             // Undo the highlight
             $$(`.btnContext[data-row-key-value="${rowKeyValue}"]`).parent('td').parent('tr').removeClass('data-table-row-selected');
@@ -987,7 +996,7 @@ function loadTableDetails(table) {
                     `;
 
                     // Check if we should render the column
-                    if (isColumnVisible(table, column.NAME) === true || column.PRIMARY_KEY === true) {
+                    if (isTableColumnVisible(table, column) === true) {
                         tableHeader += tableHeaderTH;
                     }
 
@@ -1028,7 +1037,7 @@ function loadTableColumnToggles(table) {
         if (column.PRIMARY_KEY === true) return;
 
         // Check if column is enabled
-        let columnEnabled = isColumnVisible(table, column.NAME);
+        let columnEnabled = isTableColumnVisible(table, column);
 
         let listColumnsToggleLI = `
             <li class="item-content">
@@ -1189,7 +1198,7 @@ function loadTableData(table, page) {
                         }
 
                         // Check if we should render the column
-                        if (isColumnVisible(table, columnDetails[key].NAME) === true || columnDetails[key].PRIMARY_KEY === true) {
+                        if (isTableColumnVisible(table, columnDetails[key]) === true) {
                             tableBodyTD += `<td data-detected-type="${(value !== null && value !== '') ? columnDetails[key].DETECTED_TYPE : ''}">${columnValue}</td>`;
                         }
                     });
@@ -1460,7 +1469,7 @@ async function loadUserPasskeys(userId, signal, action = null, id = null) {
             list.append(row);
         }
         const notice = data.credentials.length === 0 ? 'No passkeys registered.' : 'Changes take effect immediately.';
-        message.textContent = notice + (data.enabled === false ? ' Passkey sign-in is off under Server → Authentication.' : '');
+        message.textContent = notice + (data.enabled === false ? ' Passkey sign-in is off under Server → Settings.' : '');
     } catch (error) {
         if (signal.aborted === false) {
             message.textContent = error.message;
@@ -2462,16 +2471,18 @@ function loadLogList() {
             const json = await response.json();
             let listLogs = $$('#listLogs');
             listLogs.empty();
-            Object.entries(json.data).forEach(([log, logData]) => {
-                // if (['Users', 'Pages', 'Files'].includes(table)) return;
+            if (json.data.length === 0) {
+                listLogs.append('<li class="item-content">No log files found.</li>');
+            }
+            json.data.forEach(logData => {
                 let listLogItem = `
                 <li>
-                    <a class="item-link item-content listLogItem" data-log-name="${logData.NAME}" data-log-path="${logData.PATH}">
+                    <a class="item-link item-content listLogItem" data-log-name="${escapeHtml(logData.NAME)}">
                         <div class="item-media">
                             <i class="f7-icons">doc_text_search</i>
                         </div>
                         <div class="item-inner">
-                            <div class="item-title">${logData.NAME}</div>
+                            <div class="item-title">${escapeHtml(logData.NAME)}</div>
                         </div>
                     </a>
                 </li>
@@ -2481,11 +2492,12 @@ function loadLogList() {
 
             $$('.listLogItem').on('click', function () {
                 let logName = $$(this).data('log-name');
-                window.location.href = __PATH__ + '?action=logs&log=' + logName;
+                window.location.href = __PATH__ + '?action=logs&log=' + encodeURIComponent(logName);
             });
         },
         async function (error) {
             const json = await error.json();
+            $$('#listLogs').html('<li class="item-content">Unable to load logs.</li>');
             console.error(json);
         }
     );
@@ -2523,130 +2535,15 @@ function loadLogData(log, page) {
         async function (response) {
             const json = await response.json();
             if (request.signal.aborted === true) return;
-            if (typeof json.data !== 'undefined') {
-                let tableBody = '';
-                let level = '';
-                let extra = '';
-                let context = '';
-                let hasContext = false;
-                let keyValue = 0;
+            if (Array.isArray(json.data) === true) {
+                // Keep the original values in memory, including Unicode and long messages.
+                const rows = json.data.map(logDisplayRow);
+                $$('.tableBody').html(rows.map(logTableRow).join(''));
 
-                json.data.forEach(row => {
-
-                    // Generate random key value for the row
-                    keyValue = Math.floor(Math.random() * 1000);
-
-                    // Format the level
-                    switch (row.level_name.toUpperCase()) {
-                        case 'DEBUG':
-                            level = `
-                                <div class="chip color-blue">
-                                    <div class="chip-label">${escapeHtml(row.level_name)}</div>
-                                </div>
-                            `;
-                            break;
-                        case 'INFO':
-                            level = `
-                                <div class="chip color-green">
-                                    <div class="chip-label">${escapeHtml(row.level_name)}</div>
-                                </div>
-                            `;
-                            break;
-                        case 'WARNING':
-                            level = `
-                                <div class="chip color-orange">
-                                    <div class="chip-label">${escapeHtml(row.level_name)}</div>
-                                </div>
-                            `;
-                            break;
-                        case 'ERROR':
-                        case 'CRITICAL':
-                            level = `
-                                <div class="chip color-red">
-                                    <div class="chip-label">${escapeHtml(row.level_name)}</div>
-                                </div>
-                            `;
-                            break;
-                        default:
-                            level = `
-                                <div class="chip">
-                                    <div class="chip-label">${escapeHtml(row.level_name)}</div>
-                                </div>
-                            `;
-                    }
-
-                    // Format the extra data
-                    if (row.extra === null || row.extra === '' || row.extra.length === 0 || JSON.stringify(row.extra) === '{}') {
-                        extra = `
-                            <div class="chip">
-                                <div class="chip-label">EMPTY</div>
-                            </div>
-                        `;
-                    } else {
-                        extra = `
-                            <div class="chip color-blue">
-                                <div class="chip-label">YES</div>
-                            </div>
-                        `;
-                    }
-
-                    // Format the context data
-                    if (row.context === null || row.context === ''|| row.context.length === 0 || JSON.stringify(row.context) === '{}') {
-                        context = `
-                            <div class="chip">
-                                <div class="chip-label">EMPTY</div>
-                            </div>
-                        `;
-                        hasContext = false;
-                    } else {
-                        context = `
-                            <div class="chip color-blue">
-                                <div class="chip-label">YES</div>
-                            </div>
-                        `;
-                        hasContext = true;
-                        row.context = window.btoa(JSON.stringify(row.context));
-                        row.extra = window.btoa(JSON.stringify(row.extra));
-                    }
-
-                    // Build the table row
-                    tableBody += `
-                    <tr>
-                        <td class="checkbox-cell">
-                            <label class="checkbox">
-                                <input type="checkbox" /><i class="icon-checkbox"></i>
-                            </label>
-                        </td>
-                        <td>${level}</td>
-                        <td>${escapeHtml(row.channel)}</td>
-                        <td data-detected-type="message">${escapeHtml(row.message)}</td>
-                        <td>${extra}</td>
-                        <td>${context}</td>
-                        <td data-detected-type="datetime">${formatDatetime(row.datetime)}</td>
-
-                        <td class="actions-cell">
-                            <a class="btnContext link icon-only ${hasContext == true ? '' : 'disabled'}" data-row-key-value="${keyValue}" data-level="${window.btoa(level)}" data-message="${window.btoa(row.message)}" data-context="${row.context}" data-extra="${row.extra}"><i class="icon f7-icons">square_stack_3d_up</i></a>
-                        </td>
-                    </tr>
-                    `;
-                });
-
-                $$('.tableBody').empty();
-                $$('.tableBody').html(tableBody);
-
-                // Event listener for row action buttons
                 $$('.btnContext').on('click', function() {
-                    let rowKeyValue = $$(this).data('row-key-value');
-                    let level = $$(this).data('level');
-                    let message = $$(this).data('message');
-                    let context = $$(this).data('context');
-                    let extra = $$(this).data('extra');
-
-                    // Highlight the row
-                    $$(`.btnContext[data-row-key-value="${rowKeyValue}"]`).parent('td').parent('tr').addClass('data-table-row-selected');
-
-                    // Display the context popup
-                    displayContextPopup(rowKeyValue, level, message, context, extra);
+                    const index = $$(this).data('row-key-value');
+                    $$(this).parent('td').parent('tr').addClass('data-table-row-selected');
+                    displayContextPopup(index, rows[index]);
                 });
 
                 // Update the pagination buttons and text
@@ -2684,96 +2581,131 @@ function loadLogData(log, page) {
     );
 }
 
-// This function displays the context popup with the provided context and extra data
-function displayContextPopup(rowKeyValue, level, message, context, extra) {
+// Convert custom JSON values to text without relying on an object's own toString method.
+function logText(value) {
+    if (value === null || value === undefined) {
+        return '';
+    }
+    return typeof value === 'string' ? value : JSON.stringify(value);
+}
 
-    let levelDecoded = window.atob(level);
-    let messageDecoded = window.atob(message);
-    let contextDecoded = JSON.parse(window.atob(context));
-    let extraDecoded = JSON.parse(window.atob(extra));
+// Accept common JSON field names while retaining additional fields in the details view.
+function logDisplayRow(record) {
+    const {level_name, level, message, channel, datetime, context, extra, raw, ...fields} = record;
+    const timestamp = logText(datetime ?? fields.timestamp ?? fields.time);
+    const text = logText(message ?? fields.msg);
+    return {
+        level: logText(level_name ?? level ?? fields.severity),
+        channel: logText(channel ?? fields.logger),
+        message: text === '' ? JSON.stringify(record) : text,
+        timestamp: formatDatetime(timestamp),
+        context,
+        extra,
+        raw: logText(raw),
+        fields: text === '' ? {} : fields,
+    };
+}
 
-    $$('#logHeader').empty();
-    $$('#logHeader').html(`
-        ${levelDecoded}
-        <p>${escapeHtml(messageDecoded)}</p>
-        `
-    );
+// Only use fixed CSS classes for levels supplied by log writers.
+function logLevelChip(level) {
+    if (level === '') {
+        return '—';
+    }
+    let color = '';
+    switch (level.toUpperCase()) {
+        case 'DEBUG':
+            color = 'color-blue';
+            break;
+        case 'INFO':
+            color = 'color-green';
+            break;
+        case 'WARN':
+        case 'WARNING':
+            color = 'color-orange';
+            break;
+        case 'ERROR':
+        case 'CRITICAL':
+        case 'ALERT':
+        case 'EMERGENCY':
+            color = 'color-red';
+            break;
+    }
+    return `<div class="chip ${color}"><div class="chip-label">${escapeHtml(level)}</div></div>`;
+}
 
-    let className = '';
-    let typeName = '';
-    let functionName = '';
-    let fileName = '';
-    let lineNumber = '';
-    let contextLength = contextDecoded.length;
-    let contextHTML = '';
+// Log context and extra can be objects, arrays or scalar values.
+function hasLogData(value) {
+    return value !== undefined && value !== null && value !== '' &&
+        (typeof value !== 'object' || Object.keys(value).length > 0);
+}
 
-    if (Array.isArray(contextDecoded) == true) {
-        contextDecoded.forEach((item, index) => {
-            className = '';
-            typeName = '';
-            functionName = '';
-            fileName = '';
-            lineNumber = '';
+// Only the page index is needed to open the full entry.
+function logTableRow(row, index) {
+    const present = '<div class="chip color-blue"><div class="chip-label">YES</div></div>';
+    return `
+        <tr>
+            <td class="checkbox-cell">
+                <label class="checkbox">
+                    <input type="checkbox" /><i class="icon-checkbox"></i>
+                </label>
+            </td>
+            <td>${logLevelChip(row.level)}</td>
+            <td>${escapeHtml(row.channel) || '—'}</td>
+            <td data-detected-type="message">${escapeHtml(row.message)}</td>
+            <td>${hasLogData(row.extra) === true ? present : '—'}</td>
+            <td>${hasLogData(row.context) === true ? present : '—'}</td>
+            <td data-detected-type="datetime">${escapeHtml(row.timestamp) || '—'}</td>
+            <td class="actions-cell">
+                <a class="btnContext link icon-only" data-row-key-value="${index}" aria-label="View log entry"><i class="icon f7-icons">square_stack_3d_up</i></a>
+            </td>
+        </tr>
+    `;
+}
 
-            if (item.file !== undefined && item.file !== null && item.line !== undefined && item.line !== null) {
-                className = item.class || '';
-                typeName = item.type || '';
-                functionName = item.function || '';
-                fileName = item.file;
-                lineNumber = item.line;
-            }
-
-            if (item.function !== undefined && item.function !== null && item.args !== undefined && item.args !== null && Array.isArray(item.args) === true) {
-                className = item.class || '';
-                typeName = item.type || '';
-                functionName = item.function;
-                fileName = item.args[0].file || '';
-                lineNumber = '';
-            }
-
-            if (className === '' && typeName === '' && functionName === '') {
-                contextHTML += `
-                    <li>
-                        <div class="item-content">
-                            <div class="item-media"><i class="icon">&nbsp;</i></div>
-                            <div class="item-inner">
-                                <div class="item-title monospace">
-                                    ${escapeHtml(JSON.stringify(item))}
-                                </div>
-                            </div>
+// Retain the numbered stack trace for framework exceptions and show other values as JSON.
+function logContextHTML(context) {
+    if (Array.isArray(context) === false) {
+        return '<li><pre>' + escapeHtml(JSON.stringify(context, null, 2)) + '</pre></li>';
+    }
+    return context.map((item, index) => {
+        if (typeof item?.function !== 'string') {
+            return '<li><pre>' + escapeHtml(JSON.stringify(item, null, 2)) + '</pre></li>';
+        }
+        const file = logText(item.file ?? item.args?.[0]?.file);
+        const line = logText(item.line);
+        const method = logText(item.class) + logText(item.type) + item.function;
+        return `
+            <li>
+                <div class="item-content">
+                    <div class="item-media"><i class="icon">${context.length - index}</i></div>
+                    <div class="item-inner">
+                        <div class="item-title">
+                            <div class="item-header">${escapeHtml(file)}${line !== '' ? ':' + escapeHtml(line) : ''}</div>
+                            ${escapeHtml(method)}
                         </div>
-                    </li>
-                `;
-            } else {
-                contextHTML += `
-                    <li>
-                        <div class="item-content">
-                            <div class="item-media"><i class="icon">${contextLength - index}</i></div>
-                            <div class="item-inner">
-                                <div class="item-title">
-                                    <div class="item-header">${escapeHtml(fileName)}${lineNumber !== '' ? ':' + escapeHtml(lineNumber) : ''}</div>
-                                    ${escapeHtml(className)}${escapeHtml(typeName)}${escapeHtml(functionName)}
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                `;
-            }
-        });
-    } else {
-        if (contextDecoded !== null && Object.keys(contextDecoded).length > 0) {
-            contextHTML = '<pre>' + escapeHtml(JSON.stringify(contextDecoded, null, 2)) + '<pre>';
+                    </div>
+                </div>
+            </li>
+        `;
+    }).join('');
+}
+
+// Show the full message even for plain text entries without context or extra data.
+function displayContextPopup(index, row) {
+    let details = `<div class="block">${logLevelChip(row.level)} <strong>${escapeHtml(row.channel)}</strong>
+        ${escapeHtml(row.timestamp)}<pre>${escapeHtml(row.message)}</pre></div>`;
+    if (hasLogData(row.context) === true) {
+        details += `<div class="block-title">Context</div>
+            <div class="list list-strong-ios list-dividers-ios inset-ios"><ul>${logContextHTML(row.context)}</ul></div>`;
+    }
+    for (const [title, value] of [['Extra', row.extra], ['Other fields', row.fields], ['Original line', row.raw]]) {
+        if (hasLogData(value) === true) {
+            const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+            details += `<div class="block-title">${title}</div><div class="block"><pre>${escapeHtml(text)}</pre></div>`;
         }
     }
-    $$('#logContext').empty();
-    $$('#logContext').html(contextHTML);
-
-    $$('#logExtra').empty();
-    if (extraDecoded !== null && Object.keys(extraDecoded).length > 0) {
-        $$('#logExtra').html(escapeHtml(JSON.stringify(extraDecoded, null, 2)));
-    }
-
-    $$('.context-popup').data('row-key-value', rowKeyValue);
+    $$('#logDetails').html(details);
+    $$('.context-popup').data('row-key-value', index);
     app.popup.open('.context-popup');
 }
 
@@ -2889,15 +2821,24 @@ function setColumnVisibility(tableName, columnName, isVisible) {
     localStorage.setItem(storageKey, newStorageString);
 }
 
-// This function gets column visibility settings for a given table and column
-function isColumnVisible(tableName, columnName) {
+// Keep primary keys visible and apply table defaults only to columns without a saved choice.
+function isTableColumnVisible(tableName, column) {
+    if (column.PRIMARY_KEY === true) {
+        return true;
+    }
+    const hiddenByDefault = ['CUSER', 'MUSER', 'MDATE', 'HASH', 'PASSWORD', 'TOTP_SECRET'];
+    return isColumnVisible(tableName, column.NAME, hiddenByDefault.includes(column.NAME.toUpperCase()) === false);
+}
+
+// SQL results continue to show all columns until the user changes their visibility.
+function isColumnVisible(tableName, columnName, defaultVisible = true) {
 
     const storedString = localStorage.getItem(`columns:${tableName}`);
 
-    if (!storedString) return true; // No settings, default to visible
-
-    const match = storedString.match(/\((.*)\)/);
-    if (!match || !match[1]) return true; // Malformed string, default to visible
+    const match = storedString?.match(/\((.*)\)/);
+    if (match == null || match[1] === '') {
+        return defaultVisible;
+    }
 
     const columnSettingsString = match[1];
     const settingsArray = columnSettingsString.split(',');
@@ -2908,33 +2849,26 @@ function isColumnVisible(tableName, columnName) {
             const storedColumnName = parts[0].trim();
             const visibilityChar = parts[1].trim();
 
-            if (storedColumnName === columnName) {
+            if (storedColumnName === columnName && (visibilityChar === 'Y' || visibilityChar === 'N')) {
                 return visibilityChar === 'Y';
             }
         }
     }
-    // Column not found, default to visible
-    return true;
+    return defaultVisible;
 }
 
-// This function formats a ISO date to 'Y-m-d H:i:s'
-function formatDatetime(isoString) {
-  // 1. Create a new Date object from the ISO 8601 string.
-  const date = new Date(isoString);
-
-  // 2. Extract the individual components.
-  // We use padStart(2, '0') to ensure two digits for month, day, hour, etc.
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0'); // getMonth() is 0-indexed
-  const day = String(date.getDate()).padStart(2, '0');
-  const hours = String(date.getHours()).padStart(2, '0');
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  const seconds = String(date.getSeconds()).padStart(2, '0');
-
-  // 3. Construct the new string in the desired format 'YYYY-MM-DD HH:MM:SS'.
-  const formattedString = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-
-  return formattedString;
+// Format zoned ISO timestamps locally. Preserve server text when the time zone is unknown.
+function formatDatetime(timestamp) {
+    if (/^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:?\d\d)$/i.test(timestamp) === false) {
+        return timestamp;
+    }
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime()) === true) {
+        return timestamp;
+    }
+    const pad = value => String(value).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
+        `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
 // This function converts a size in bytes to a human-readable string (e.g., 300 KB, 1.2 MB)

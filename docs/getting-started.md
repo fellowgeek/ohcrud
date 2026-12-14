@@ -208,6 +208,7 @@ Definitions come from [settings.sample.php](../public/settings.sample.php) and [
 | `__OHCRUD_SECRET__` | Unique secret; replace the placeholder before first use |
 | `__OHCRUD_SESSION_LIFETIME__` | `3600` seconds, session cookie and authentication lifetime |
 | `__OHCRUD_SESSION_SECURE_COOKIE__` | `true`; requires HTTPS for normal browser session use |
+| `__OHCRUD_PASSKEY_ENABLED__` | `false` by default. Controls site-wide passkey sign-in and enrollment under **Server → Settings**. |
 | `__OHCRUD_PASSKEY_ORIGIN__` | Empty by default. Set the canonical HTTPS origin to make passkey sign-in available in the admin UI. |
 | `__X_FRAME_OPTIONS__`, `__X_CONTENT_TYPE_OPTIONS__` | `SAMEORIGIN`, `nosniff` |
 | `__OHCRUD_DB_STAMP__` | `true`; creation/modification timestamp and user columns |

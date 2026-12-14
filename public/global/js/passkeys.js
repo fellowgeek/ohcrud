@@ -191,32 +191,3 @@ const passkeyClient = {
             : error.message;
     }
 };
-
-// Save the site policy without submitting settings to the CMS page.
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('passkeyPolicy');
-    if (form === null) {
-        return;
-    }
-    const message = document.getElementById('passkeyPolicyMessage');
-    const button = form.querySelector('button');
-    const checkbox = form.elements.ENABLED;
-    checkbox.addEventListener('change', function () {
-        message.textContent = '';
-    });
-    form.addEventListener('submit', async function (event) {
-        event.preventDefault();
-        button.disabled = true;
-        checkbox.disabled = true;
-        message.textContent = 'Saving…';
-        try {
-            await passkeyClient.request('admin', 'setPasskeyPolicy', {ENABLED: checkbox.checked});
-            message.textContent = 'Authentication settings saved.';
-        } catch (error) {
-            message.textContent = passkeyClient.message(error);
-        } finally {
-            button.disabled = false;
-            checkbox.disabled = false;
-        }
-    });
-});

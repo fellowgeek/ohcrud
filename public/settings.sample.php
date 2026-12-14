@@ -52,8 +52,11 @@ define('__OHCRUD_SESSION_LIFETIME__', 3600);
 define('__OHCRUD_SESSION_SECURE_COOKIE__', true);
 
 // Canonical HTTPS origin for passkeys, for example 'https://ohcrud.test'.
-// Leave empty to make passkeys unavailable. Enable enrollment under Server → Authentication in the admin sidebar.
+// Leave empty to make passkeys unavailable. Enable enrollment under Server → Settings in the admin sidebar.
 define('__OHCRUD_PASSKEY_ORIGIN__', '');
+
+// Allow site-wide passkey sign-in and enrollment. Managed under Server → Settings.
+define('__OHCRUD_PASSKEY_ENABLED__', false);
 
 // Security headers
 define('__X_FRAME_OPTIONS__', 'SAMEORIGIN'); // Prevent clickjacking

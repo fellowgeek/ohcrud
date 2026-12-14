@@ -51,7 +51,7 @@ class cCMS extends \app\models\mPages {
     // Max recursive content
     public $maxRecursiveContent = 7;
     // Allowed CMS actions
-    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'authentication', 'logs'];
+    public $allowedActions = ['edit', 'users', 'tables', 'files', 'sql', 'server', 'settings', 'logs'];
     // Allowed components for instantiation
     public $allowedComponents = null;
 
@@ -68,6 +68,10 @@ class cCMS extends \app\models\mPages {
 
         // Capture and validate action
         $action = $this->request->action ?? '';
+        // Keep existing bookmarks for the former Authentication page working.
+        if ($action === 'authentication') {
+            $action = 'settings';
+        }
         if ($action === 'users') {
             $action = 'tables';
             $this->request->table = 'Users';
@@ -725,7 +729,7 @@ class cCMS extends \app\models\mPages {
                 case 'tables':
                 case 'files':
                 case 'server':
-                case 'authentication':
+                case 'settings':
                     $this->theme = __OHCRUD_CMS_ADMIN_THEME__;
                     $this->layout = 'tables';
                     break;
@@ -768,7 +772,7 @@ class cCMS extends \app\models\mPages {
 
         // Reuse the tables layout without initializing table controls on the server pages.
         $output = $themeContent->html;
-        if (in_array($this->actionMode, ['server', 'authentication'], true) == true) {
+        if (in_array($this->actionMode, ['server', 'settings'], true) == true) {
             $output = str_replace('data-name="tables"', 'data-name="' . $this->actionMode . '"', $output);
             $output = str_replace('ohCRUD Admin - Tables', 'ohCRUD Admin - ' . ucfirst($this->actionMode), $output);
         }

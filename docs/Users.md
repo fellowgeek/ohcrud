@@ -72,7 +72,7 @@ Enrollment returns a provisioning URI in `data.QR_CODE` and a setup identifier i
 
 Apply the database migrations and set `__OHCRUD_PASSKEY_ORIGIN__` in `public/settings.php` to the site's canonical HTTPS origin, such as `https://ohcrud.test`. Use the exact host and include the port if it differs from 443. The hostname is the WebAuthn relying-party ID. Moving to a different hostname requires new enrollment.
 
-In the admin sidebar, open **Server → Authentication** (`/?action=authentication`). Enable **Allow passkey sign-in** and save using your current administrator session. Users can add named passkeys from `/security/` after confirming their existing credentials. **Sign in with a passkey** on `/login/` uses the device's verification prompt to sign in without entering a password or TOTP. The existing sign-in provides a fallback if a passkey is lost or the browser cannot use it.
+In the admin sidebar, open **Server → Settings** (`/?action=settings`). Enable **Allow passkey sign-in** and save using your current administrator session. Users can add named passkeys from `/security/` after confirming their existing credentials. **Sign in with a passkey** on `/login/` uses the device's verification prompt to sign in without entering a password or TOTP. The existing sign-in provides a fallback if a passkey is lost or the browser cannot use it.
 
 The login button appears in supported browsers whenever the site allows passkeys. Browser autofill can suggest saved passkeys in the username field. The login page never checks whether a typed username has enrolled.
 
@@ -80,7 +80,7 @@ While the browser waits for a passkey, you can choose **Cancel passkey sign-in**
 
 In **Users → Edit User → Passkeys**, administrators can disable, re-enable or permanently delete individual credentials. A confirmed action takes effect immediately, independently of other user edits. Disabling or deleting a key ends sessions established with it on their next request. Re-enabling permits a new sign-in. Deletion removes the registration from this site only. Only the account owner can enroll a new key.
 
-Turning off the site-wide switch ends passkey sessions and preserves enrolled credentials and their individual settings. HTTP Basic and API token clients continue to use their existing authentication methods.
+The switch saves `__OHCRUD_PASSKEY_ENABLED__` in `public/settings.php`. Existing installations without this constant retain their database value until the first passkey change. The `PasskeySettings` row mirrors the switch and tracks the policy version for sessions and in-flight challenges. Turning off the site-wide switch ends passkey sessions and preserves enrolled credentials and their individual settings. HTTP Basic and API token clients continue to use their existing authentication methods.
 
 ## PHP API
 

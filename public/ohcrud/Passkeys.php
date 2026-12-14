@@ -49,12 +49,17 @@ class Passkeys extends Users {
 
     // A deployment without the passkey migration has no active passkey policy.
     public function settings() {
+        return self::policy($this->db);
+    }
+
+    // Share the versioned installation policy with the settings editor and session checks.
+    public static function policy($db) {
         try {
             // Fail closed if the credential status migration is still pending.
-            $this->db->query('SELECT ENABLED, SESSION_VERSION FROM Passkeys LIMIT 0');
-            return $this->db->query('SELECT ENABLED, VERSION FROM PasskeySettings WHERE ID = 1')
-                ->fetch(\PDO::FETCH_OBJ) ?: null;
-        } catch (\PDOException $exception) {
+            $db->query('SELECT ENABLED, SESSION_VERSION FROM Passkeys LIMIT 0');
+            $policy = $db->query('SELECT ENABLED, VERSION FROM PasskeySettings WHERE ID = 1')->fetch(\PDO::FETCH_OBJ);
+            return $policy === false ? null : SiteSettings::syncPasskeys($db, $policy);
+        } catch (\Throwable $exception) {
             return null;
         }
     }
@@ -66,19 +71,10 @@ class Passkeys extends Users {
 
     // Change the installation policy from an authenticated administrator session.
     public function setEnabled($enabled) {
-        $user = $_SESSION['User'] ?? null;
-        if ((int) ($user->PERMISSIONS ?? 0) !== 1 || is_bool($enabled) == false ||
-            ($enabled === true && self::relyingPartyId() === null) ||
-            $this->settings() === null) {
+        if (SiteSettings::save($this->db, ['PASSKEY_ENABLED' => $enabled]) == false) {
             return false;
         }
-        $value = (int) $enabled;
-        $statement = $this->db->prepare('UPDATE PasskeySettings SET ENABLED = :enabled, VERSION = VERSION + 1
-            WHERE ID = 1 AND ENABLED <> :target');
-        $statement->execute([':enabled' => $value, ':target' => $value]);
-        if ($statement->rowCount() === 1) {
-            $this->log('info', 'Passkey sign-in setting changed.', ['user' => $user->ID, 'enabled' => $enabled]);
-        }
+        $this->log('info', 'Passkey sign-in setting saved.', ['user' => $_SESSION['User']->ID, 'enabled' => $enabled]);
         return true;
     }
 
@@ -319,6 +315,11 @@ class Passkeys extends Users {
     public static function sessionCredentialIsActive($db, $userId, $passkey) {
         $rpId = self::relyingPartyId();
         if ($rpId === null) {
+            return false;
+        }
+        // Reconcile a manual shutdown before checking the session. Enabled sites use the single query below.
+        if (defined('__OHCRUD_PASSKEY_ENABLED__') == true && __OHCRUD_PASSKEY_ENABLED__ === false &&
+            (int) (self::policy($db)->ENABLED ?? 0) !== 1) {
             return false;
         }
         try {

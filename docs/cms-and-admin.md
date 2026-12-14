@@ -119,11 +119,21 @@ Uploads are publicly served assets. A database `STATUS` or a restricted page con
 | `/?action=files` | Upload and browse media |
 | `/?action=logs` | Browse and clear application logs |
 | `/?action=server` | Server information view |
-| `/?action=authentication` | Site-wide passkey sign-in settings under **Server → Authentication** |
+| `/?action=settings` | Site-wide settings under **Server → Settings** |
 | `/?action=sql` | SQL interface; execution disabled by default |
 | `/security/` or `/login/` when signed in | Manage your own password, authenticator and passkeys, or sign out |
 
 The table UI introspects columns and sample values to choose controls/icons. This is runtime CRUD scaffolding, not generated controllers or models. Generic operations exclude `AuthState`; user writes use dedicated endpoints, and enrolled TOTP secrets are not exposed. Other application tables remain broadly accessible to administrators. Do not treat this interface as row-level authorization for ordinary users.
+
+## Site settings
+
+Open **Server → Settings** and select **Save changes** to update passkey sign-in, debug mode, logging, caching, lazy loading or CSS and JavaScript minification. The previous `/?action=authentication` link still works. Connection details, SQL access, security options and theme defaults are read-only. Database credentials and the application secret are omitted.
+
+The editor updates literal boolean definitions in `public/settings.php` and preserves the rest of the file. PHP needs permission to write the file and replace it in its directory. Read-only deployments and symlinked settings files stay read-only. Keep the same persistent configuration on all application servers. On deployments with immutable application code, change the values during deployment instead.
+
+Debug mode exposes detailed errors and enables automatic schema initialization. Keep it off in production. The editor blocks turning it off if the application secret would fail startup validation. Plan any secret rotation carefully because existing password hashes and encrypted data depend on it.
+
+**Server → CLEAR CACHE** removes published ohCRUD cache entries from `__OHCRUD_CACHE_PATH__` and generated CSS and JavaScript bundles from `public/global/minified/`. It works even when caching is disabled. Use a dedicated cache directory for each installation. Files are regenerated on demand. Logs, uploads and browser caches are unaffected.
 
 ## Customize the admin and dashboard
 
