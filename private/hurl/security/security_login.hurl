@@ -13,6 +13,8 @@ GET {{base}}/login/?redirect=//example.invalid/
 HTTP 200
 [Asserts]
 body contains "name=\"REDIRECT_FULL\" value=\"/\""
+xpath "string(//nav/a[@id='btnLoginCancel']/@href)" == "/"
+xpath "string(//div[contains(@class, 'card-totp')]//nav/a/@href)" == "/login/?redirect=%2F"
 
 # The passkey endpoints fail closed on an installation without an enabled policy.
 POST {{base}}/ohcrud/users/passkeyLoginOptions/
@@ -45,6 +47,7 @@ body contains "data-name=\"security\""
 body contains "Account security"
 body not contains "Manage users"
 body contains "id=\"securityLogout\""
+xpath "string(//nav/a[@href='/?action=tables']//strong)" == "testadmin"
 body contains "id=\"passwordForm\""
 body not contains "id=\"loginForm\""
 body not contains "id=\"btnCMSEdit\""
@@ -54,5 +57,5 @@ GET {{base}}/security/
 HTTP 200
 [Asserts]
 body contains "Signed in as"
-xpath "string(//header//strong)" == "testadmin"
+xpath "string(//nav/a[@href='/?action=tables']//strong)" == "testadmin"
 body not contains "Manage users"

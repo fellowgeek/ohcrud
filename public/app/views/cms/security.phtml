@@ -51,10 +51,6 @@ $proofFields = function ($prefix) use ($hasTOTP) {
 <div class="card account-security no-margin">
     <header class="card-header">
         <h1 class="no-margin">Account security</h1>
-        <div class="security-identity">
-            Signed in as
-            <span class="chip"><i class="f7-icons" aria-hidden="true">person</i><strong><?= $username ?></strong></span>
-        </div>
         <button type="button" class="button button-tonal color-red" id="securityLogout">
             <i class="f7-icons" aria-hidden="true">square_arrow_right</i>
             <span>Sign out</span>
@@ -66,7 +62,7 @@ $proofFields = function ($prefix) use ($hasTOTP) {
             <?php if ($showPasskeys == true) { ?>
                 <details name="method" id="passkeys">
                     <summary>
-                        <span class="method-icon" aria-hidden="true">
+                        <span class="account-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                                 <circle cx="8" cy="7" r="4"></circle>
                                 <path d="M1 20v-2c0-3.4 3.3-5.5 7-5.5 1.3 0 2.4.2 3.5.7a6.5 6.5 0 0 0 3.5 5.1V20z"></path>
@@ -124,7 +120,7 @@ $proofFields = function ($prefix) use ($hasTOTP) {
 
             <details name="method" id="authenticator">
                 <summary>
-                    <span class="method-icon"><i class="f7-icons" aria-hidden="true">device_phone_portrait</i></span>
+                    <span class="account-icon"><i class="f7-icons" aria-hidden="true">device_phone_portrait</i></span>
                     <span class="badge <?= $hasTOTP == true ? 'color-green' : 'color-gray' ?>"><?= $hasTOTP == true ? 'On' : 'Off' ?></span>
                     <span class="method-title">Authenticator app</span>
                     <small><?= $hasTOTP == true ? 'On for password sign-in' : 'Two-step verification is off' ?></small>
@@ -181,7 +177,7 @@ $proofFields = function ($prefix) use ($hasTOTP) {
 
             <details name="method" id="password">
                 <summary>
-                    <span class="method-icon"><i class="f7-icons" aria-hidden="true">lock</i></span>
+                    <span class="account-icon"><i class="f7-icons" aria-hidden="true">lock</i></span>
                     <span class="method-title">Password</span>
                     <small>Change your sign-in password</small>
                     <span class="button button-outline">Change</span>
@@ -224,5 +220,17 @@ $proofFields = function ($prefix) use ($hasTOTP) {
     </div>
     <nav class="card-footer">
         <a href="/" class="external link"><i class="f7-icons" aria-hidden="true">arrow_left</i> Back to site</a>
+        <?php if ($this->isAdmin == true) { ?>
+            <a href="/?action=tables" class="external security-identity" title="Open admin portal" aria-label="Signed in as <?= $username ?>. Open admin portal">
+        <?php } else { ?>
+            <span class="security-identity">
+        <?php } ?>
+            <span>Signed in as</span>
+            <span class="chip"><i class="f7-icons" aria-hidden="true">person</i><strong><?= $username ?></strong></span>
+        <?php if ($this->isAdmin == true) { ?>
+            </a>
+        <?php } else { ?>
+            </span>
+        <?php } ?>
     </nav>
 </div>

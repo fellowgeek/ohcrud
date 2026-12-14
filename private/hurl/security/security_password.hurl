@@ -46,7 +46,8 @@ GET {{base}}/login/
 HTTP 200
 [Asserts]
 body contains "Signed in as"
-xpath "string(//header//strong)" == "testreader"
+xpath "string(//nav/span//strong)" == "testreader"
+body not contains "href=\"/?action=tables\""
 body not contains "Manage users"
 
 POST {{base}}/ohcrud/users/logout/
