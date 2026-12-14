@@ -1,8 +1,6 @@
 <?php
 namespace app\controllers;
 
-use HTMLPurifier;
-
 // Prevent direct access to this class.
 if (isset($GLOBALS['OHCRUD']) == false) { die(); }
 
@@ -36,9 +34,7 @@ class cPages extends \app\models\mPages {
         }
 
         // Clean up the input by using HTMLPurifier to prevent XSS attacks.
-        $purifier = new HTMLPurifier();
-        $purifier->config->set('HTML.SafeIframe', true);
-        $purifier->config->set('URI.SafeIframeRegexp', '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/)%');
+        $purifier = $this->createPagePurifier();
 
         $request->payload->TITLE = $purifier->purify($request->payload->TITLE);
         $request->payload->TEXT = $purifier->purify($request->payload->TEXT);

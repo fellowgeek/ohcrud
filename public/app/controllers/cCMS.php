@@ -11,8 +11,6 @@ if (isset($GLOBALS['OHCRUD']) == false) { die(); }
 // Controller cCMS - CMS controller used by the OhCRUD framework
 class cCMS extends \app\models\mPages {
 
-    const SAFE_IFRAME_PATTERN = '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/)%';
-
     // The path of the requested content.
     public $path;
     // The content of the page.
@@ -105,9 +103,7 @@ class cCMS extends \app\models\mPages {
         }
 
         // Templates also use the purifier, including hard-coded error and admin views.
-        $this->purifier = new HTMLPurifier();
-        $this->purifier->config->set('HTML.SafeIframe', true);
-        $this->purifier->config->set('URI.SafeIframeRegexp', self::SAFE_IFRAME_PATTERN);
+        $this->purifier = $this->createPagePurifier();
     }
 
     // Cache only purified Markdown; permission checks and component rendering stay live.
@@ -126,9 +122,7 @@ class cCMS extends \app\models\mPages {
             $this->markdownExtra->enhanced_ordered_list = true;
         }
         if (isset($this->purifier) == false) {
-            $this->purifier = new HTMLPurifier();
-            $this->purifier->config->set('HTML.SafeIframe', true);
-            $this->purifier->config->set('URI.SafeIframeRegexp', $iframePattern);
+            $this->purifier = $this->createPagePurifier();
         }
         $html = $this->purifier->purify($this->markdownExtra->transform(preg_replace('/~~(.*?)~~/i', '<del>$1</del>', $text)));
         if ($this->useCache == true) {

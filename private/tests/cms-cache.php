@@ -22,6 +22,11 @@ $html = $render->invoke($cms, '**cache fixture** <script>alert(1)</script>');
 if (strpos($html, '<strong>cache fixture</strong>') === false || strpos($html, '<script>') !== false) {
     throw new RuntimeException('Markdown was not rendered and sanitized.');
 }
+// Definition caching must never require writes to Composer dependencies.
+if ($cms->purifier->config->get('Cache.DefinitionImpl') !== null &&
+    $cms->purifier->config->get('Cache.SerializerPath') !== __OHCRUD_CACHE_PATH__) {
+    throw new RuntimeException('Purifier definitions must use the private application cache.');
+}
 $warm = new \app\controllers\cCMS((object) []);
 if ($render->invoke($warm, '**cache fixture** <script>alert(1)</script>') !== $html || $warm->markdownExtra !== null) {
     throw new RuntimeException('Warm rendering did not reuse the sanitized fragment.');

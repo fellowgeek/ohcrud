@@ -14,7 +14,7 @@
    ```
 
 3. Supply `public/settings.php` securely. Keep debug, SQL debug output, and raw admin SQL execution disabled. Keep the existing application secret stable. Configure HTTPS and Secure cookies, and set the correct allowed origins.
-4. Provision writable log/cache/session/upload directories and, if enabled, the minified-bundle directory. Keep private files and the SQLite database outside the document root. Use a migration identity with required schema privileges; avoid granting runtime schema privileges just to initialize tables.
+4. Provision writable log/cache/session/upload directories and, if enabled, the minified-bundle directory. Keep private files and the SQLite database outside the document root. Composer dependencies can stay read-only. HTML Purifier stores its definitions in the private cache when enabled and writable, and runs without a disk cache otherwise. Use a migration identity with required schema privileges; avoid granting runtime schema privileges just to initialize tables.
 5. Inspect migration status and apply pending changes once from the deployment environment:
 
    ```sh

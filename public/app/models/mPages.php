@@ -11,6 +11,24 @@ class mPages extends \ohCRUD\DB {
     const PUBLISHED = 1;
     const DRAFT = 2;
 
+    const SAFE_IFRAME_PATTERN = '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/)%';
+
+    // Use the same content policy for page saves, Markdown rendering and admin views.
+    protected function createPagePurifier() {
+        $purifier = new \HTMLPurifier();
+        $purifier->config->set('HTML.SafeIframe', true);
+        $purifier->config->set('URI.SafeIframeRegexp', self::SAFE_IFRAME_PATTERN);
+
+        // Composer dependencies may be read-only, even on the first request.
+        if (__OHCRUD_CACHE_ENABLED__ == true && is_dir(__OHCRUD_CACHE_PATH__) == true && is_writable(__OHCRUD_CACHE_PATH__) == true) {
+            $purifier->config->set('Cache.SerializerPath', __OHCRUD_CACHE_PATH__);
+            $purifier->config->set('Cache.SerializerPermissions', 0700);
+        } else {
+            $purifier->config->set('Cache.DefinitionImpl', null);
+        }
+        return $purifier;
+    }
+
     function __construct($initializeSchema = false) {
         parent::__construct();
 
