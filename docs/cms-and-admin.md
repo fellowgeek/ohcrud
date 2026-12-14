@@ -117,13 +117,15 @@ Uploads are publicly served assets. A database `STATUS` or a restricted page con
 | `/?action=tables` | Schema-driven table browser and CRUD forms |
 | `/?action=users` | Edit users and manage their individual passkeys |
 | `/?action=files` | Upload and browse media |
-| `/?action=logs` | Browse and clear application logs |
+| `/?action=logs` | Browse and clear [application, access and error logs](Admin.md#viewing-logs) |
 | `/?action=server` | Server information view |
 | `/?action=settings` | Site-wide settings under **Server → Settings** |
 | `/?action=sql` | SQL interface; execution disabled by default |
 | `/security/` or `/login/` when signed in | Manage your own password, authenticator and passkeys, or sign out |
 
-The table UI introspects columns and sample values to choose controls/icons. This is runtime CRUD scaffolding, not generated controllers or models. Generic operations exclude `AuthState`; user writes use dedicated endpoints, and enrolled TOTP secrets are not exposed. Other application tables remain broadly accessible to administrators. Do not treat this interface as row-level authorization for ordinary users.
+The table UI introspects columns and sample values to choose controls/icons. This is runtime CRUD scaffolding, not generated controllers or models. Generic operations exclude `AuthState`, `Passkeys`, `PasskeySettings` and `Migrations`; user writes use dedicated endpoints, and enrolled TOTP secrets are not exposed. Other application tables remain broadly accessible to administrators. Do not treat this interface as row-level authorization for ordinary users.
+
+The table browser initially hides `CUSER`, `MUSER`, `MDATE`, `HASH`, `PASSWORD` and `TOTP_SECRET`. Use the column picker to override a default. Choices are saved per table in the browser. Primary keys stay visible and SQL results have separate preferences. Column visibility affects presentation only.
 
 ## Site settings
 

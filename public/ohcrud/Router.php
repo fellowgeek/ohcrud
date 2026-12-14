@@ -183,8 +183,13 @@ class Router extends \ohCRUD\Core {
         $origin = strtolower($_SERVER['HTTP_ORIGIN'] ?? '');
         if ($origin === '')  {
             if ($parts = parse_url(strtolower(($_SERVER['HTTP_REFERER'] ?? '')))) {
-                if (isset($parts['scheme']) == true && isset($parts['host']) == true)
-                $origin = $parts['scheme'] . '://' . $parts['host'];
+                if (isset($parts['scheme']) == true && isset($parts['host']) == true) {
+                    // Retain the port for same-origin browser requests on development servers.
+                    $origin = $parts['scheme'] . '://' . $parts['host'];
+                    if (isset($parts['port']) == true) {
+                        $origin .= ':' . $parts['port'];
+                    }
+                }
             }
         }
 

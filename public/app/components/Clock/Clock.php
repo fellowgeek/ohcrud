@@ -1,5 +1,5 @@
 <?php
-namespace app\components\clock;
+namespace app\components\Clock;
 
 // prevent direct access
 if (isset($GLOBALS['OHCRUD']) == false) { die(); }
@@ -30,7 +30,7 @@ class Clock extends \app\components\Component {
 
     public function output($parameters = []) {
 
-        // Set component parameters to be extraxted in the view
+        // Set component parameters to be extracted in the view
         $this->variables = $parameters;
 
         // Include component specific JS assets

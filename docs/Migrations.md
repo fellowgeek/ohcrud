@@ -20,8 +20,11 @@ privileges required by table setup and pending migrations.
 Debug mode may remain disabled. Existing debug-mode table initialization still
 works, but numbered migrations run only through the CLI. Existing rows are
 preserved; a fresh Pages table receives its initial home page. No administrator
-account is created. Provision one separately with `private/create-admin.php` and
-its documented `OHCRUD_ADMIN_USERNAME`, `OHCRUD_ADMIN_EMAIL` and
+account is created by the migration command. For a new database, the
+[first administrator script](getting-started.md#create-the-first-administrator)
+runs migrations and creates the account in one step. Alternatively, provision
+one separately with `private/create-admin.php` and its documented
+`OHCRUD_ADMIN_USERNAME`, `OHCRUD_ADMIN_EMAIL` and
 `OHCRUD_ADMIN_PASSWORD` environment variables.
 
 `--status` lists applied and pending migrations without creating databases or
@@ -56,6 +59,8 @@ return function ($db, $driver) {
     $db->exec('CREATE TABLE IF NOT EXISTS Labels (ID INTEGER PRIMARY KEY)');
 };
 ```
+
+The generic admin editor excludes the `Migrations` table. Use `php private/migrate.php --status` to review it.
 
 `Migrations` records each filename, SHA-256 checksum and completion timestamp only
 after successful execution. Repeat runs skip completed migrations. Never edit or

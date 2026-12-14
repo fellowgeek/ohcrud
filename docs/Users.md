@@ -82,6 +82,20 @@ In **Users → Edit User → Passkeys**, administrators can disable, re-enable o
 
 The switch saves `__OHCRUD_PASSKEY_ENABLED__` in `public/settings.php`. Existing installations without this constant retain their database value until the first passkey change. The `PasskeySettings` row mirrors the switch and tracks the policy version for sessions and in-flight challenges. Turning off the site-wide switch ends passkey sessions and preserves enrolled credentials and their individual settings. HTTP Basic and API token clients continue to use their existing authentication methods.
 
+### Passkey API
+
+Use POST with the session's `CSRF` field at each step. The [browser client](../public/global/js/passkeys.js) converts WebAuthn options and credentials for JSON transport.
+
+| Path under `/ohcrud/users/` | Additional JSON fields |
+| --- | --- |
+| `passkeyLoginOptions/` | None |
+| `loginPasskey/` | `CREDENTIAL` and optional local `REDIRECT` |
+| `passkeyRegistrationOptions/` | `LABEL`, `PASSWORD` and `TOTP` if enabled |
+| `registerPasskey/` | `CREDENTIAL` |
+| `revokePasskey/` | `ID`, `PASSWORD` and `TOTP` if enabled |
+
+Registration and revocation require the owner's authenticated session. Sign-in and registration challenges must be completed in the session that requested them.
+
 ## PHP API
 
 | Method | Contract |

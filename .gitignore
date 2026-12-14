@@ -7,18 +7,13 @@ composer.phar
 vendor/
 settings.php
 /public/.settings-*.php
-/.env
+.env
 
 # IDE/editor configs
 .vscode/
 
 # Log files
 logs/
-logs/app.log
-
-# SSL keys and certificates
-private/cert.pem
-private/key.pem
 
 # Minified assets
 public/global/minified/*.min.css
@@ -34,7 +29,25 @@ GEMINI.md
 # Memory
 memory/
 .mcp_memory
-data.db
 
 # SQLite migration coordination files
 *.migration.lock
+
+# Local development state, database sidecars and credential files
+/var/
+.env.*
+!.env.example
+auth.json
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.crt
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+/public/settings.php.*

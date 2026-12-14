@@ -74,8 +74,8 @@ repository's coding-style reference and applies to new and modified code.
   test environment. From `private/hurl/`, run
   `hurl --test --variable host=<test-host> *.hurl` after checking prerequisites.
   `test.sh` hardcodes `ohcrud.test`; the Compose configuration uses `ohcrud.test`.
-  CSRF failure coverage requires debug mode disabled.
-- README documentation advertises PHP >= 8.0; the Dockerfile currently uses PHP
+  CSRF validation remains active with debug mode enabled.
+- The project requires PHP >= 8.2; the Dockerfile currently uses PHP
   8.5. Do not silently raise language requirements; check dependency constraints
   and the intended runtime when introducing newer PHP syntax.
 - Report what changed, which checks ran, and any checks that could not run.

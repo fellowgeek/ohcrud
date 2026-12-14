@@ -104,3 +104,15 @@ if ($admin->pagination['showing'] !== '7 - 12 of 12' || $admin->data[0]->id !== 
     throw new RuntimeException('Mixed log pagination dropped or corrupted an entry.');
 }
 echo "Mixed log formats and text fallback passed.\n";
+
+// Protect the migration ledger from accidental edits through the table browser.
+$admin->db->exec('CREATE TABLE Migrations (NAME TEXT PRIMARY KEY)');
+$admin->getTableList($request);
+if (isset($admin->data->Migrations) == true || isset($admin->data->Pages) == false) {
+    throw new RuntimeException('Internal table filtering failed.');
+}
+$request->payload->TABLE = 'migrations';
+$admin->getTableData($request);
+if ($admin->outputStatusCode !== 403) {
+    throw new RuntimeException('Migration history was available through generic table access.');
+}

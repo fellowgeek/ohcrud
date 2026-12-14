@@ -128,9 +128,9 @@ class cAdmin extends \ohCRUD\DB {
         return $this->output();
     }
 
-    // Reserve authentication state and passkey data for dedicated security operations.
-    private function isInternalSecurityTable($table) {
-        return in_array(strtolower($table), ['authstate', 'passkeysettings', 'passkeys'], true);
+    // Keep authentication state and migration history out of the generic table editor.
+    private function isInternalTable($table) {
+        return in_array(strtolower($table), ['authstate', 'passkeysettings', 'passkeys', 'migrations'], true);
     }
 
     // This function returns a list of all the tables in the database.
@@ -151,7 +151,7 @@ class cAdmin extends \ohCRUD\DB {
         }
 
         $this->data = $this->details();
-        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys, $this->data->Migrations);
         unset($this->pagination);
 
         $this->output();
@@ -177,8 +177,8 @@ class cAdmin extends \ohCRUD\DB {
         if (isset($request->payload) == true && isset($request->payload->TABLE) == true) {
             // Cleanup the input data
             $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-            if ($this->isInternalSecurityTable($table) == true) {
-                return $this->error('This table requires its dedicated security operations.', 403)->output();
+            if ($this->isInternalTable($table) == true) {
+                return $this->error('This table is managed by the framework.', 403)->output();
             }
             // Get column details for the given table
             $this->data = $this->details($table, isset($request->payload->COLUMNS) ? true : false);
@@ -188,7 +188,7 @@ class cAdmin extends \ohCRUD\DB {
         }
         unset($this->pagination);
 
-        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys);
+        unset($this->data->AuthState, $this->data->PasskeySettings, $this->data->Passkeys, $this->data->Migrations);
 
         // Update the COLUMNS details and add ICON based on detected data types.
         foreach($this->data as $outerIndex => $outerValue) {
@@ -236,8 +236,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if ($this->isInternalSecurityTable($table) == true) {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
 
         // Whitelist validation for ORDER and ORDER_BY clauses
@@ -356,8 +356,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if ($this->isInternalSecurityTable($table) == true || strtolower($table) === 'users') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true || strtolower($table) === 'users') {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
 
         // Remove unwanted data from the payload
@@ -407,8 +407,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if ($this->isInternalSecurityTable($table) == true) {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
 
@@ -457,8 +457,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if ($this->isInternalSecurityTable($table) == true || strtolower($table) === 'users') {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true || strtolower($table) === 'users') {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
         $keyValue = $request->payload->KEY_VALUE;
@@ -821,8 +821,8 @@ class cAdmin extends \ohCRUD\DB {
 
         // Cleanup the input data
         $table = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->TABLE);
-        if ($this->isInternalSecurityTable($table) == true) {
-            return $this->error('This table requires its dedicated security operations.', 403)->output();
+        if ($this->isInternalTable($table) == true) {
+            return $this->error('This table is managed by the framework.', 403)->output();
         }
         $keyColumn = preg_replace('/[^a-zA-Z0-9_]/', '', $request->payload->KEY_COLUMN);
 

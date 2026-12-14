@@ -17,6 +17,10 @@
 
 The framework does not use the separate SQLite3 class extension for its database layer. Curl is useful for the smoke checks below, but the default framework HTTP path does not require PHP's cURL extension. Optional dependency integrations can have additional requirements. Run Composer's platform check in the actual serving runtime as well as on the host.
 
+## Quick local installation
+
+For a new checkout on macOS or Linux, follow the [README commands](../README.md#run-a-new-project-locally). The [local setup script](../private/setup-local.php) derives `public/settings.php` from the sample, generates a random secret and prepares `var/logs/`, `var/cache/` and the upload and asset directories. It uses `var/data.db` and disables Secure cookies for HTTP on `127.0.0.1`. It refuses to replace existing settings or a database. Use [manual setup](#configure-a-local-checkout) for other paths and [Compose](#https-development-with-compose) for HTTPS.
+
 ## Configure a local checkout
 
 ```sh
@@ -69,7 +73,7 @@ Use trailing slashes for log/cache paths. Both the SQLite file and its parent di
 
 Select `DRIVER => 'MYSQL'`, then set `MYSQL_HOST`, `MYSQL_DB`, `USERNAME`, and `PASSWORD` in the same array. Keep all array keys. The implementation constructs a host/database DSN; there are no separate port, charset, or SSL configuration keys. If your deployment needs additional connection options, change and test the connection implementation deliberately.
 
-For Compose, use host `mysql`, database/user `ohcrud`, and the development password configured in [docker-compose.yml](../docker-compose.yml). These credentials are for local development. A host PHP process cannot resolve Compose's `mysql` service name; use the published host address or run PHP inside Compose.
+The sample uses Compose host `mysql` and database/user `ohcrud`. It reads `MYSQL_PASSWORD` from the PHP process environment. Native PHP needs that variable in both CLI and web processes, or a password supplied securely in the private settings file. For a database on the same machine, use `127.0.0.1` as the host.
 
 ## Initialize the schema
 
@@ -82,25 +86,37 @@ This creates the configured database if necessary, framework tables, migration h
 
 ## Start a local development server
 
-For an API smoke test, PHP can route all requests through the bootstrap:
+Use the local configuration above and run from the repository root.
 
 ```sh
-php -S 127.0.0.1:8000 -t public public/index.php
+php -S 127.0.0.1:8000 -t public private/dev-router.php
 ```
 
-In another terminal:
+In another terminal, check the application.
 
 ```sh
 curl -i http://127.0.0.1:8000/example/publicEndPoint/
+curl -i 'http://127.0.0.1:8000/test/?name=Ada'
 ```
 
-Expect HTTP 200 and `Hello from ohCRUD!`. This command routes asset requests through PHP too, so it is an **API-only smoke server**, not the complete CMS development environment. Use the HTTPS Compose setup below for the themed UI, static assets, login, and uploads. The repository does not ship a PHP development-server asset router or an Apache `.htaccess` file.
+Expect HTTP 200 with `Hello from ohCRUD!` and a page containing `Welcome, Ada!`. Visit `http://127.0.0.1:8000/login/` to sign in. Use the numeric address shown. The [local router](../private/dev-router.php) accepts only loopback requests, serves theme and component assets and supports raster uploads. Use HTTPS Compose to test passkeys, non-image downloads, proxy rules and image resizing. The local router is for development only.
 
 ## HTTPS development with Compose
 
 Start Docker Desktop or Docker Engine before running the Compose commands below. Run the commands from the ohCRUD repository root.
 
-1. Configure settings with the Compose MySQL values above, `/logs/` for logging, `/ramdisk/` for cache, and Secure cookies enabled. Set a unique secret. If you use SQLite, [enable its mount](#optional-sqlite-mount) before starting Compose.
+1. For a fresh clone, run the following once. Keep existing settings and database credentials when upgrading. If you already have a `.env` file, add only the missing variables to it. Compose passes `MYSQL_PASSWORD` to PHP and MariaDB, and `MYSQL_ROOT_PASSWORD` only to MariaDB.
+
+   ```sh
+   (umask 077; set -C; {
+       printf 'MYSQL_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+       printf 'MYSQL_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+   } > .env)
+   cp -n public/settings.sample.php public/settings.php
+   openssl rand -hex 32
+   ```
+
+   Put the final command's output in `__OHCRUD_SECRET__` in the private settings file. Keep `/logs/`, `/ramdisk/` and Secure cookies enabled. For SQLite, [enable its mount](#optional-sqlite-mount) before starting Compose. The stack also starts MariaDB in SQLite mode.
 2. Install and trust a local certificate tool such as `mkcert`, then generate the files expected by Nginx:
 
    ```sh
@@ -108,7 +124,7 @@ Start Docker Desktop or Docker Engine before running the Compose commands below.
    mkcert -key-file private/key.pem -cert-file private/cert.pem ohcrud.test localhost 127.0.0.1 ::1
    ```
 
-3. Add `127.0.0.1 ohcrud.test` to your hosts file. Ensure ports 80, 443, and 3306 are available, or adjust Compose bindings.
+3. Add `127.0.0.1 ohcrud.test` to your hosts file. Ensure loopback ports 443 and 3306 are available, or adjust Compose bindings.
 4. Prepare mounts and install dependencies:
 
    ```sh
@@ -116,10 +132,11 @@ Start Docker Desktop or Docker Engine before running the Compose commands below.
    docker compose run --rm composer_installation
    docker compose up -d --build mysql php web
    docker compose ps
+   docker compose exec -T php php --ri gd
    docker compose logs mysql
    ```
 
-   Wait until MariaDB is ready. `depends_on` does not establish database readiness. Ensure the container PHP user can write `logs/` and `public/global/files/`. Set ownership for your platform instead of granting world-write permissions.
+   Verify GD in the PHP service. The standalone Composer image skips only the GD requirement because it does not serve the application. Wait until MariaDB is ready. `depends_on` does not establish database readiness. Ensure the container PHP user can write `logs/` and `public/global/files/`. Set ownership for your platform instead of granting world-write permissions.
 
 5. For a new database, [create the first administrator](#create-the-first-administrator). The setup script applies pending migrations before creating the account. To apply migrations separately, for example when upgrading an existing database, use the one-off PHP container command below.
 
@@ -128,7 +145,7 @@ Start Docker Desktop or Docker Engine before running the Compose commands below.
        -e OHCRUD_PUBLIC_PATH=/app php php /private/migrate.php
    ```
 
-6. Visit `https://ohcrud.test/`. The supplied Nginx configuration listens on HTTPS; publishing port 80 does not add an HTTP redirect. Same-origin browser calls work; add the exact HTTPS origin to the route allowlist if needed for your deployment/proxy configuration.
+6. Visit `https://ohcrud.test/`. The supplied Nginx configuration listens on HTTPS only. Same-origin browser calls work; add the exact HTTPS origin to the route allowlist if needed for your deployment/proxy configuration.
 
 Stop with `docker compose down`. Do not add `-v` unless you intend to delete the named database volume. Compose is a development topology with published database ports, development credentials, and Xdebug; adapt it before production.
 
@@ -158,7 +175,7 @@ Keep Docker Desktop or Docker Engine running and complete the [HTTPS Compose set
 ./private/create-admin.sh --docker admin admin@example.com
 ```
 
-### Native Linux
+### Native PHP on macOS or Linux
 
 Make PHP available on your `PATH`. If your installation uses MySQL or MariaDB, start that database service before running the script.
 

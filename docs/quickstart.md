@@ -2,7 +2,7 @@
 
 [Documentation](DOCUMENTATION.md) · Prerequisite: [configured installation](getting-started.md)
 
-Build a greeting API and a CMS page. Allow about five minutes **after** dependencies, configuration, schema, and your development server are ready. The API works with the loopback smoke server; use Compose for the fully styled page.
+Build a greeting API and a CMS page. Allow about five minutes **after** dependencies, configuration, schema, and your development server are ready. Both examples work with the [local development server](getting-started.md#start-a-local-development-server) or HTTPS Compose.
 
 ## 1. Add a controller
 
@@ -37,7 +37,7 @@ class cGreeting extends \ohCRUD\Core {
 
 ## 2. Register the route
 
-Add this entry **inside the existing** `__OHCRUD_ENDPOINTS__` array in `public/routes.php`:
+Uncomment the greeting entry or add it **inside the existing** `__OHCRUD_ENDPOINTS__` array in `public/routes.php`:
 
 ```php
 '/greeting/' => 'app\controllers\cGreeting',

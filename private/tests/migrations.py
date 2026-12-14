@@ -34,7 +34,10 @@ with tempfile.TemporaryDirectory(prefix='ohcrud-migrations-') as directory:
         shutil.copytree(repo / 'public' / name, public / name)
     shutil.copy(repo / 'public/routes.php', public / 'routes.php')
     shutil.copy(repo / 'private/migrate.php', private / 'migrate.php')
-    shutil.copytree(repo / 'private/migrations', private / 'migrations')
+    # Exercise the framework baseline without executing downstream application migrations.
+    (private / 'migrations').mkdir()
+    for name in ('001-auth-state.sql', '002-audit-columns.php', '003-passkeys.php', '004-passkey-status.php'):
+        shutil.copy(repo / 'private/migrations' / name, private / 'migrations' / name)
     (public / 'vendor').mkdir()
     (public / 'vendor/autoload.php').write_text('<?php require ' + repr(str(repo / 'private/tests/autoload.php')) + ';')
     config['SQLITE_DB'] = str(root / 'test.sqlite')

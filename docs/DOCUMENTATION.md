@@ -1,6 +1,6 @@
 # Documentation
 
-[Project home](../README.md)
+[Project home](../README.md) · [Release notes and upgrade guide](../CHANGELOG.md)
 
 These guides describe the implementation in this repository. Examples use the default `/ohcrud` API prefix and commands run from the repository root unless stated otherwise. Configuration lives in `public/settings.php`; there is no bundled `.env` loader.
 
@@ -33,14 +33,15 @@ These guides describe the implementation in this repository. Examples use the de
 | --- | --- |
 | `public/index.php` | HTTP/CLI bootstrap, sessions, and router |
 | `public/settings.sample.php`, `public/routes.php` | Configuration template and route policy |
-| `public/ohcrud/` | Core, DB, Router, Users, attributes, and migration runner |
+| `public/ohcrud/` | Core, DB, Router, Users, Passkeys, SiteSettings, attributes and migration runner |
 | `public/app/models/` | Page/file schema and content transfer object |
 | `public/app/controllers/` | API handlers and CMS rendering |
 | `public/app/views/` | CMS and admin PHP templates |
 | `public/app/components/` | Reusable components, views, and local assets |
 | `public/themes/`, `public/global/` | Theme layouts and browser assets |
 | `private/migrate.php`, `private/migrations/` | CLI provisioning and schema updates |
-| `private/create-admin.php` | Explicit administrator provisioning |
+| `private/setup-local.php`, `private/dev-router.php` | Local SQLite setup and loopback development server |
+| `private/create-admin.sh`, `private/create-admin.php` | First administrator setup and manual provisioning |
 | `private/tests/`, `private/hurl/` | Isolated regression runners and HTTP suites |
 | `private/nginx.conf`, `private/PHP.Dockerfile` | Development server configuration |
 

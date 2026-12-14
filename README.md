@@ -1,4 +1,4 @@
-# ohCRUD
+# ohCRUD 3.0.0
 
 ![ohCRUD logo](docs/logo.png)
 
@@ -10,25 +10,34 @@ ohCRUD is a lightweight PHP framework for building database-backed websites, int
 - SQLite or MySQL/MariaDB applications with custom models and versioned migrations.
 - Websites with database pages, PHP views, reusable components, and HTML themes.
 - Administrative tools for content, tables, users, uploads, and logs.
-- Authenticated applications with passwords, API tokens, and optional TOTP.
+- Authenticated applications with passwords, API tokens, authenticator apps and optional passkeys.
 
 Models use SQL and fluent helpers; relationships, business validation, and application services stay explicit. There is no generated ORM, middleware pipeline, or plugin registry.
 
-## Start here
+## Run a new project locally
 
-**[Install and configure ohCRUD](docs/getting-started.md)**, then **[build a feature in five minutes](docs/quickstart.md)**. The quickstart adds a public greeting API and a rendered CMS page.
-
-The locked dependencies require **PHP 8.2 or newer**. The included development container uses PHP 8.5. You also need Composer and a supported PDO driver. See the installation guide for the complete extension and filesystem requirements.
-
-After configuration, from the repository root:
+Use PHP 8.2+ with PDO SQLite, GD, Fileinfo, Mbstring, OpenSSL and sessions, plus Composer, Bash and the OpenSSL command. For MariaDB, HTTPS or passkeys, follow the [Compose guide](docs/getting-started.md#https-development-with-compose). Existing installations should follow the [3.0 upgrade notes](CHANGELOG.md#upgrading-from-26).
 
 ```sh
+git clone https://github.com/fellowgeek/ohcrud.git
+cd ohcrud
+php private/setup-local.php
 composer --working-dir=public install
 composer --working-dir=public check-platform-reqs
-php private/migrate.php
+./private/create-admin.sh admin admin@example.com
+php -S 127.0.0.1:8000 -t public private/dev-router.php
 ```
 
-Open `/login/` after explicitly [creating your first administrator](docs/getting-started.md#create-the-first-administrator). No default account is installed.
+Use your own email address. Setup generates a private application secret and configures SQLite under `var/`. The administrator script applies migrations and prints a random initial password. Sign in at [the local login page](http://127.0.0.1:8000/login/) and change it under **Account security → Password**. To skip account creation, run `php private/migrate.php` in place of the administrator script.
+
+This HTTP server is for loopback development only. Restart it with the last command. Keep `public/settings.php`, the database, uploads and credentials out of Git.
+
+## Build on the framework
+
+1. Open the [example page](http://127.0.0.1:8000/test/?name=Ada) and [example endpoint](http://127.0.0.1:8000/example/publicEndPoint/).
+2. Follow the [quickstart](docs/quickstart.md) to add a controller, route and CMS view. Application code lives under `public/app/` and URL mappings live in `public/routes.php`.
+3. Add your first application table with the [Notes example](docs/models-and-controllers.md). Keep migrations in `private/migrations/` and run `php private/migrate.php` after adding one.
+4. Before publishing your own project, change the Git remote to your repository, remove unused sample endpoints and views, and follow the [deployment checklist](docs/deployment-and-testing.md).
 
 ## Documentation
 

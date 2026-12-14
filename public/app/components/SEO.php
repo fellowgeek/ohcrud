@@ -13,9 +13,9 @@ if (isset($GLOBALS['OHCRUD']) == false) { die(); }
   author, viewport, robots, Open Graph tags, and Twitter card tags.
 
   Usage:
-  [[SEO|parameter=value, ...]]
+  [[SEO|parameter=value|another=value]]
   Where `parameter` can be any of the allowed meta tags defined in `$allowedMetaTags`.
-  Example: [[SEO|canonical=https://example.com, description=This is an example page, og:title=Example Page]]
+  Example: [[SEO|canonical=https://example.com|description=This is an example page|og:title=Example Page]]
 
   The component will automatically include the specified meta tags in the HTML output.
   It can be used in pages, templates, or components to enhance SEO for the application.

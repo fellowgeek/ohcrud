@@ -1,19 +1,15 @@
 <?php
 namespace app\components;
 
-// prevent direct access
+// Prevent direct access to this class.
 if (isset($GLOBALS['OHCRUD']) == false) { die(); }
 
+// Example component for a CMS page: [[MyComponent|name=Ada]]
 class MyComponent extends \app\components\Component {
 
+    // Escape the supplied value before inserting it into trusted component HTML.
     public function output($parameters = []) {
-
-        // include component specific CSS and JS assets
-        // $this->includeCSSFile('my-component.css');
-        // $this->includeJSFile('my-component.js');
-
-        // component HTML content should go here
-        $this->content->html = $_SERVER['REMOTE_ADDR'];
+        $name = $parameters['name'] ?? 'developer';
+        $this->content->html = '<p>Hello, ' . $this->escapeHTML($name) . '!</p>';
     }
-
 }

@@ -7,6 +7,11 @@ jsonpath "$.data" == "unknown"
 GET {{base}}/example/publicEndPoint/
 HTTP 200
 
+# A different port is a different origin even when the hostname is allowed.
+GET {{base}}/example/publicEndPoint/
+Referer: http://localhost:9000/
+HTTP 403
+
 POST {{base}}/example/publicEndPoint/
 HTTP 405
 [Asserts]

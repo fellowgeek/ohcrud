@@ -60,7 +60,7 @@ initialization preserves existing counters and replay state on SQLite and MySQL.
 With debug mode off, ordinary requests do not create tables. For installations
 provisioned directly in production, run `php private/migrate.php` in the configured
 application environment before deploying; it provisions framework tables and applies
-`private/migrations/001-auth-state.sql` through tracked migration history. Missing authentication state
+the pending [framework migrations](../../docs/Migrations.md), including audit columns and passkey storage. Missing authentication state
 fails authentication closed. Do not grant the runtime account additional schema
 privileges just for this migration.
 

@@ -2,6 +2,8 @@
 
 [Project home](../README.md) · [Documentation](../docs/DOCUMENTATION.md)
 
+For a new local SQLite project, follow the [README](../README.md#run-a-new-project-locally). `setup-local.php` creates local settings and `dev-router.php` serves the loopback site. Both are for development only.
+
 Use [Getting started](../docs/getting-started.md#https-development-with-compose) for the complete HTTPS Compose setup, certificate generation, mounts, database configuration, and administrator provisioning. The development hostname is `ohcrud.test`.
 
 - [Migrations](../docs/Migrations.md): schema provisioning and upgrade commands.

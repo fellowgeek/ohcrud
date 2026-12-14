@@ -36,7 +36,16 @@ const result = await response.json();
 
 `data` contains rows; `pagination` includes `totalRecords`, `totalPages`, `currentPage`, effective `limit`, next/previous flags, and `showing`. Limits are capped at 100, and requested pages are clamped to available results. Table-list display values may be shortened to 100 characters; use `readTableRow` for editing. `ORDER_BY` is checked against schema columns.
 
-`AuthState` is excluded. Generic user creation/update is blocked in favor of dedicated operations. Generic table editing is a broad administrative capability, not an application validation layer. Audit fields are removed from generic write payloads. Generic delete physically removes rows; Files deletion also handles the upload, and Users deletion guards against deleting the last active level-1 administrator. This is not a comprehensive guarantee against every way to remove admin access: account status/permission changes need operational care.
+`AuthState`, `PasskeySettings`, `Passkeys` and `Migrations` are excluded from the generic table endpoints. Generic user creation/update is blocked in favor of dedicated operations. Generic table editing is a broad administrative capability, not an application validation layer. Audit fields are removed from generic write payloads. Generic delete physically removes rows; Files deletion also handles the upload, and Users deletion guards against deleting the last active level-1 administrator. This is not a comprehensive guarantee against every way to remove admin access: account status/permission changes need operational care.
+
+## Passkey administration
+
+| Endpoint suffix | JSON fields in addition to `CSRF` |
+| --- | --- |
+| `getUserPasskeys/` | `USER_ID` as a positive integer |
+| `manageUserPasskey/` | `USER_ID`, credential `ID` and `ACTION` set to `enable`, `disable` or `delete` |
+
+Both endpoints return `enabled`, `credentials` and `signedOut` in `data`. The configured HTTPS origin and migrated passkey tables are required. See [account security](Users.md#passkey-sign-in).
 
 ## Users and secrets
 

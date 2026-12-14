@@ -65,38 +65,18 @@ define('__X_CONTENT_TYPE_OPTIONS__', 'nosniff'); // Prevent MIME type sniffing
 // Determine whether OhCRUD should add (CDATE, MDATE, CUSER, MUSER) columns to every table.
 define('__OHCRUD_DB_STAMP__', true);
 
-// Configure the database settings, specifying the driver (can be SQLITE or MYSQL).
-/*
-    * For SQLITE, set the SQLITE_DB path to absolute path of the database file.
-    * Make sure the file is writable by the web server user.
-    * For SQLite in Docker, include docker-compose.sqlite.yml to mount data.db at /data/data.db.
-    * For MYSQL, set the MYSQL_HOST, MYSQL_DB, USERNAME, and PASSWORD.
-
-    If you are using local docker development, you can use the following settings:
-
-    define('__OHCRUD_DB_CONFIG__', [
-            'DRIVER' => 'MYSQL', // 'MYSQL' or 'SQLITE'
-            'PERSISTENT_CONNECTION' => false,
-            'SQLITE_DB' 	=> '/data/data.db',
-            'MYSQL_HOST' 	=> 'mysql',
-            'MYSQL_DB' 	=> 'ohcrud',
-            'USERNAME' 	=> 'ohcrud',
-            'PASSWORD' 	=> 'secret'
-        ]
-    );
-
-*/
-
+// Choose MYSQL or SQLITE. Keep SQLite data outside the public directory.
+// The Compose PHP service receives only the application password from the local .env file.
+// For native MySQL, adjust the host, database and account in your private settings.php.
 define('__OHCRUD_DB_CONFIG__', [
-        'DRIVER' => 'MYSQL', // 'MYSQL' or 'SQLITE'
-        'PERSISTENT_CONNECTION' => false,
-        'SQLITE_DB' 	=> 'database_filename.db',
-        'MYSQL_HOST' 	=> 'localhost',
-        'MYSQL_DB' 	=> 'database',
-        'USERNAME' 	=> 'username',
-        'PASSWORD' 	=> 'password'
-    ]
-);
+    'DRIVER' => 'MYSQL',
+    'PERSISTENT_CONNECTION' => false,
+    'SQLITE_DB' => '/data/data.db',
+    'MYSQL_HOST' => 'mysql',
+    'MYSQL_DB' => 'ohcrud',
+    'USERNAME' => 'ohcrud',
+    'PASSWORD' => getenv('MYSQL_PASSWORD') ?: '',
+]);
 
 // IMPORTANT
 // API end points defined in routes.php.

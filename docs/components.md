@@ -89,6 +89,7 @@ For owner-scoped records, bind the current user's ID in the query; login alone i
 
 | Component | Purpose |
 | --- | --- |
+| `MyComponent` | Simple greeting with escaped text, e.g. ``[[MyComponent\|name=Ada]]`` |
 | `Clock/Clock` | Local view and JavaScript asset example |
 | `SEO` | Allowed metadata keys; use pipes between parameters |
 | `CMS/Header/Header`, `CMS/Hero/Hero` | Page header and hero sections |
